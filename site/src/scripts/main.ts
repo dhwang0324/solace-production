@@ -1,3 +1,4 @@
+import './intro';
 const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
 /* Header: solid once the page scrolls past the top of an over-hero layout */
@@ -80,6 +81,7 @@ if (!reduceMotion) {
 /* Reveal on scroll */
 // A fully clipped element never reports as intersecting, so clip reveals are
 // triggered by watching their parent instead.
+function startReveal() {
 const revealEls = [...document.querySelectorAll<HTMLElement>('[data-reveal], [data-clip]')];
 if (reduceMotion || !('IntersectionObserver' in window)) {
   revealEls.forEach((el) => el.classList.add('is-in'));
@@ -109,6 +111,10 @@ if (reduceMotion || !('IntersectionObserver' in window)) {
   }, { rootMargin: '0px 0px -8% 0px', threshold: 0.05 });
   targets.forEach((_, watch) => io.observe(watch));
 }
+}
+// While the intro is showing, hold the scroll reveals until the curtain lifts
+if (document.documentElement.classList.contains('intro')) document.addEventListener('solace:intro-in', startReveal, { once: true });
+else startReveal();
 
 /* Words that light up one by one as the line scrolls through the screen */
 const wordLines = [...document.querySelectorAll<HTMLElement>('[data-words]')];

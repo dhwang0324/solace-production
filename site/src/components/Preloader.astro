@@ -1,0 +1,78 @@
+---
+// Intro shown on arrival and on refresh: the chrome S spins once and stops, a thin bar counts the real loading progress,
+// then a curtain lifts and the page comes in (see scripts/intro.ts). Hidden unless the head script adds html.intro.
+const half = 'M 20 152 C 120 150 215 146 262 108 C 300 78 370 40 505 70 C 400 66 345 92 322 134 C 312 150 300 160 280 164 C 200 170 110 156 20 152 Z';
+const stops = [[0,'#FFFFFF'],[.14,'#D9E6F0'],[.30,'#8FA7B8'],[.44,'#3A4F5D'],[.485,'#0E1A22'],[.50,'#E6F1F8'],[.58,'#FFFFFF'],[.74,'#B7CBDA'],[.9,'#6F8CA1'],[1,'#DDEAF3']];
+---
+<div class="pl" data-preloader aria-hidden="true">
+  <div class="pl__stage">
+    <div class="pl__spin">
+      <svg class="pl__mark" viewBox="0 36 600 228" role="presentation" focusable="false">
+        <defs>
+          <linearGradient id="pl-g" gradientUnits="userSpaceOnUse" x1="0" y1="62" x2="0" y2="238">
+            {stops.map(([o, c]) => <stop offset={o} stop-color={c} />)}
+          </linearGradient>
+          <linearGradient id="pl-s" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#fff" stop-opacity="0" /><stop offset=".5" stop-color="#fff" stop-opacity=".95" /><stop offset="1" stop-color="#fff" stop-opacity="0" /></linearGradient>
+          <clipPath id="pl-c"><path d={half} /><path d={half} transform="rotate(180 300 150)" /></clipPath>
+        </defs>
+        <g stroke-linejoin="round">
+          <g fill="none" stroke="#0A1218" stroke-opacity=".55" stroke-width="5"><path d={half} /><path d={half} transform="rotate(180 300 150)" /></g>
+          <g fill="url(#pl-g)" stroke="url(#pl-g)" stroke-width="2"><path d={half} /><path d={half} transform="rotate(180 300 150)" /></g>
+          <g fill="none" stroke="#fff" stroke-opacity=".9" stroke-width="1.4"><path d={half} /><path d={half} transform="rotate(180 300 150)" /></g>
+          <g clip-path="url(#pl-c)"><rect class="pl__glint" x="-80" y="30" width="46" height="240" fill="url(#pl-s)" transform="rotate(16 0 150)" /></g>
+        </g>
+      </svg>
+    </div>
+    <div class="pl__meter">
+      <div class="pl__bar"><i data-pl-fill></i></div>
+      <p class="pl__row"><span>SOLACE</span><span class="pl__pct"><b data-pl-num>0</b>%</span></p>
+    </div>
+  </div>
+</div>
+
+<style is:global>
+  .pl { display: none; }
+  html.intro { overflow: hidden; }
+  html.intro .pl {
+    display: flex; position: fixed; inset: 0; z-index: 1000; align-items: center; justify-content: center;
+    background: radial-gradient(900px 560px at 85% 8%, rgba(165,201,225,.50), transparent 66%), radial-gradient(760px 520px at 0% 100%, rgba(165,201,225,.34), transparent 66%), #F5F5F2;
+    clip-path: inset(0 0 0 0); transition: clip-path 1100ms cubic-bezier(.77, 0, .18, 1);
+  }
+  .pl.pl--wipe { clip-path: inset(0 0 100% 0); }
+  .pl__stage { display: flex; flex-direction: column; align-items: center; gap: 64px; width: min(80vw, 300px); transition: opacity 450ms var(--ease), transform 600ms var(--ease); }
+  .pl--out .pl__stage { opacity: 0; transform: translateY(-14px); }
+  .pl__spin { filter: drop-shadow(0 22px 22px rgba(35,48,54,.26)); }
+  .pl__mark { width: min(62vw, 270px); height: auto; display: block; overflow: visible;
+    animation: pl-spin 2600ms cubic-bezier(.16, .75, .12, 1) both; transform-origin: 50% 50%; }
+  @keyframes pl-spin { 0% { transform: rotate(-720deg) scale(.55); opacity: 0; } 14% { opacity: 1; } 100% { transform: rotate(0) scale(1); opacity: 1; } }
+  .pl__glint { animation: pl-glint 2400ms ease-in-out 2300ms infinite; }
+  @keyframes pl-glint { 0% { transform: translateX(0) rotate(16deg); } 60%, 100% { transform: translateX(700px) rotate(16deg); } }
+  .pl__meter { width: 100%; opacity: 0; animation: pl-meter 700ms var(--ease) 500ms forwards; }
+  @keyframes pl-meter { to { opacity: 1; } }
+  .pl__bar { position: relative; height: 2px; border-radius: 2px; background: rgba(35,48,54,.14); overflow: visible; }
+  .pl__bar i { position: absolute; inset: 0; border-radius: 2px; transform-origin: left; transform: scaleX(0);
+    background: linear-gradient(90deg, #A5C9E1, #788A95 60%, #233036); }
+  .pl__bar i::after { content: ''; position: absolute; right: -4px; top: 50%; width: 9px; height: 9px; margin-top: -4.5px; border-radius: 50%;
+    background: #fff; box-shadow: 0 0 0 1px rgba(35,48,54,.25), 0 0 14px 3px rgba(165,201,225,.9); }
+  .pl__row { display: flex; justify-content: space-between; margin-top: 16px; font-family: var(--mono); font-size: 12px; letter-spacing: .22em; text-transform: uppercase; color: var(--slate); }
+  .pl__pct { letter-spacing: .12em; font-variant-numeric: tabular-nums; color: var(--ink); }
+  .pl__pct b { font-weight: 400; display: inline-block; min-width: 3ch; text-align: right; }
+
+  /* Entrance once the curtain starts to lift: header drops in, the banner settles, the headline lines rise one after another */
+  html.intro:not(.intro-in) .site-header { opacity: 0; transform: translateY(-22px); }
+  html.intro-in .site-header { animation: in-down 1000ms var(--ease) 250ms both; }
+  html.intro:not(.intro-in) .hs__title, html.intro:not(.intro-in) .hs__line, html.intro:not(.intro-in) .hs__ctas,
+  html.intro:not(.intro-in) .hs__pause { opacity: 0; transform: translateY(26px); }
+  html.intro-in .hs__title { animation: in-up 1100ms var(--ease) 450ms both; }
+  html.intro-in .hs__line { animation: in-up 1100ms var(--ease) 600ms both; }
+  html.intro-in .hs__ctas { animation: in-up 1100ms var(--ease) 750ms both; }
+  html.intro-in .hs__pause { animation: in-fade 900ms var(--ease) 1100ms both; }
+  html.intro:not(.intro-in) .hs__media { transform: scale(1.1); }
+  html.intro-in .hs__media { animation: in-settle 2200ms cubic-bezier(.16, .75, .2, 1) 150ms both; }
+  html.intro:not(.intro-in) main > :first-child:not([data-hero]) { opacity: 0; transform: translateY(26px); }
+  html.intro-in main > :first-child:not([data-hero]) { animation: in-up 1100ms var(--ease) 450ms both; }
+  @keyframes in-up { from { opacity: 0; transform: translateY(26px); } to { opacity: 1; transform: none; } }
+  @keyframes in-down { from { opacity: 0; transform: translateY(-22px); } to { opacity: 1; transform: none; } }
+  @keyframes in-fade { from { opacity: 0; } to { opacity: 1; } }
+  @keyframes in-settle { from { transform: scale(1.1); } to { transform: scale(1); } }
+</style>

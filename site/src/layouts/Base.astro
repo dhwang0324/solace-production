@@ -7,6 +7,7 @@ import '../styles/global.css';
 import '../styles/looks.css';
 import Header from '../components/Header.astro';
 import Footer from '../components/Footer.astro';
+import Preloader from '../components/Preloader.astro';
 import { site } from '../data/site';
 
 interface Props {
@@ -48,8 +49,22 @@ const jsonLd = {
     <meta name="twitter:card" content="summary_large_image" />
     <script type="application/ld+json" set:html={JSON.stringify(jsonLd)} />
     <script is:inline>document.documentElement.classList.add('js');</script>
+    <script is:inline>
+      // Intro only on arrival and on refresh, never when moving between pages of the site or for reduced motion
+      (function () { try {
+        var d = document.documentElement;
+        var nav = performance.getEntriesByType && performance.getEntriesByType('navigation')[0];
+        var type = nav && nav.type;
+        var fresh = !document.referrer || new URL(document.referrer).origin !== location.origin;
+        if (!matchMedia('(prefers-reduced-motion: reduce)').matches && type !== 'back_forward' && (fresh || type === 'reload') && location.search.indexOf('nointro') < 0) {
+          d.classList.add('intro');
+          setTimeout(function () { d.classList.remove('intro'); }, 9500);
+        }
+      } catch (e) {} })();
+    </script>
   </head>
   <body>
+    <Preloader />
     <a class="skip" href="#main">Skip to content</a>
     <Header overHero={overHero} lightHero={lightHero} />
     <main id="main"><slot /></main>
