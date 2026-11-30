@@ -65,17 +65,17 @@ const stops = [[0,'#FFFFFF'],[.14,'#D9E6F0'],[.30,'#8FA7B8'],[.44,'#3A4F5D'],[.4
     content: ''; position: absolute; top: 0; bottom: 0; left: 0; width: 300%; z-index: 3; pointer-events: none; will-change: transform;
     background: linear-gradient(90deg, rgba(245,245,242,0) 0, #F5F5F2 33.333%); transform: translate3d(-33.3333%, 0, 0);
   }
-  html.intro-in:not(.intro-formed) .hs__media::after { animation: veil-lr 2500ms cubic-bezier(.45, .0, .25, 1) 120ms both; }
+  html.intro-in:not(.intro-formed) .hs__media::after { animation: veil-lr 3600ms cubic-bezier(.4, .0, .25, 1) 120ms both; }
   html.intro-formed .hs__media::after { display: none; }
   @keyframes veil-lr { from { transform: translate3d(-33.3333%, 0, 0); } to { transform: translate3d(33.3333%, 0, 0); } }
   html.intro:not(.intro-in) .site-header { opacity: 0; }
-  html.intro-in .site-header { animation: in-fade 1200ms var(--ease) 1500ms both; }
+  html.intro-in .site-header { animation: in-fade 1200ms var(--ease) 2500ms both; }
   html.intro:not(.intro-in) .hs__title, html.intro:not(.intro-in) .hs__line, html.intro:not(.intro-in) .hs__ctas,
   html.intro:not(.intro-in) .hs__pause { opacity: 0; transform: translateY(12px); }
-  html.intro-in .hs__title { animation: in-up 1300ms var(--ease) 1700ms both; }
-  html.intro-in .hs__line { animation: in-up 1300ms var(--ease) 1850ms both; }
-  html.intro-in .hs__ctas { animation: in-up 1300ms var(--ease) 2000ms both; }
-  html.intro-in .hs__pause { animation: in-fade 1000ms var(--ease) 2500ms both; }
+  html.intro-in .hs__title { animation: in-up 1300ms var(--ease) 2750ms both; }
+  html.intro-in .hs__line { animation: in-up 1300ms var(--ease) 2900ms both; }
+  html.intro-in .hs__ctas { animation: in-up 1300ms var(--ease) 3050ms both; }
+  html.intro-in .hs__pause { animation: in-fade 1000ms var(--ease) 3600ms both; }
   html.intro:not(.intro-in) main > :first-child:not([data-hero]) { opacity: 0; transform: translateY(12px); }
   html.intro-in main > :first-child:not([data-hero]) { animation: in-up 1200ms var(--ease) 600ms both; }
   @keyframes in-up { from { opacity: 0; transform: translateY(12px); } to { opacity: 1; transform: none; } }

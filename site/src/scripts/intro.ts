@@ -38,7 +38,7 @@ if (pl && root.classList.contains('intro')) {
       document.dispatchEvent(new Event('solace:intro-in'));
       window.setTimeout(() => { root.classList.remove('intro'); pl.remove(); }, 800);
       // Once the chrome has formed, drop the veil so the live banner runs untouched
-      window.setTimeout(() => root.classList.add('intro-formed'), 3000);
+      window.setTimeout(() => root.classList.add('intro-formed'), 4000);
     }, 120);
   };
 
