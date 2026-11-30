@@ -6,7 +6,7 @@ const pl = document.querySelector<HTMLElement>('[data-preloader]');
 if (pl && root.classList.contains('intro')) {
   const fill = pl.querySelector<HTMLElement>('[data-pl-fill]')!;
   const num = pl.querySelector<HTMLElement>('[data-pl-num]')!;
-  const MIN = 2900; // the spin takes 2.6s, so never finish before it has stopped and been seen
+  const MIN = 2450; // the spin takes 2.3s, so never finish before it has stopped and been seen
   const t0 = performance.now();
   let target = 8;
   let shown = 0;
@@ -31,17 +31,15 @@ if (pl && root.classList.contains('intro')) {
     done = true;
     num.textContent = '100';
     fill.style.transform = 'scaleX(1)';
+    // No pause at 100: the loader fades at once while the chrome starts to form behind it
     window.setTimeout(() => {
-      pl.classList.add('pl--out');
-      window.setTimeout(() => {
-        pl.classList.add('pl--wipe');
-        root.classList.add('intro-in');
-        document.dispatchEvent(new Event('solace:intro-in'));
-        window.setTimeout(() => { root.classList.remove('intro'); pl.remove(); }, 1250);
-        // Once the chrome has formed, drop the mask so the live banner runs unmasked
-        window.setTimeout(() => root.classList.add('intro-formed'), 4000);
-      }, 380);
-    }, 420);
+      pl.classList.add('pl--out', 'pl--fade');
+      root.classList.add('intro-in');
+      document.dispatchEvent(new Event('solace:intro-in'));
+      window.setTimeout(() => { root.classList.remove('intro'); pl.remove(); }, 800);
+      // Once the chrome has formed, drop the veil so the live banner runs untouched
+      window.setTimeout(() => root.classList.add('intro-formed'), 3000);
+    }, 120);
   };
 
   let last = performance.now();

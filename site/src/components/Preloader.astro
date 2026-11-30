@@ -36,11 +36,11 @@ const stops = [[0,'#FFFFFF'],[.14,'#D9E6F0'],[.30,'#8FA7B8'],[.44,'#3A4F5D'],[.4
   html.intro .pl {
     display: flex; position: fixed; inset: 0; z-index: 1000; align-items: center; justify-content: center;
     background: radial-gradient(900px 560px at 85% 8%, rgba(165,201,225,.50), transparent 66%), radial-gradient(760px 520px at 0% 100%, rgba(165,201,225,.34), transparent 66%), #F5F5F2;
-    clip-path: inset(0 0 0 0); transition: clip-path 1100ms cubic-bezier(.77, 0, .18, 1);
+    opacity: 1; transition: opacity 700ms ease;
   }
-  .pl.pl--wipe { clip-path: inset(0 0 100% 0); }
-  .pl__stage { display: flex; flex-direction: column; align-items: center; gap: 46px; width: min(78vw, 260px); transition: opacity 450ms var(--ease), transform 600ms var(--ease); }
-  .pl--out .pl__stage { opacity: 0; transform: translateY(-14px); }
+  .pl.pl--fade { opacity: 0; }
+  .pl__stage { display: flex; flex-direction: column; align-items: center; gap: 46px; width: min(78vw, 260px); transition: opacity 320ms var(--ease), transform 500ms var(--ease); }
+  .pl--out .pl__stage { opacity: 0; transform: translateY(-10px) scale(.96); }
   .pl__spin { filter: drop-shadow(0 14px 14px rgba(35,48,54,.26)); }
   .pl__mark { width: min(36vw, 132px); height: auto; display: block; overflow: visible;
     animation: pl-spin 2300ms cubic-bezier(.1, .85, .18, 1) both; transform-origin: 50% 50%; }
@@ -58,27 +58,24 @@ const stops = [[0,'#FFFFFF'],[.14,'#D9E6F0'],[.30,'#8FA7B8'],[.44,'#3A4F5D'],[.4
   .pl__pct { letter-spacing: .12em; font-variant-numeric: tabular-nums; color: var(--ink); }
   .pl__pct b { font-weight: 400; display: inline-block; min-width: 3ch; text-align: right; }
 
-  /* Entrance once the curtain starts to lift: the chrome forms from left to right (a soft edge sweeps across, blur clearing as it goes),
+  /* Entrance: as soon as the count hits 100 the loader fades while the chrome forms from left to right.
+     A paper-coloured veil with a soft left edge slides across the banner (transform only, so it stays smooth on top of the live canvas),
      then the header, headline and buttons fade in, and the sections below fade in as they are scrolled to */
-  html:is(.intro, .intro-in):not(.intro-formed) .hs__media {
-    -webkit-mask-image: linear-gradient(90deg, #000 0, #000 34%, transparent 66%); mask-image: linear-gradient(90deg, #000 0, #000 34%, transparent 66%);
-    -webkit-mask-size: 330% 100%; mask-size: 330% 100%; -webkit-mask-repeat: no-repeat; mask-repeat: no-repeat;
+  html:is(.intro, .intro-in):not(.intro-formed) .hs__media::after {
+    content: ''; position: absolute; top: 0; bottom: 0; left: 0; width: 300%; z-index: 3; pointer-events: none; will-change: transform;
+    background: linear-gradient(90deg, rgba(245,245,242,0) 0, #F5F5F2 33.333%); transform: translate3d(-33.3333%, 0, 0);
   }
-  html.intro:not(.intro-in) .hs__media { -webkit-mask-position: 100% 0; mask-position: 100% 0; filter: blur(10px); }
-  html.intro-in:not(.intro-formed) .hs__media { animation: form-lr 3200ms cubic-bezier(.45, .05, .2, 1) 450ms both; }
-  html.intro-formed .hs__media { -webkit-mask: none; mask: none; animation: none; filter: none; }
-  @keyframes form-lr {
-    from { -webkit-mask-position: 100% 0; mask-position: 100% 0; filter: blur(10px); }
-    to { -webkit-mask-position: 0 0; mask-position: 0 0; filter: blur(0); }
-  }
+  html.intro-in:not(.intro-formed) .hs__media::after { animation: veil-lr 2500ms cubic-bezier(.45, .0, .25, 1) 120ms both; }
+  html.intro-formed .hs__media::after { display: none; }
+  @keyframes veil-lr { from { transform: translate3d(-33.3333%, 0, 0); } to { transform: translate3d(33.3333%, 0, 0); } }
   html.intro:not(.intro-in) .site-header { opacity: 0; }
-  html.intro-in .site-header { animation: in-fade 1200ms var(--ease) 2200ms both; }
+  html.intro-in .site-header { animation: in-fade 1200ms var(--ease) 1500ms both; }
   html.intro:not(.intro-in) .hs__title, html.intro:not(.intro-in) .hs__line, html.intro:not(.intro-in) .hs__ctas,
   html.intro:not(.intro-in) .hs__pause { opacity: 0; transform: translateY(12px); }
-  html.intro-in .hs__title { animation: in-up 1300ms var(--ease) 2500ms both; }
-  html.intro-in .hs__line { animation: in-up 1300ms var(--ease) 2700ms both; }
-  html.intro-in .hs__ctas { animation: in-up 1300ms var(--ease) 2900ms both; }
-  html.intro-in .hs__pause { animation: in-fade 1000ms var(--ease) 3400ms both; }
+  html.intro-in .hs__title { animation: in-up 1300ms var(--ease) 1700ms both; }
+  html.intro-in .hs__line { animation: in-up 1300ms var(--ease) 1850ms both; }
+  html.intro-in .hs__ctas { animation: in-up 1300ms var(--ease) 2000ms both; }
+  html.intro-in .hs__pause { animation: in-fade 1000ms var(--ease) 2500ms both; }
   html.intro:not(.intro-in) main > :first-child:not([data-hero]) { opacity: 0; transform: translateY(12px); }
   html.intro-in main > :first-child:not([data-hero]) { animation: in-up 1200ms var(--ease) 600ms both; }
   @keyframes in-up { from { opacity: 0; transform: translateY(12px); } to { opacity: 1; transform: none; } }
