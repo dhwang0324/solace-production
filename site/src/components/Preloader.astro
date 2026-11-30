@@ -39,13 +39,13 @@ const stops = [[0,'#FFFFFF'],[.14,'#D9E6F0'],[.30,'#8FA7B8'],[.44,'#3A4F5D'],[.4
     clip-path: inset(0 0 0 0); transition: clip-path 1100ms cubic-bezier(.77, 0, .18, 1);
   }
   .pl.pl--wipe { clip-path: inset(0 0 100% 0); }
-  .pl__stage { display: flex; flex-direction: column; align-items: center; gap: 64px; width: min(80vw, 300px); transition: opacity 450ms var(--ease), transform 600ms var(--ease); }
+  .pl__stage { display: flex; flex-direction: column; align-items: center; gap: 46px; width: min(78vw, 260px); transition: opacity 450ms var(--ease), transform 600ms var(--ease); }
   .pl--out .pl__stage { opacity: 0; transform: translateY(-14px); }
-  .pl__spin { filter: drop-shadow(0 22px 22px rgba(35,48,54,.26)); }
-  .pl__mark { width: min(62vw, 270px); height: auto; display: block; overflow: visible;
-    animation: pl-spin 2600ms cubic-bezier(.16, .75, .12, 1) both; transform-origin: 50% 50%; }
-  @keyframes pl-spin { 0% { transform: rotate(-720deg) scale(.55); opacity: 0; } 14% { opacity: 1; } 100% { transform: rotate(0) scale(1); opacity: 1; } }
-  .pl__glint { animation: pl-glint 2400ms ease-in-out 2300ms infinite; }
+  .pl__spin { filter: drop-shadow(0 14px 14px rgba(35,48,54,.26)); }
+  .pl__mark { width: min(36vw, 132px); height: auto; display: block; overflow: visible;
+    animation: pl-spin 2300ms cubic-bezier(.1, .85, .18, 1) both; transform-origin: 50% 50%; }
+  @keyframes pl-spin { 0% { transform: rotate(-2520deg) scale(.5); opacity: 0; } 6% { opacity: 1; } 100% { transform: rotate(0) scale(1); opacity: 1; } }
+  .pl__glint { animation: pl-glint 2400ms ease-in-out 2400ms infinite; }
   @keyframes pl-glint { 0% { transform: translateX(0) rotate(16deg); } 60%, 100% { transform: translateX(700px) rotate(16deg); } }
   .pl__meter { width: 100%; opacity: 0; animation: pl-meter 700ms var(--ease) 500ms forwards; }
   @keyframes pl-meter { to { opacity: 1; } }
@@ -60,15 +60,15 @@ const stops = [[0,'#FFFFFF'],[.14,'#D9E6F0'],[.30,'#8FA7B8'],[.44,'#3A4F5D'],[.4
 
   /* Entrance once the curtain starts to lift: header drops in, the banner settles, the headline lines rise one after another */
   html.intro:not(.intro-in) .site-header { opacity: 0; transform: translateY(-22px); }
-  html.intro-in .site-header { animation: in-down 1000ms var(--ease) 250ms both; }
+  html.intro-in .site-header { animation: in-down 1000ms var(--ease) 800ms both; }
   html.intro:not(.intro-in) .hs__title, html.intro:not(.intro-in) .hs__line, html.intro:not(.intro-in) .hs__ctas,
   html.intro:not(.intro-in) .hs__pause { opacity: 0; transform: translateY(26px); }
-  html.intro-in .hs__title { animation: in-up 1100ms var(--ease) 450ms both; }
-  html.intro-in .hs__line { animation: in-up 1100ms var(--ease) 600ms both; }
-  html.intro-in .hs__ctas { animation: in-up 1100ms var(--ease) 750ms both; }
-  html.intro-in .hs__pause { animation: in-fade 900ms var(--ease) 1100ms both; }
+  html.intro-in .hs__title { animation: in-up 1100ms var(--ease) 1000ms both; }
+  html.intro-in .hs__line { animation: in-up 1100ms var(--ease) 1150ms both; }
+  html.intro-in .hs__ctas { animation: in-up 1100ms var(--ease) 1300ms both; }
+  html.intro-in .hs__pause { animation: in-fade 900ms var(--ease) 1700ms both; }
   html.intro:not(.intro-in) .hs__media { transform: scale(1.1); }
-  html.intro-in .hs__media { animation: in-settle 2200ms cubic-bezier(.16, .75, .2, 1) 150ms both; }
+  html.intro-in .hs__media { animation: in-settle 2200ms cubic-bezier(.16, .75, .2, 1) 0ms both; }
   html.intro:not(.intro-in) main > :first-child:not([data-hero]) { opacity: 0; transform: translateY(26px); }
   html.intro-in main > :first-child:not([data-hero]) { animation: in-up 1100ms var(--ease) 450ms both; }
   @keyframes in-up { from { opacity: 0; transform: translateY(26px); } to { opacity: 1; transform: none; } }

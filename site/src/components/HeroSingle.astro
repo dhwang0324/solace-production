@@ -100,7 +100,7 @@ const { poster, video, reveal, flow = false, words, cta, cta2 } = Astro.props;
   .hs__pause:hover { color: var(--white); }
 
   /* Centred copy */
-  .hs__copy { position: absolute; left: 50%; bottom: 112px; transform: translateX(-50%); width: min(90%, 820px); text-align: center; }
+  .hs__copy { position: absolute; left: 50%; bottom: 112px; transform: translateX(-50%); translate: 0 var(--sy, 0px); width: min(90%, 820px); text-align: center; }
   .hs__title { font-size: clamp(26px, 2.6vw, 38px); letter-spacing: .3em; margin-right: -.3em; }
   .hs__line { font-size: 17px; margin: 14px 0 28px; display: flex; justify-content: center; gap: 8px; }
   .hs__words { font-weight: 600; }

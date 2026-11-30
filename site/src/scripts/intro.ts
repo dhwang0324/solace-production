@@ -16,10 +16,13 @@ if (pl && root.classList.contains('intro')) {
   // Milestones that really happen while the page loads
   if (document.readyState !== 'loading') bump(30);
   document.addEventListener('DOMContentLoaded', () => bump(30), { once: true });
-  document.fonts?.ready.then(() => bump(62));
-  const hero = new Image();
-  hero.onload = hero.onerror = () => bump(86);
-  hero.src = '/hero/glass-1600.webp';
+  document.fonts?.ready.then(() => bump(40));
+  // Background first: the still, then the exact size the live banner will use, so nothing pops in when the curtain lifts
+  const px = window.innerWidth * Math.min(window.devicePixelRatio || 1, 2);
+  const big = px > 2200 ? '/hero/glass-4096.webp' : px > 1300 ? '/hero/glass-2560.webp' : '/hero/glass-1600.webp';
+  const load = (src: string) => new Promise<void>((res) => { const im = new Image(); im.onload = im.onerror = () => res(); im.src = src; });
+  load('/hero/glass-1600.webp').then(() => bump(55));
+  Promise.race([load(big), new Promise((r) => window.setTimeout(r, 4500))]).then(() => bump(88));
   const loaded = () => bump(100);
   if (document.readyState === 'complete') loaded(); else window.addEventListener('load', loaded, { once: true });
 

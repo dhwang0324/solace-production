@@ -81,6 +81,25 @@ if (!reduceMotion) {
 /* Reveal on scroll */
 // A fully clipped element never reports as intersecting, so clip reveals are
 // triggered by watching their parent instead.
+/* [data-stagger]: each child with data-reveal gets a growing delay */
+document.querySelectorAll<HTMLElement>('[data-stagger]').forEach((box) => {
+  [...box.children].forEach((child, i) => (child as HTMLElement).style.setProperty('--d', `${i * 90}ms`));
+});
+
+/* Banner: as you scroll away the headline drifts up and fades */
+const heroEl = document.querySelector<HTMLElement>('[data-hero]');
+if (heroEl && !reduceMotion) {
+  const copy = heroEl.querySelector<HTMLElement>('.hs__copy');
+  let ticking = false;
+  const paint = () => {
+    ticking = false;
+    const p = Math.min(1, Math.max(0, window.scrollY / (heroEl.offsetHeight * 0.7)));
+    if (copy) { copy.style.setProperty('--sy', `${-p * 70}px`); copy.style.opacity = String(1 - p * 1.25); }
+  };
+  window.addEventListener('scroll', () => { if (!ticking) { ticking = true; requestAnimationFrame(paint); } }, { passive: true });
+  paint();
+}
+
 function startReveal() {
 const revealEls = [...document.querySelectorAll<HTMLElement>('[data-reveal], [data-clip]')];
 if (reduceMotion || !('IntersectionObserver' in window)) {

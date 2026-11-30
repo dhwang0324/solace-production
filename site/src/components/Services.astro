@@ -10,17 +10,17 @@ const icons: Record<string, string> = {
 };
 ---
 <div class:list={['services', { detailed }]}>
-  <div class="intro" data-reveal>
-    <p class="label">[ Services ]</p>
-    <p class="lead">{intro}</p>
+  <div class="intro">
+    <p class="label" data-reveal="both" data-wipe>[ Services ]</p>
+    <p class="lead" data-reveal="both" data-split>{intro}</p>
   </div>
-  {serviceGroups.map((g) => (
-    <div class="group" data-reveal>
+  {serviceGroups.map((g, gi) => (
+    <div class="group" data-reveal="both" style={`--d:${(gi + 1) * 140}ms`}>
       <span class="svc-ico" aria-hidden="true" set:html={icons[g.name] ?? ''} />
       <p class="label">{g.no}</p>
       <h3 class="caps">{g.name}</h3>
       {detailed && <p class="sum">{g.summary}</p>}
-      <ul>{g.items.map((it) => <li>{it}</li>)}</ul>
+      <ul data-stagger>{g.items.map((it) => <li data-reveal="both">{it}</li>)}</ul>
     </div>
   ))}
 </div>

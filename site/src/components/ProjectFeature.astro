@@ -2,12 +2,12 @@
 import Placeholder from './Placeholder.astro';
 import Shot from './Shot.astro';
 import type { Project } from '../data/projects';
-interface Props { project: Project; large?: boolean; headingLevel?: 'h2' | 'h3' }
-const { project, headingLevel = 'h3' } = Astro.props;
+interface Props { project: Project; large?: boolean; headingLevel?: 'h2' | 'h3'; delay?: number }
+const { project, headingLevel = 'h3', delay = 0 } = Astro.props;
 const H = headingLevel;
 const cats = project.services ?? [];
 ---
-<article class="project" data-cats={cats.join('|')} data-reveal>
+<article class="project" data-cats={cats.join('|')} data-reveal="both" style={`--d:${delay}ms`}>
   <a class="media" href={`/work/${project.slug}/`} aria-label={`${project.client} — view project`}>
     {project.cover
       ? <Shot shot={project.cover} sizes="(max-width: 767px) 100vw, 60vw" class="cover" />

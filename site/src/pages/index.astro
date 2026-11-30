@@ -17,8 +17,8 @@ import { filters } from '../data/site';
 
   <section class="statement-row pad" id="about" aria-labelledby="about-h">
     <div class="inner about">
-      <p class="label" id="about-h" data-reveal>[ About the studio ]</p>
-      <p class="statement" data-reveal>
+      <p class="label" id="about-h" data-reveal="both" data-wipe>[ About the studio ]</p>
+      <p class="statement" data-reveal="both" data-split>
         A website is where the relationship starts, not where it ends.{' '}
         <span class="fade">So we stay — designing, shooting, building and improving as your business grows.</span>
       </p>
@@ -29,16 +29,16 @@ import { filters } from '../data/site';
     <div class="inner">
       <div class="work-top">
         <div>
-          <h2 class="section-caps" id="work-h">Latest: Selected work</h2>
-          <a class="more link-u" href="/work/">MORE</a>
+          <h2 class="section-caps" id="work-h" data-reveal="both" data-split>Latest: Selected work</h2>
+          <a class="more link-u" href="/work/" data-reveal="both" style="--d:200ms">MORE</a>
         </div>
-        <nav class="chips" aria-label="Browse work by service">
-          <a class="chip is-on" href="/work/">All</a>
-          {filters.map((f) => <a class="chip" href={`/work/?filter=${encodeURIComponent(f)}`}>{f}</a>)}
+        <nav class="chips" aria-label="Browse work by service" data-stagger>
+          <a class="chip is-on" href="/work/" data-reveal="both">All</a>
+          {filters.map((f) => <a class="chip" href={`/work/?filter=${encodeURIComponent(f)}`} data-reveal="both">{f}</a>)}
         </nav>
       </div>
       <div class="projects">
-        {projects.slice(0, 2).map((p) => <ProjectFeature project={p} />)}
+        {projects.slice(0, 2).map((p, i) => <ProjectFeature project={p} delay={i * 160} />)}
       </div>
     </div>
   </section>
