@@ -1,0 +1,24 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 440" width="1200" height="880" style="overflow:visible"><defs>
+<linearGradient id="gv1" gradientUnits="userSpaceOnUse" x1="0" y1="40" x2="0" y2="262"><stop offset="0" stop-color="#FFFFFF"/><stop offset="0.14" stop-color="#D9E6F0"/><stop offset="0.3" stop-color="#8FA7B8"/><stop offset="0.44" stop-color="#3A4F5D"/><stop offset="0.485" stop-color="#0E1A22"/><stop offset="0.5" stop-color="#E6F1F8"/><stop offset="0.58" stop-color="#FFFFFF"/><stop offset="0.74" stop-color="#B7CBDA"/><stop offset="0.9" stop-color="#6F8CA1"/><stop offset="1" stop-color="#DDEAF3"/></linearGradient>
+<linearGradient id="sv1" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#fff" stop-opacity="0"/><stop offset=".5" stop-color="#fff" stop-opacity=".95"/><stop offset="1" stop-color="#fff" stop-opacity="0"/></linearGradient>
+<linearGradient id="iv1" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#7FD3FF"/><stop offset=".3" stop-color="#C7A6FF"/><stop offset=".55" stop-color="#FFC4A3"/><stop offset=".8" stop-color="#9FFFD6"/><stop offset="1" stop-color="#7FB8FF"/></linearGradient>
+<linearGradient id="fv1" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fff" stop-opacity="1"/><stop offset="1" stop-color="#fff" stop-opacity="0"/></linearGradient>
+<mask id="mv1" maskUnits="userSpaceOnUse" x="0" y="296" width="600" height="150"><rect x="0" y="296" width="600" height="150" fill="url(#fv1)"/></mask>
+<clipPath id="cv1"><path d="M 20 152 C 120 150 215 146 262 108 C 300 78 370 40 505 70 C 400 66 345 92 322 134 C 312 150 300 160 280 164 C 200 170 110 156 20 152 Z"/><path d="M 20 152 C 120 150 215 146 262 108 C 300 78 370 40 505 70 C 400 66 345 92 322 134 C 312 150 300 160 280 164 C 200 170 110 156 20 152 Z" transform="rotate(180 300 150)"/></clipPath>
+<filter id="bv1" x="-20%" y="-60%" width="140%" height="240%">
+<feGaussianBlur in="SourceAlpha" stdDeviation="2.6" result="bl"/>
+<feSpecularLighting in="bl" surfaceScale="7" specularConstant="1.3" specularExponent="22" lighting-color="#ffffff" result="sp"><feDistantLight azimuth="235" elevation="44"/></feSpecularLighting>
+<feComposite in="sp" in2="SourceAlpha" operator="in" result="spi"/>
+<feComposite in="SourceGraphic" in2="spi" operator="arithmetic" k1="0" k2="1" k3=".85" k4="0"/>
+<feDropShadow dx="0" dy="16" stdDeviation="13" flood-color="rgba(35,48,54,.38)" flood-opacity="1"/>
+</filter>
+<filter id="wv1" x="-10%" y="-40%" width="120%" height="200%"><feDropShadow dx="0" dy="6" stdDeviation="5" flood-color="rgba(35,48,54,.38)" flood-opacity=".9"/></filter>
+</defs>
+
+<g filter="url(#bv1)"><g fill="none" stroke="#0A1218" stroke-opacity=".55" stroke-width="4" stroke-linejoin="round"><path d="M 20 152 C 120 150 215 146 262 108 C 300 78 370 40 505 70 C 400 66 345 92 322 134 C 312 150 300 160 280 164 C 200 170 110 156 20 152 Z"/><path d="M 20 152 C 120 150 215 146 262 108 C 300 78 370 40 505 70 C 400 66 345 92 322 134 C 312 150 300 160 280 164 C 200 170 110 156 20 152 Z" transform="rotate(180 300 150)"/></g>
+<g fill="url(#gv1)"  stroke-opacity="1"><path d="M 20 152 C 120 150 215 146 262 108 C 300 78 370 40 505 70 C 400 66 345 92 322 134 C 312 150 300 160 280 164 C 200 170 110 156 20 152 Z"/><path d="M 20 152 C 120 150 215 146 262 108 C 300 78 370 40 505 70 C 400 66 345 92 322 134 C 312 150 300 160 280 164 C 200 170 110 156 20 152 Z" transform="rotate(180 300 150)"/></g>
+<g fill="none" stroke="#fff" stroke-opacity=".9" stroke-width="1.5" stroke-linejoin="round"><path d="M 20 152 C 120 150 215 146 262 108 C 300 78 370 40 505 70 C 400 66 345 92 322 134 C 312 150 300 160 280 164 C 200 170 110 156 20 152 Z"/><path d="M 20 152 C 120 150 215 146 262 108 C 300 78 370 40 505 70 C 400 66 345 92 322 134 C 312 150 300 160 280 164 C 200 170 110 156 20 152 Z" transform="rotate(180 300 150)"/></g>
+<g clip-path="url(#cv1)"><rect x="150" y="30" width="46" height="260" fill="url(#sv1)" transform="rotate(16 173 150)" opacity=".85"/><rect x="330" y="30" width="22" height="260" fill="url(#sv1)" transform="rotate(16 341 150)" opacity=".75"/></g>
+</g>
+<text x="300" y="385" text-anchor="middle" font-family="Hanken Grotesk, sans-serif" font-weight="500" font-size="38" letter-spacing="16" fill="#1F2627"    >SOLACE</text>
+</svg>
