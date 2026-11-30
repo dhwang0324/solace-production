@@ -58,21 +58,29 @@ const stops = [[0,'#FFFFFF'],[.14,'#D9E6F0'],[.30,'#8FA7B8'],[.44,'#3A4F5D'],[.4
   .pl__pct { letter-spacing: .12em; font-variant-numeric: tabular-nums; color: var(--ink); }
   .pl__pct b { font-weight: 400; display: inline-block; min-width: 3ch; text-align: right; }
 
-  /* Entrance once the curtain starts to lift: header drops in, the banner settles, the headline lines rise one after another */
-  html.intro:not(.intro-in) .site-header { opacity: 0; transform: translateY(-22px); }
-  html.intro-in .site-header { animation: in-down 1000ms var(--ease) 800ms both; }
+  /* Entrance once the curtain starts to lift: the chrome forms from left to right (a soft edge sweeps across, blur clearing as it goes),
+     then the header, headline and buttons fade in, and the sections below fade in as they are scrolled to */
+  html:is(.intro, .intro-in):not(.intro-formed) .hs__media {
+    -webkit-mask-image: linear-gradient(90deg, #000 0, #000 34%, transparent 66%); mask-image: linear-gradient(90deg, #000 0, #000 34%, transparent 66%);
+    -webkit-mask-size: 330% 100%; mask-size: 330% 100%; -webkit-mask-repeat: no-repeat; mask-repeat: no-repeat;
+  }
+  html.intro:not(.intro-in) .hs__media { -webkit-mask-position: 100% 0; mask-position: 100% 0; filter: blur(10px); }
+  html.intro-in:not(.intro-formed) .hs__media { animation: form-lr 3200ms cubic-bezier(.45, .05, .2, 1) 450ms both; }
+  html.intro-formed .hs__media { -webkit-mask: none; mask: none; animation: none; filter: none; }
+  @keyframes form-lr {
+    from { -webkit-mask-position: 100% 0; mask-position: 100% 0; filter: blur(10px); }
+    to { -webkit-mask-position: 0 0; mask-position: 0 0; filter: blur(0); }
+  }
+  html.intro:not(.intro-in) .site-header { opacity: 0; }
+  html.intro-in .site-header { animation: in-fade 1200ms var(--ease) 2200ms both; }
   html.intro:not(.intro-in) .hs__title, html.intro:not(.intro-in) .hs__line, html.intro:not(.intro-in) .hs__ctas,
-  html.intro:not(.intro-in) .hs__pause { opacity: 0; transform: translateY(26px); }
-  html.intro-in .hs__title { animation: in-up 1100ms var(--ease) 1000ms both; }
-  html.intro-in .hs__line { animation: in-up 1100ms var(--ease) 1150ms both; }
-  html.intro-in .hs__ctas { animation: in-up 1100ms var(--ease) 1300ms both; }
-  html.intro-in .hs__pause { animation: in-fade 900ms var(--ease) 1700ms both; }
-  html.intro:not(.intro-in) .hs__media { transform: scale(1.1); }
-  html.intro-in .hs__media { animation: in-settle 2200ms cubic-bezier(.16, .75, .2, 1) 0ms both; }
-  html.intro:not(.intro-in) main > :first-child:not([data-hero]) { opacity: 0; transform: translateY(26px); }
-  html.intro-in main > :first-child:not([data-hero]) { animation: in-up 1100ms var(--ease) 450ms both; }
-  @keyframes in-up { from { opacity: 0; transform: translateY(26px); } to { opacity: 1; transform: none; } }
-  @keyframes in-down { from { opacity: 0; transform: translateY(-22px); } to { opacity: 1; transform: none; } }
+  html.intro:not(.intro-in) .hs__pause { opacity: 0; transform: translateY(12px); }
+  html.intro-in .hs__title { animation: in-up 1300ms var(--ease) 2500ms both; }
+  html.intro-in .hs__line { animation: in-up 1300ms var(--ease) 2700ms both; }
+  html.intro-in .hs__ctas { animation: in-up 1300ms var(--ease) 2900ms both; }
+  html.intro-in .hs__pause { animation: in-fade 1000ms var(--ease) 3400ms both; }
+  html.intro:not(.intro-in) main > :first-child:not([data-hero]) { opacity: 0; transform: translateY(12px); }
+  html.intro-in main > :first-child:not([data-hero]) { animation: in-up 1200ms var(--ease) 600ms both; }
+  @keyframes in-up { from { opacity: 0; transform: translateY(12px); } to { opacity: 1; transform: none; } }
   @keyframes in-fade { from { opacity: 0; } to { opacity: 1; } }
-  @keyframes in-settle { from { transform: scale(1.1); } to { transform: scale(1); } }
 </style>

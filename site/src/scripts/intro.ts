@@ -38,6 +38,8 @@ if (pl && root.classList.contains('intro')) {
         root.classList.add('intro-in');
         document.dispatchEvent(new Event('solace:intro-in'));
         window.setTimeout(() => { root.classList.remove('intro'); pl.remove(); }, 1250);
+        // Once the chrome has formed, drop the mask so the live banner runs unmasked
+        window.setTimeout(() => root.classList.add('intro-formed'), 4000);
       }, 380);
     }, 420);
   };
