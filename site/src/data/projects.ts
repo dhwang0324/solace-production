@@ -1,4 +1,8 @@
 import type { ImageMetadata } from 'astro';
+import k1Cover from '../assets/work/kitchen-121/cover.jpg';
+import k1Detail1 from '../assets/work/kitchen-121/detail-1.jpg';
+import k1Detail2 from '../assets/work/kitchen-121/detail-2.jpg';
+import k1Phone from '../assets/work/kitchen-121/phone.jpg';
 import nxCover from '../assets/work/nail-xpress/cover.jpg';
 import nxDetail1 from '../assets/work/nail-xpress/detail-1.jpg';
 import nxDetail2 from '../assets/work/nail-xpress/detail-2.jpg';
@@ -38,6 +42,21 @@ export interface Project {
 }
 
 const allProjects: Project[] = [
+  {
+    slug: 'kitchen-121',
+    client: 'Kitchen 121',
+    industry: 'Restaurant',
+    website: 'https://kitchen121.com/',
+    services: ['Web design/development', 'Photography'],
+    summary: 'Website design and development, with photography, for Kitchen 121, a restaurant.',
+    cover: { src: k1Cover, alt: 'Kitchen 121 homepage: a full-width photo of fried chicken, sushi rolls and a bowl on wooden trays, with the headline “Fresh Begins Here!” and Order Now and See the Menu links.', caption: 'Homepage, desktop' },
+    details: [
+      { src: k1Detail1, alt: 'Kitchen 121 “Signature dishes” section with three photo cards: 121 Signature Chicken, 121 Rolls, and Bowls & Salads.', caption: 'Signature dishes' },
+      { src: k1Detail2, alt: 'Kitchen 121 chef section with the heading “Chef-crafted, since 2017” beside a photo of a chef slicing a sushi roll.', caption: 'Chef section' },
+    ],
+    phone: { src: k1Phone, alt: 'Kitchen 121 homepage on a phone.', caption: 'Homepage, phone' },
+    tone: 'c',
+  },
   {
     slug: 'nail-xpress',
     client: 'Nail Xpress',
