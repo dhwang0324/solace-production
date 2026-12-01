@@ -28,7 +28,7 @@ const cats = project.services ?? [];
   .media :global(.ph) { height: clamp(420px, 42vw, 640px); transition: transform 900ms var(--ease); }
   .project { min-width: 0; }
   .media:hover :global(.ph), .media:hover :global(.cover img) { transform: scale(1.03); }
-  .meta { display: flex; justify-content: space-between; align-items: center; gap: 16px; margin-top: 14px; flex-wrap: wrap; }
+  .meta { display: flex; flex-direction: column; align-items: flex-start; gap: 12px; margin-top: 14px; }
   .name { font-size: 17px; font-weight: 600; text-transform: uppercase; letter-spacing: .01em; }
   .name a:hover { color: var(--slate); }
   .tags { display: flex; gap: 6px; flex-wrap: wrap; }
