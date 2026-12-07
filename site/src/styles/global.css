@@ -8,6 +8,10 @@
   --blue: #788A95;
   --sky: #A5C9E1;
   --gray: #A2A4A5;
+  /* Stronger blue accent for the home banner (2026-12-07); the pale --sky stays for glows and borders */
+  --azure: #286ECD;
+  --azure-mid: #468CD7;
+  --azure-light: #6EAFEE;
 
   --sans: 'Hanken Grotesk', system-ui, sans-serif;
   --mono: 'IBM Plex Mono', ui-monospace, monospace;

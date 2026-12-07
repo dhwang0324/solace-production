@@ -76,6 +76,13 @@ const { poster, video, reveal, flow = false, words, cta, cta2 } = Astro.props;
   .hs__ctas { display: flex; flex-wrap: wrap; justify-content: center; gap: 12px; }
   .hs--light .hs__cta { min-height: 52px; padding-inline: 30px; font-size: 15px; box-shadow: 0 12px 30px rgba(31,38,39,.22); }
   .hs--light .btn-glass { min-height: 52px; padding-inline: 30px; font-size: 15px; }
+  /* Blue accent: the chrome is tinted blue but keeps some of its rainbow (colour blend at half strength).
+     It sits inside the picture layer so the intro veil covers it, and the strip under the header is left clear so the menu bar looks the same. */
+  .hs--light .hs__media::before {
+    content: ''; position: absolute; inset: 0; z-index: 2; pointer-events: none; mix-blend-mode: color; opacity: .45;
+    background: linear-gradient(120deg, var(--azure), var(--azure-light) 60%, var(--azure-mid));
+    -webkit-mask-image: linear-gradient(to bottom, transparent 0, transparent 96px, #000 240px); mask-image: linear-gradient(to bottom, transparent 0, transparent 96px, #000 240px);
+  }
   .hs--light .hs__pause { color: var(--slate); }
   .hs--light .hs__pause:hover { color: var(--ink); }
   [data-flow-hero] { touch-action: pan-y; }
