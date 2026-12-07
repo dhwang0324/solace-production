@@ -55,6 +55,9 @@ export interface Project {
   deliverables?: string[]; // shown in the facts row (services is used for filters and tags)
   stats?: { value: string; label: string }[];
   palette?: { name: string; hex: string }[];
+  typography?: { name: string; role: string; sample: string; family: string; weight?: number; italic?: boolean; upper?: boolean; tracking?: string }[]; // fonts as used on the client's site
+  features?: string[]; // what the site does, read from the live site (the user confirms)
+  pages?: string[];
   challenge?: string;
   strategy?: string;
   design?: string;
@@ -75,6 +78,21 @@ const allProjects: Project[] = [
     industry: 'Restaurant',
     website: 'https://kitchen121.com/',
     services: ['Web design/development', 'Photography'],
+    typography: [
+      { name: 'DM Serif Display', role: 'Headings', family: "'Client DM Serif Display', Georgia, serif", sample: 'Signature dishes' },
+      { name: 'Barlow Condensed', role: 'Labels, prices and buttons', family: "'Client Barlow Condensed', sans-serif", weight: 700, upper: true, tracking: '.05em', sample: 'Order Duluth now' },
+      { name: 'Barlow', role: 'Body text', family: "'Client Barlow', sans-serif", weight: 400, sample: 'House-crafted 1.5 lb chicken breast.' },
+    ],
+    features: [
+      'Duluth and Hamilton Mill kitchen switch on the menu',
+      'An Order button for each kitchen, with online ordering',
+      'Menu with food photos, prices and spicy markers',
+      'Catering platters with prices',
+      'Locations page with hours, phone and directions',
+      'Phone menu with order buttons',
+      'Links to the delivery apps',
+    ],
+    pages: ['Home', 'Menu', 'Catering', 'Locations'],
     summary: 'Website design and development, with photography, for Kitchen 121, a restaurant.',
     deliverables: ['Web design', 'Web development'],
     challenge: 'Kitchen121 needed a modern website that better represented the restaurant and made it easy for customers to explore the brand online.',
@@ -115,6 +133,20 @@ const allProjects: Project[] = [
     location: 'Marietta, Georgia',
     website: 'https://xpressnailssalon.com/',
     services: ['Web design/development'],
+    typography: [
+      { name: 'Inter Extra Light', role: 'Headings', family: "'Client Inter', sans-serif", weight: 200, sample: 'Services & Pricing' },
+      { name: 'Instrument Serif Italic', role: 'Small introductions and accents', family: "'Client Instrument Serif', Georgia, serif", italic: true, sample: 'Our philosophy' },
+      { name: 'Inter Light', role: 'Body text, navigation and buttons', family: "'Client Inter', sans-serif", weight: 300, sample: 'A closer look at our nail work and the studio itself.' },
+    ],
+    features: [
+      'Services and pricing with category tabs: manicures, pedicures, acrylic, polish changes, waxing and kids',
+      'Book Appointment buttons through the site',
+      'Gallery of nail work and the studio',
+      'Guest reviews and an Instagram strip on the homepage',
+      'Contact page with hours, phone, address and social links',
+      'Phone menu',
+    ],
+    pages: ['Home', 'Services', 'Gallery', 'Contact'],
     summary: 'Website design and development for Nail Xpress, a nail salon in Marietta, Georgia.',
     // Colours taken from the live site's own stylesheet (xpressnailssalon.com)
     palette: [
@@ -151,6 +183,22 @@ const allProjects: Project[] = [
     website: 'https://guerreroboxinggym.com/',
     services: ['Web design/development', 'Photography', 'Video'],
     deliverables: ['Strategy', 'Copywriting', 'Web design', 'Development', 'Photography', 'Videography'],
+    typography: [
+      { name: 'Anton', role: 'Headings', family: "'Client Anton', Impact, sans-serif", upper: true, tracking: '.02em', sample: 'Train like a warrior' },
+      { name: 'Oswald', role: 'Labels, navigation and buttons', family: "'Client Oswald', Impact, sans-serif", weight: 500, upper: true, tracking: '.12em', sample: 'Explore training' },
+      { name: 'Inter', role: 'Body text', family: "'Client Inter', sans-serif", weight: 400, sample: 'Questions about training or membership?' },
+    ],
+    features: [
+      'English and Spanish language switch',
+      'Training schedule with class times and gym hours',
+      'Who we train: youth, adults, beginners and competitors',
+      'Coach profile with credentials',
+      'Photo gallery of the gym',
+      'Contact page with hours, phone, email and directions',
+      'Explore Training and Join the Gym buttons',
+      'Phone menu',
+    ],
+    pages: ['Home', 'Our Story', 'Training', 'Contact'],
     summary: 'Website design and development for Guerrero Boxing Gym, a family-owned boxing gym in Norcross, Georgia.',
     headline: 'A digital home built with the heart of a warrior.',
     stats: [

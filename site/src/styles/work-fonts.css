@@ -1,0 +1,9 @@
+/* The fonts used on the client sites, shown as type specimens on the project pages (all open-licence fonts).
+   Declared here with a "Client" prefix so they never clash with the Solace fonts. They only download when a specimen is on screen. */
+@font-face { font-family: 'Client DM Serif Display'; src: url('/fonts/work/dm-serif-display.woff2') format('woff2'); font-weight: 400; font-display: swap; }
+@font-face { font-family: 'Client Barlow Condensed'; src: url('/fonts/work/barlow-condensed-700.woff2') format('woff2'); font-weight: 700; font-display: swap; }
+@font-face { font-family: 'Client Barlow'; src: url('/fonts/work/barlow-400.woff2') format('woff2'); font-weight: 400; font-display: swap; }
+@font-face { font-family: 'Client Inter'; src: url('/fonts/work/inter-var.woff2') format('woff2'); font-weight: 100 900; font-display: swap; }
+@font-face { font-family: 'Client Instrument Serif'; src: url('/fonts/work/instrument-serif-italic.woff2') format('woff2'); font-weight: 400; font-style: italic; font-display: swap; }
+@font-face { font-family: 'Client Anton'; src: url('/fonts/work/anton.woff2') format('woff2'); font-weight: 400; font-display: swap; }
+@font-face { font-family: 'Client Oswald'; src: url('/fonts/work/oswald-var.woff2') format('woff2'); font-weight: 400 700; font-display: swap; }
