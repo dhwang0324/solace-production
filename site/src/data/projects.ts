@@ -49,6 +49,10 @@ const allProjects: Project[] = [
     website: 'https://kitchen121.com/',
     services: ['Web design/development', 'Photography'],
     summary: 'Website design and development, with photography, for Kitchen 121, a restaurant.',
+    deliverables: ['Web design', 'Web development'],
+    challenge: 'Kitchen121 needed a modern website that better represented the restaurant and made it easy for customers to explore the brand online.',
+    strategy: 'Solace designed and developed a custom website with a clean, food-focused layout, responsive mobile experience, and clear navigation built around the restaurant’s identity.',
+    results: 'The finished site was launched on Kitchen121’s existing domain and hosting, giving the business a polished digital presence that can continue evolving alongside the brand.',
     // Colours taken from the live site's own stylesheet (kitchen121.com)
     palette: [
       { name: 'Kitchen green', hex: '#0F6636' },
