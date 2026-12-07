@@ -1,6 +1,6 @@
 ---
 import Base from '../../layouts/Base.astro';
-import ProjectGallery from '../../components/ProjectGallery.astro';
+import ProjectTabs from '../../components/ProjectTabs.astro';
 import { projects, type Project } from '../../data/projects';
 
 export function getStaticPaths() {
@@ -37,39 +37,9 @@ const facts = [
       </dl>
     </div>
   </section>
-  {project.stats?.length ? (
-    <section class="pad stats-wrap" aria-label="At a glance">
-      <ul class="inner stats">
-        {project.stats.map((st, i) => (
-          <li data-reveal="both" style={`--d:${i * 90}ms`}><span class="stat-v">{st.value}</span><span class="label">{st.label}</span></li>
-        ))}
-      </ul>
-    </section>
-  ) : null}
-  {sections.length ? (
-    <section class="pad story">
-      <div class="inner cols">
-        {sections.map(([h, t], i) => (
-          <div class="col" data-reveal style={`--d:${i * 90}ms`}><h2 class="label">[ {h} ]</h2><p class="col-t">{t}</p></div>
-        ))}
-      </div>
-    </section>
-  ) : null}
-  <section class="pad gallery-wrap" aria-label="Project images">
-    <div class="inner" data-reveal><ProjectGallery project={project} /></div>
+  <section class="pad tabs-wrap" aria-label="Project">
+    <div class="inner" data-reveal><ProjectTabs project={project} sections={sections} /></div>
   </section>
-  {project.palette?.length ? (
-    <section class="pad palette-wrap" aria-label="Colour palette">
-      <div class="inner" data-reveal>
-        <p class="label">[ Palette ]</p>
-        <ul class="swatches">
-          {project.palette.map((c) => (
-            <li><span class="chip-sw" style={`background:${c.hex}`} aria-hidden="true"></span><span class="sw-name">{c.name}</span><span class="label">{c.hex}</span></li>
-          ))}
-        </ul>
-      </div>
-    </section>
-  ) : null}
   {projects.length > 1 && (
     <a class="next pad" href={`/work/${next.slug}/`}>
       <span class="inner"><span class="label">Next project</span><span class="next-name">{next.client} <span aria-hidden="true">→</span></span></span>
@@ -84,20 +54,7 @@ const facts = [
   .facts { display: grid; grid-template-columns: repeat(auto-fit, minmax(180px, 1fr)); gap: 8px 32px; margin-top: 34px; border-top: 1px solid var(--ink); border-bottom: 1px solid #E6E7E5; }
   .facts > div { padding: 16px 0; }
   .facts dd { margin-top: 4px; font-size: 15px; overflow-wrap: anywhere; }
-  .stats-wrap { border-bottom: 1px solid #E6E7E5; }
-  .stats { list-style: none; display: grid; grid-template-columns: repeat(3, 1fr); gap: 24px; padding: 44px 0; }
-  .stats li { display: flex; flex-direction: column; gap: 10px; }
-  .stat-v { font-size: clamp(48px, 6vw, 88px); line-height: .9; letter-spacing: -.04em; font-weight: 500; }
-  .story { padding-top: 56px; }
-  .cols { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 40px; padding-top: 28px; border-top: 1px solid #ECEDEB; }
-  .col-t { margin-top: 14px; font-size: clamp(18px, 1.5vw, 22px); line-height: 1.35; letter-spacing: -.01em; font-weight: 500; max-width: 30ch; }
-  .gallery-wrap { padding-top: 48px; padding-bottom: 72px; }
-  .palette-wrap { padding-bottom: 80px; }
-  .palette-wrap .inner { padding-top: 28px; border-top: 1px solid #ECEDEB; }
-  .swatches { list-style: none; display: grid; grid-template-columns: repeat(5, 1fr); gap: 14px; margin-top: 18px; }
-  .swatches li { display: flex; flex-direction: column; gap: 6px; }
-  .chip-sw { display: block; height: 92px; border: 1px solid #E1E2DF; border-radius: 10px; }
-  .sw-name { font-size: 14px; font-weight: 500; }
+  .tabs-wrap { padding-top: 40px; padding-bottom: 80px; }
   .next { display: block; background: var(--paper); padding-top: 64px; padding-bottom: 64px; }
   .next .inner { display: flex; justify-content: space-between; align-items: baseline; gap: 16px; }
   .next-name { font-size: clamp(28px, 4vw, 56px); font-weight: 500; letter-spacing: -.03em; }
@@ -105,8 +62,6 @@ const facts = [
   @media (max-width: 767px) {
     .head { padding-top: 40px; }
     .facts { grid-template-columns: 1fr 1fr; gap: 0 20px; }
-    .stats { grid-template-columns: 1fr; gap: 28px; padding: 32px 0; }
-    .swatches { grid-template-columns: repeat(2, 1fr); }
     .next .inner { flex-direction: column; }
   }
 </style>
