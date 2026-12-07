@@ -12,7 +12,7 @@ const load = async (shots: (NonNullable<Project['cover']> | undefined)[]): Promi
     return { shot: shot!, fullSrc: full.src };
   }));
 const desktop = await load([project.cover, ...(project.details ?? [])]);
-const mobile = await load([project.phone]);
+const mobile = await load(project.phones ?? []);
 const hasDetails = sections.length > 0 || !!project.stats?.length || !!project.palette?.length;
 const tabs = [
   desktop.length ? { id: 'desktop', label: 'Desktop', imgs: desktop } : null,
@@ -57,11 +57,11 @@ const tabs = [
             ) : null}
           </div>
         ) : (
-          <ul class="grid">
+          <ul class:list={['grid', { 'grid--phones': t.id === 'mobile' }]}>
             {t.imgs.map((it, n) => (
               <li class="cell">
-                <button type="button" class:list={['thumb', { 'is-mobile': t.id === 'mobile' }]} data-open data-full={it.fullSrc} data-cap={it.shot.caption} data-alt={it.shot.alt} aria-label={`Open large view: ${it.shot.caption}`}>
-                  <Picture src={it.shot.src} alt={it.shot.alt} formats={['avif', 'webp']} widths={[480, 720, 960, 1280].filter((w) => w <= it.shot.src.width)} sizes="(max-width: 767px) 92vw, 46vw" loading={i === 0 && n === 0 ? 'eager' : 'lazy'} />
+                <button type="button" class="thumb" data-open data-full={it.fullSrc} data-cap={it.shot.caption} data-alt={it.shot.alt} aria-label={`Open large view: ${it.shot.caption}`}>
+                  <Picture src={it.shot.src} alt={it.shot.alt} formats={['avif', 'webp']} widths={(t.id === 'mobile' ? [360, 540, 720, 1170] : [480, 720, 960, 1280]).filter((w) => w <= it.shot.src.width)} sizes={t.id === 'mobile' ? '(max-width: 767px) 46vw, 22vw' : '(max-width: 767px) 92vw, 46vw'} loading={i === 0 && n === 0 ? 'eager' : 'lazy'} />
                 </button>
                 <p class="label cap">{it.shot.caption}</p>
               </li>
@@ -99,10 +99,11 @@ const tabs = [
   .thumb :global(picture), .thumb :global(img) { display: block; width: 100%; height: 100%; }
   .thumb :global(img) { object-fit: cover; object-position: top; transition: transform 700ms var(--ease); }
   .thumb:hover :global(img) { transform: scale(1.03); }
-  /* A phone screenshot is tall: show it whole, centred on a quiet background, instead of cropping it */
-  .thumb.is-mobile { background: #EEF1F3; }
-  .thumb.is-mobile :global(picture) { width: auto; margin: 0 auto; }
-  .thumb.is-mobile :global(img) { width: auto; max-width: 100%; margin: 0 auto; object-fit: contain; object-position: center; }
+  /* Phone screenshots keep their own tall shape (no desktop-sized box): several phones side by side */
+  .grid--phones { grid-template-columns: repeat(4, 1fr); gap: 32px 20px; }
+  .grid--phones .thumb { aspect-ratio: 1170 / 2532; border-radius: 22px; background: var(--paper); }
+  .grid--phones .thumb :global(img) { object-fit: cover; object-position: top; }
+  @media (max-width: 1023px) { .grid--phones { grid-template-columns: repeat(3, 1fr); } }
   .thumb:focus-visible { outline: 2px solid var(--slate); outline-offset: 3px; }
   .cap { margin-top: 10px; }
   /* Details: information only */
@@ -132,6 +133,7 @@ const tabs = [
   .lb__prev { left: 22px; } .lb__next { right: 22px; }
   @media (max-width: 767px) {
     .grid { grid-template-columns: 1fr; gap: 24px; }
+    .grid--phones { grid-template-columns: 1fr 1fr; gap: 24px 14px; }
     .stats { grid-template-columns: 1fr; gap: 28px; }
     .lb__n { top: auto; bottom: 18px; margin-top: 0; } .lb__prev { left: calc(50% - 64px); } .lb__next { right: calc(50% - 64px); }
   }

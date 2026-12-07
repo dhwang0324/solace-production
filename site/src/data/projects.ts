@@ -1,16 +1,43 @@
 import type { ImageMetadata } from 'astro';
+import k1D1 from '../assets/work/kitchen-121/desktop-1.jpg';
+import k1D2 from '../assets/work/kitchen-121/desktop-2.jpg';
+import k1D3 from '../assets/work/kitchen-121/desktop-3.jpg';
+import k1D4 from '../assets/work/kitchen-121/desktop-4.jpg';
+import k1D5 from '../assets/work/kitchen-121/desktop-5.jpg';
+import k1D6 from '../assets/work/kitchen-121/desktop-6.jpg';
+import k1D7 from '../assets/work/kitchen-121/desktop-7.jpg';
+import k1M1 from '../assets/work/kitchen-121/mobile-1.jpg';
+import k1M2 from '../assets/work/kitchen-121/mobile-2.jpg';
+import k1M3 from '../assets/work/kitchen-121/mobile-3.jpg';
+import k1M4 from '../assets/work/kitchen-121/mobile-4.jpg';
+import k1M5 from '../assets/work/kitchen-121/mobile-5.jpg';
+import k1M6 from '../assets/work/kitchen-121/mobile-6.jpg';
+import nxD1 from '../assets/work/nail-xpress/desktop-1.jpg';
+import nxD2 from '../assets/work/nail-xpress/desktop-2.jpg';
+import nxD3 from '../assets/work/nail-xpress/desktop-3.jpg';
+import nxD4 from '../assets/work/nail-xpress/desktop-4.jpg';
+import nxD5 from '../assets/work/nail-xpress/desktop-5.jpg';
+import nxD6 from '../assets/work/nail-xpress/desktop-6.jpg';
+import nxD7 from '../assets/work/nail-xpress/desktop-7.jpg';
+import nxM1 from '../assets/work/nail-xpress/mobile-1.jpg';
+import nxM2 from '../assets/work/nail-xpress/mobile-2.jpg';
+import nxM3 from '../assets/work/nail-xpress/mobile-3.jpg';
+import nxM4 from '../assets/work/nail-xpress/mobile-4.jpg';
+import nxM5 from '../assets/work/nail-xpress/mobile-5.jpg';
+import gbD1 from '../assets/work/guerrero-boxing-gym/desktop-1.jpg';
+import gbD2 from '../assets/work/guerrero-boxing-gym/desktop-2.jpg';
+import gbD3 from '../assets/work/guerrero-boxing-gym/desktop-3.jpg';
+import gbD4 from '../assets/work/guerrero-boxing-gym/desktop-4.jpg';
+import gbD5 from '../assets/work/guerrero-boxing-gym/desktop-5.jpg';
+import gbD6 from '../assets/work/guerrero-boxing-gym/desktop-6.jpg';
+import gbM1 from '../assets/work/guerrero-boxing-gym/mobile-1.jpg';
+import gbM2 from '../assets/work/guerrero-boxing-gym/mobile-2.jpg';
+import gbM3 from '../assets/work/guerrero-boxing-gym/mobile-3.jpg';
+import gbM4 from '../assets/work/guerrero-boxing-gym/mobile-4.jpg';
+import gbM5 from '../assets/work/guerrero-boxing-gym/mobile-5.jpg';
 import k1Cover from '../assets/work/kitchen-121/cover.jpg';
-import k1Detail1 from '../assets/work/kitchen-121/detail-1.jpg';
-import k1Detail2 from '../assets/work/kitchen-121/detail-2.jpg';
-import k1Phone from '../assets/work/kitchen-121/phone.jpg';
 import nxCover from '../assets/work/nail-xpress/cover.jpg';
-import nxDetail1 from '../assets/work/nail-xpress/detail-1.jpg';
-import nxDetail2 from '../assets/work/nail-xpress/detail-2.jpg';
-import nxPhone from '../assets/work/nail-xpress/phone.jpg';
 import gbCover from '../assets/work/guerrero-boxing-gym/cover.jpg';
-import gbDetail1 from '../assets/work/guerrero-boxing-gym/detail-1.jpg';
-import gbDetail2 from '../assets/work/guerrero-boxing-gym/detail-2.jpg';
-import gbPhone from '../assets/work/guerrero-boxing-gym/phone.jpg';
 
 // Only confirmed facts go here. Leave a field out (undefined) until it is confirmed;
 // pages only render sections that have content.
@@ -36,7 +63,7 @@ export interface Project {
   results?: string;
   cover?: Shot;
   details?: Shot[];
-  phone?: Shot;
+  phones?: Shot[];
   tone: 'a' | 'b' | 'c'; // placeholder tone when an image is missing
   draft?: boolean; // true = kept out of the built site until the user approves it
 }
@@ -63,10 +90,22 @@ const allProjects: Project[] = [
     ],
     cover: { src: k1Cover, alt: 'Kitchen 121 homepage: a full-width photo of fried chicken, sushi rolls and a bowl on wooden trays, with the headline “Fresh Begins Here!” and Order Now and See the Menu links.', caption: 'Homepage, desktop' },
     details: [
-      { src: k1Detail1, alt: 'Kitchen 121 “Signature dishes” section with three photo cards: 121 Signature Chicken, 121 Rolls, and Bowls & Salads.', caption: 'Signature dishes' },
-      { src: k1Detail2, alt: 'Kitchen 121 chef section with the heading “Chef-crafted, since 2017” beside a photo of a chef slicing a sushi roll.', caption: 'Chef section' },
+      { src: k1D1, alt: 'Kitchen 121 homepage “Signature dishes” section with three photo cards: 121 Signature Chicken, 121 Rolls, and Bowls & Salads.', caption: 'Signature dishes' },
+      { src: k1D2, alt: 'Kitchen 121 menu page with a food photo header, a Duluth and Hamilton Mill kitchen switch, and an Order Duluth Now button.', caption: 'Menu: choose a kitchen and order' },
+      { src: k1D3, alt: 'Kitchen 121 menu page with Hamilton Mill selected, showing that kitchen’s address and an Order Hamilton Mill Now button.', caption: 'Menu: Hamilton Mill selected' },
+      { src: k1D4, alt: 'Kitchen 121 menu section for 121 Signature Chicken with four dish photos and a priced list.', caption: 'Menu: signature chicken' },
+      { src: k1D5, alt: 'Kitchen 121 menu section for 121 Special Roll with a large sushi photo and a priced list of rolls.', caption: 'Menu: special rolls' },
+      { src: k1D6, alt: 'Kitchen 121 catering page with chicken and roll platters, their descriptions and prices.', caption: 'Catering platters' },
+      { src: k1D7, alt: 'Kitchen 121 locations page for the Duluth kitchen with a storefront photo, address, hours, phone, and Order, Menu and Directions links.', caption: 'Locations with order buttons' },
     ],
-    phone: { src: k1Phone, alt: 'Kitchen 121 homepage on a phone.', caption: 'Homepage, phone' },
+    phones: [
+      { src: k1M1, alt: 'Kitchen 121 homepage on a phone with the headline “Fresh Begins Here!” and Order Now and See the Menu buttons.', caption: 'Homepage' },
+      { src: k1M2, alt: 'Kitchen 121 phone menu open, listing Home, Menu, Catering and Locations, with Order Duluth and Order Hamilton Mill buttons.', caption: 'Menu with order buttons' },
+      { src: k1M3, alt: 'Kitchen 121 menu page on a phone with the Duluth and Hamilton Mill kitchen switch.', caption: 'Menu: choose a kitchen' },
+      { src: k1M4, alt: 'Kitchen 121 signature chicken menu on a phone, with dish photos and prices.', caption: 'Menu: signature chicken' },
+      { src: k1M5, alt: 'Kitchen 121 Duluth location on a phone with a storefront photo, address, hours and phone number.', caption: 'Locations' },
+      { src: k1M6, alt: 'Kitchen 121 catering page on a phone with the party platter photo and price list.', caption: 'Catering' },
+    ],
     tone: 'c',
   },
   {
@@ -87,10 +126,21 @@ const allProjects: Project[] = [
     ],
     cover: { src: nxCover, alt: 'Nail Xpress homepage: a soft, blush-toned hero photo of a manicured hand beside the words Nail Xpress and a Book Appointment button.', caption: 'Homepage, desktop' },
     details: [
-      { src: nxDetail1, alt: 'Nail Xpress philosophy section with a photo of a manicure in progress and the heading “Care, considered down to the last detail.”', caption: 'Philosophy section' },
-      { src: nxDetail2, alt: 'Nail Xpress gallery section on a dark background showing three photos of the salon interior.', caption: 'Studio gallery' },
+      { src: nxD1, alt: 'Nail Xpress philosophy section with a photo of a manicure in progress and the heading “Care, considered down to the last detail.”', caption: 'Philosophy section' },
+      { src: nxD2, alt: 'Nail Xpress homepage section “A few favorites to begin with” with three nail photos.', caption: 'Featured services' },
+      { src: nxD3, alt: 'Nail Xpress Services & Pricing page with category tabs and a manicure price list.', caption: 'Services and pricing' },
+      { src: nxD4, alt: 'Nail Xpress Services & Pricing page with the Pedicures tab selected, showing pedicure descriptions and prices.', caption: 'Pricing: pedicures tab' },
+      { src: nxD5, alt: 'Nail Xpress gallery page headed “A studio built to be photographed.” with nail photos.', caption: 'Gallery page' },
+      { src: nxD6, alt: 'Nail Xpress dark homepage section “The studio, in a few frames.” with salon interior photos.', caption: 'Studio gallery' },
+      { src: nxD7, alt: 'Nail Xpress contact page headed “Let’s find you a time.” with hours, phone, address and social links.', caption: 'Contact page' },
     ],
-    phone: { src: nxPhone, alt: 'Nail Xpress homepage on a phone.', caption: 'Homepage, phone' },
+    phones: [
+      { src: nxM1, alt: 'Nail Xpress homepage on a phone with a manicured hand, the name Nail Xpress and a Book Appointment button.', caption: 'Homepage' },
+      { src: nxM2, alt: 'Nail Xpress philosophy section on a phone with its text and three numbers.', caption: 'Philosophy section' },
+      { src: nxM3, alt: 'Nail Xpress Services & Pricing page on a phone with category tabs and prices.', caption: 'Services and pricing' },
+      { src: nxM4, alt: 'Nail Xpress gallery page on a phone with nail photos.', caption: 'Gallery' },
+      { src: nxM5, alt: 'Nail Xpress contact page on a phone with hours, phone, address and social links.', caption: 'Contact' },
+    ],
     tone: 'b',
   },
   {
@@ -120,10 +170,20 @@ const allProjects: Project[] = [
     ],
     cover: { src: gbCover, alt: 'Guerrero Boxing Gym website section titled “A local gym with a fighter’s heart” with three photo cards: Built in Norcross, Every level, In your corner.', caption: 'About section, desktop' },
     details: [
-      { src: gbDetail1, alt: 'Guerrero Boxing Gym homepage hero on black with the headline “Train like a warrior.” in white and red.', caption: 'Homepage hero, desktop' },
-      { src: gbDetail2, alt: 'Guerrero Boxing Gym “Inside Guerrero” gallery with four training photos.', caption: 'Inside Guerrero gallery' },
+      { src: gbD1, alt: 'Guerrero Boxing Gym homepage hero on black with the headline “Train like a warrior.” in white and red.', caption: 'Homepage hero' },
+      { src: gbD2, alt: 'Guerrero Boxing Gym Our Story page with a section on Coach Lucio, his photo and credentials.', caption: 'Our Story: Coach Lucio' },
+      { src: gbD3, alt: 'Guerrero Boxing Gym Training page hero with the headline “Learn the craft. Earn the progress.”', caption: 'Training page' },
+      { src: gbD4, alt: 'Guerrero Boxing Gym training section “A place to start. A place to grow.” listing Youth, Adults, Beginners and Competitors.', caption: 'Who we train' },
+      { src: gbD5, alt: 'Guerrero Boxing Gym schedule “Evening training, Monday to Friday” with sparring and conditioning times and gym hours.', caption: 'Training schedule' },
+      { src: gbD6, alt: 'Guerrero Boxing Gym homepage banner “Monday–Friday 5:00–8:30 PM” above an “Inside Guerrero” photo gallery.', caption: 'Schedule banner and gallery' },
     ],
-    phone: { src: gbPhone, alt: 'Guerrero Boxing Gym homepage on a phone.', caption: 'Homepage, phone' },
+    phones: [
+      { src: gbM1, alt: 'Guerrero Boxing Gym homepage on a phone with the headline “Train like a warrior.” and Explore Training and Join the Gym buttons.', caption: 'Homepage' },
+      { src: gbM2, alt: 'Guerrero Boxing Gym “A local gym with a fighter’s heart” section on a phone with photo cards.', caption: 'About section' },
+      { src: gbM3, alt: 'Guerrero Boxing Gym Training page on a phone with the headline “Learn the craft. Earn the progress.”', caption: 'Training' },
+      { src: gbM4, alt: 'Guerrero Boxing Gym Our Story page on a phone with the headline “Built with the heart of a warrior.”', caption: 'Our Story' },
+      { src: gbM5, alt: 'Guerrero Boxing Gym contact page on a phone with the headline “Step into the gym.” over a group photo.', caption: 'Contact' },
+    ],
     tone: 'a',
   },
 ];
