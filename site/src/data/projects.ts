@@ -49,6 +49,14 @@ const allProjects: Project[] = [
     website: 'https://kitchen121.com/',
     services: ['Web design/development', 'Photography'],
     summary: 'Website design and development, with photography, for Kitchen 121, a restaurant.',
+    // Colours taken from the live site's own stylesheet (kitchen121.com)
+    palette: [
+      { name: 'Kitchen green', hex: '#0F6636' },
+      { name: 'Leaf', hex: '#58C98A' },
+      { name: 'Gold', hex: '#C9A23F' },
+      { name: 'Cream', hex: '#F6F1E8' },
+      { name: 'Charcoal', hex: '#242424' },
+    ],
     cover: { src: k1Cover, alt: 'Kitchen 121 homepage: a full-width photo of fried chicken, sushi rolls and a bowl on wooden trays, with the headline “Fresh Begins Here!” and Order Now and See the Menu links.', caption: 'Homepage, desktop' },
     details: [
       { src: k1Detail1, alt: 'Kitchen 121 “Signature dishes” section with three photo cards: 121 Signature Chicken, 121 Rolls, and Bowls & Salads.', caption: 'Signature dishes' },
@@ -65,6 +73,14 @@ const allProjects: Project[] = [
     website: 'https://xpressnailssalon.com/',
     services: ['Web design/development'],
     summary: 'Website design and development for Nail Xpress, a nail salon in Marietta, Georgia.',
+    // Colours taken from the live site's own stylesheet (xpressnailssalon.com)
+    palette: [
+      { name: 'Warm white', hex: '#FAF8F4' },
+      { name: 'Cream', hex: '#F4EDE2' },
+      { name: 'Taupe', hex: '#A89179' },
+      { name: 'Brown', hex: '#5C4632' },
+      { name: 'Charcoal', hex: '#26211C' },
+    ],
     cover: { src: nxCover, alt: 'Nail Xpress homepage: a soft, blush-toned hero photo of a manicured hand beside the words Nail Xpress and a Book Appointment button.', caption: 'Homepage, desktop' },
     details: [
       { src: nxDetail1, alt: 'Nail Xpress philosophy section with a photo of a manicure in progress and the heading “Care, considered down to the last detail.”', caption: 'Philosophy section' },
