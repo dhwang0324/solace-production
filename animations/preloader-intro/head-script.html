@@ -1,0 +1,21 @@
+    <script is:inline>
+      // Intro plays once per visit: on the first page a visitor lands on, never on later page switches or refreshes
+      // (a visit = one browser tab session). Not for reduced motion. ?intro forces it (testing), ?nointro skips it.
+      (function () { try {
+        var d = document.documentElement;
+        var q = location.search;
+        var force = /[?&]intro(=|&|$)/.test(q);
+        var nav = performance.getEntriesByType && performance.getEntriesByType('navigation')[0];
+        var type = nav && nav.type;
+        var seen = false;
+        try { seen = sessionStorage.getItem('solace-intro') === '1'; } catch (e) {}
+        // If storage is blocked, fall back to the referrer: coming from another page of this site means not a first visit
+        var inside = !!document.referrer && new URL(document.referrer).origin === location.origin;
+        var show = force || (!seen && !inside && type !== 'back_forward' && !/[?&]nointro(=|&|$)/.test(q));
+        if (!matchMedia('(prefers-reduced-motion: reduce)').matches && show) {
+          d.classList.add('intro');
+          try { sessionStorage.setItem('solace-intro', '1'); } catch (e) {}
+          setTimeout(function () { d.classList.remove('intro'); }, 9500);
+        }
+      } catch (e) {} })();
+    </script>

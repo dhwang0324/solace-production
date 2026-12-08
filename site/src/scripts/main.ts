@@ -1,4 +1,3 @@
-import './intro';
 const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
 /* Header: solid once the page scrolls past the top of an over-hero layout */
@@ -131,9 +130,7 @@ if (reduceMotion || !('IntersectionObserver' in window)) {
   targets.forEach((_, watch) => io.observe(watch));
 }
 }
-// While the intro is showing, hold the scroll reveals until the curtain lifts
-if (document.documentElement.classList.contains('intro')) document.addEventListener('solace:intro-in', startReveal, { once: true });
-else startReveal();
+startReveal();
 
 /* Words that light up one by one as the line scrolls through the screen */
 const wordLines = [...document.querySelectorAll<HTMLElement>('[data-words]')];
