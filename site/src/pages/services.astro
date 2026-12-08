@@ -4,7 +4,7 @@ import { addOns, seo, pricing } from '../data/services';
 import ServicesCore from '../components/ServicesCore.astro';
 const quote = (id?: string) => (id ? `/contact/?service=${id}` : '/contact/');
 ---
-<Base title="Services" description="Solace builds websites, photography, video, e-commerce, social media and SEO for businesses, added only when your business needs them. Tell us about your project and request a quote.">
+<Base title="Services" description="Solace builds websites, photography, video, marketing and branding, social media and SEO for businesses, added only when your business needs them. Tell us about your project and request a quote.">
   <!-- Intro -->
   <section class="pad head">
     <div class="inner">
@@ -86,7 +86,7 @@ const quote = (id?: string) => (id ? `/contact/?service=${id}` : '/contact/');
   <section class="pad section close" aria-labelledby="close-h">
     <div class="inner">
       <h2 class="statement" id="close-h" data-reveal="both" data-split>Built for the business <span class="fade">you actually run.</span></h2>
-      <p class="body-l close__copy" data-reveal="both">Whether you need a new website, better photography, video, e-commerce or continued support after launch, Solace can build a digital presence around what makes sense for your business.</p>
+      <p class="body-l close__copy" data-reveal="both">Whether you need a new website, better photography, video, branding or continued support after launch, Solace can build a digital presence around what makes sense for your business.</p>
       <div class="quote" data-reveal="both" style="--d:120ms">
         <p class="quote__ask">Tell us about your project.</p>
         <a class="quote__btn" href={quote()}>Request a quote <span aria-hidden="true">↗</span></a>
