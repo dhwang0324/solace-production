@@ -19,20 +19,35 @@ const facts = [
   { text: 'Restaurant, nail salon and boxing gym sites, designed and built by the studio.', n: '3', l: 'Sites launched' },
   { text: 'Websites, content, social media and branding under one roof.', n: '4', l: 'Services' },
 ];
+import dv from '../assets/tools/davinciresolve.svg?raw';
+import bl from '../assets/tools/blender.svg?raw';
+import cl from '../assets/tools/claude.svg?raw';
+import oa from '../assets/tools/openai.svg?raw';
+import so from '../assets/tools/sony.svg?raw';
+const tools = [{ n: 'DaVinci Resolve', i: dv }, { n: 'Blender', i: bl }, { n: 'Claude', i: cl }, { n: 'ChatGPT', i: oa }, { n: 'Sony', i: so }];
 const wordify = (t: string) => t.split(' ');
-const stmText = 'A website is where the relationship starts, not where it ends. So we stay: designing, shooting, building and improving as your business grows.';
+const stmText = 'Solace is a creative and digital studio working at the intersection of design, content and technology. Building websites and brands that move businesses forward.';
 const blfA = 'We are a small studio for local businesses.';
 const blfB = 'We design around the business behind each site, so it is built to last and improved as it grows.';
 const bars = [10, 18, 26, 14, 22, 30, 12, 20, 8, 16, 24, 10, 6, 6, 6, 6];
 ---
-<!-- 2. Statement with glass sculpture -->
-<section class="hx stm" aria-label="Our approach">
+<!-- 2. Statement + tools carousel -->
+<section class="hx stm" aria-label="About the studio">
   <div class="stm__in">
-    <div class="stm__obj" data-par="-.12" data-rot="14" aria-hidden="true"></div>
+    <p class="mono">(Solace Studio)</p>
     <p class="stm__text" data-lit aria-label={stmText}><span aria-hidden="true">{wordify(stmText).map((w, i, a) => <><span class="w">{w}</span>{i < a.length - 1 && ' '}</>)}</span></p>
-    <div class="stm__notes">
-      <p data-reveal="both">Every site starts with the business: who it serves, how people find it and what it needs to do.</p>
-      <p data-reveal="both" style="--d:120ms">We design, photograph and build it, then keep improving it once it is live.</p>
+    <a class="btn btn--solid stm__btn" href="/contact/"><span class="stm__dot" aria-hidden="true"></span>Let’s chat</a>
+  </div>
+  <div class="stm__tools">
+    <p class="mono">Tools we use</p>
+    <div class="stm__mq">
+      <div class="stm__track">
+        {[0, 1].map((k) => (
+          <ul aria-hidden={k === 1 ? 'true' : undefined} aria-label={k === 0 ? 'Tools we use' : undefined}>
+            {tools.map((t) => <li><span class="stm__ic" set:html={t.i}></span><b>{t.n}</b></li>)}
+          </ul>
+        ))}
+      </div>
     </div>
   </div>
 </section>
@@ -141,6 +156,23 @@ const bars = [10, 18, 26, 14, 22, 30, 12, 20, 8, 16, 24, 10, 6, 6, 6, 6];
 </section>
 
 <style is:global>
+  .stm { overflow: hidden; background: linear-gradient(180deg, var(--paper) 0%, var(--white) 100%); padding: clamp(90px, 11vw, 150px) var(--side) clamp(60px, 7vw, 90px); }
+  .stm__in { max-width: 980px; margin: 0 auto; text-align: center; }
+  .stm__in .mono { margin-bottom: 26px; }
+  .stm__text { margin: 0 auto 36px; font-size: clamp(24px, 3vw, 44px); font-weight: 300; line-height: 1.18; letter-spacing: -.01em; text-transform: uppercase; }
+  .stm__btn { gap: 10px; }
+  .stm__dot { width: 6px; height: 6px; border-radius: 50%; background: var(--white); display: inline-block; }
+  .stm__tools { margin-top: clamp(60px, 8vw, 100px); text-align: center; }
+  .stm__tools .mono { margin-bottom: 24px; }
+  .stm__mq { overflow: hidden; -webkit-mask-image: linear-gradient(90deg, transparent, #000 14%, #000 86%, transparent); mask-image: linear-gradient(90deg, transparent, #000 14%, #000 86%, transparent); }
+  .stm__track { display: flex; width: max-content; animation: stm-mq 30s linear infinite; }
+  .stm__track ul { display: flex; list-style: none; margin: 0; padding: 0; }
+  .stm__track li { display: flex; align-items: center; gap: 12px; padding: 0 clamp(28px, 4vw, 64px); color: var(--gray); white-space: nowrap; }
+  .stm__ic { display: flex; width: 26px; height: 26px; }
+  .stm__ic :global(svg) { width: 100%; height: 100%; }
+  .stm__track b { font-weight: 500; font-size: 17px; }
+  @keyframes stm-mq { to { transform: translateX(-50%); } }
+  @media (max-width: 767px) { .stm__track b { font-size: 15px; } }
   .hx { position: relative; color: var(--ink); }
   .hx .mono, .hx .mono2 { font-family: var(--mono); font-size: 11px; letter-spacing: .14em; text-transform: uppercase; color: var(--slate); margin: 0 0 18px; }
   .hx .mono2 { letter-spacing: 0; text-transform: none; color: var(--blue); margin-bottom: 10px; }
@@ -184,15 +216,6 @@ const bars = [10, 18, 26, 14, 22, 30, 12, 20, 8, 16, 24, 10, 6, 6, 6, 6];
   @media (max-width: 560px) { .svc { grid-template-columns: 1fr; gap: 16px; } .svc__c { height: 340px; } }
 
   /* 2. Statement with sculpture */
-  .stm { overflow: hidden; background: linear-gradient(180deg, var(--paper) 0%, var(--white) 100%); padding: clamp(80px, 10vw, 130px) 40px clamp(90px, 11vw, 150px); }
-  .stm__in { position: relative; max-width: 1100px; margin: 0 auto; text-align: center; }
-  .stm__obj { position: absolute; left: 50%; top: 110px; width: min(420px, 60vw); height: 560px; transform: translateX(-50%) rotate(8deg); border-radius: 50% / 46%; overflow: hidden; opacity: .9;
-    background: url('/hero/glass-1600.webp') 62% 40% / 330% auto no-repeat; -webkit-mask-image: radial-gradient(closest-side, #000 55%, transparent 100%); mask-image: radial-gradient(closest-side, #000 55%, transparent 100%); }
-  .stm__obj::after { content: ''; position: absolute; inset: 0; mix-blend-mode: color; opacity: .3; background: linear-gradient(120deg, var(--azure), var(--azure-light) 60%, var(--azure-mid)); }
-  .stm__text { position: relative; margin: 0 auto; max-width: 880px; font-size: clamp(22px, 2.7vw, 40px); font-weight: 300; line-height: 1.28; letter-spacing: -.01em; text-transform: uppercase; }
-  .stm__notes { position: relative; display: flex; flex-wrap: wrap; justify-content: space-between; gap: 30px 80px; margin-top: 150px; text-align: left; }
-  .stm__notes p { margin: 0; flex: 0 1 270px; font-size: 13px; line-height: 1.5; color: var(--slate); }
-  @media (max-width: 767px) { .stm { padding-inline: var(--side, 24px); } .stm__notes { margin-top: 380px; } }
 
   /* 3. Process cards */
   .prc { background: var(--paper); padding: clamp(60px, 7vw, 90px) 40px clamp(70px, 8vw, 100px); overflow: hidden; }
@@ -261,7 +284,6 @@ const bars = [10, 18, 26, 14, 22, 30, 12, 20, 8, 16, 24, 10, 6, 6, 6, 6];
 
   /* Scroll parallax (values set by home-fx.ts) */
   [data-par] { translate: 0 calc(var(--py, 0) * 1px); }
-  .stm__obj[data-rot] { rotate: calc(var(--pr, 0) * 1deg); }
   /* Words that light up as the line scrolls through */
   .js .stm__text .w, .js .blf__h .w { color: rgba(31,38,39,.2); transition: color 350ms var(--ease); }
   .js .stm__text .w.is-lit, .js .blf__h .w.is-lit { color: var(--ink); }
@@ -290,7 +312,8 @@ const bars = [10, 18, 26, 14, 22, 30, 12, 20, 8, 16, 24, 10, 6, 6, 6, 6];
   .prc__track i { background: linear-gradient(90deg, var(--ink) var(--p, 0%), rgba(31,38,39,.25) var(--p, 0%)); }
   @media (prefers-reduced-motion: reduce) {
     .appr__bars i, .rings i, .cta::before, .art-dome, .art-pill { animation: none; }
-    [data-par], .stm__obj[data-rot] { translate: none; rotate: none; }
+    [data-par] { translate: none; rotate: none; }
+    .stm__track { animation: none; }
     .js .stm__text .w, .js .blf__h .w { color: var(--ink); }
   }
 </style>
