@@ -155,6 +155,7 @@ const { poster, video, reveal, flow = false, agency = false, words, cta, cta2 } 
   .ha > * { pointer-events: auto; }
   .ha__title { position: absolute; left: var(--side); top: clamp(120px, 17vh, 160px); font-size: clamp(52px, 6.7vw, 96px); line-height: .9; font-weight: 300; letter-spacing: -.04em; text-transform: uppercase; color: var(--ink); }
   .ha__about { position: absolute; left: var(--side); top: clamp(300px, 41vh, 372px); width: min(260px, 40vw); font-size: 14px; line-height: 1.45; }
+  .hs--light:has(.ha) .hs__pause { display: none; }
   .ha__m, .ha__tag { display: none; }
   .ha__label { font-weight: 600; }
   .ha__text { margin-top: 8px; }
@@ -176,7 +177,6 @@ const { poster, video, reveal, flow = false, agency = false, words, cta, cta2 } 
     .hs--light .hs__frame:has(.ha) { height: 100svh; min-height: 780px; max-height: 900px; }
     .hs--light:has(.ha) .hs__media { background-image: url('/hero/banner2-m.webp'); background-size: cover; }
     .ha__d { display: none; }
-    .hs--light:has(.ha) .hs__pause { display: none; }
     .ha__m { display: inline; }
     .ha__tag { display: block; position: absolute; left: var(--side); top: 88px; font-size: 11px; letter-spacing: .14em; text-transform: uppercase; }
     .ha__title { left: var(--side); right: auto; top: auto; bottom: 30px; text-align: left; font-size: 14.5vw; line-height: .9; }
