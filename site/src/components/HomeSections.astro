@@ -19,12 +19,24 @@ const facts = [
   { text: 'Restaurant, nail salon and boxing gym sites, designed and built by the studio.', n: '3', l: 'Sites launched' },
   { text: 'Websites, content, social media and branding under one roof.', n: '4', l: 'Services' },
 ];
+const wordify = (t: string) => t.split(' ');
+const stmText = 'A website is where the relationship starts, not where it ends. So we stay: designing, shooting, building and improving as your business grows.';
+const blfA = 'We are a small studio for local businesses.';
+const blfB = 'We design around the business behind each site, so it is built to last and improved as it grows.';
+const marquee = ['Design', 'Technology', 'Creative', 'Growth'];
 const bars = [10, 18, 26, 14, 22, 30, 12, 20, 8, 16, 24, 10, 6, 6, 6, 6];
 ---
+<!-- 0. Kinetic strip -->
+<div class="mq" aria-hidden="true">
+  <div class="mq__track">
+    {[0, 1].map(() => <div class="mq__set">{marquee.map((w) => <><span>{w}</span><i>✱</i></>)}{marquee.map((w) => <><span>{w}</span><i>✱</i></>)}</div>)}
+  </div>
+</div>
+
 <!-- 1. What we do -->
 <section class="hx wwd" id="about" aria-labelledby="wwd-h">
-  <span class="wwd__v wwd__v--l" aria-hidden="true">Solace</span>
-  <span class="wwd__v wwd__v--r" aria-hidden="true">Studio</span>
+  <span class="wwd__v wwd__v--l" data-par="-.10" aria-hidden="true">Solace</span>
+  <span class="wwd__v wwd__v--r" data-par=".10" aria-hidden="true">Studio</span>
   <div class="wwd__in">
     <p class="mono" data-reveal="both"><span class="acc">✱</span> &nbsp;[ What we do ]</p>
     <h2 class="sr-only" id="wwd-h">What we do</h2>
@@ -47,8 +59,8 @@ const bars = [10, 18, 26, 14, 22, 30, 12, 20, 8, 16, 24, 10, 6, 6, 6, 6];
 <!-- 2. Statement with glass sculpture -->
 <section class="hx stm" aria-label="Our approach">
   <div class="stm__in">
-    <div class="stm__obj" aria-hidden="true"></div>
-    <p class="stm__text" data-reveal="both" data-split>A website is where the relationship starts, not where it ends. So we stay: designing, shooting, building and improving as your business grows.</p>
+    <div class="stm__obj" data-par="-.12" data-rot="14" aria-hidden="true"></div>
+    <p class="stm__text" data-lit aria-label={stmText}><span aria-hidden="true">{wordify(stmText).map((w, i, a) => <><span class="w">{w}</span>{i < a.length - 1 && ' '}</>)}</span></p>
     <div class="stm__notes">
       <p data-reveal="both">Every site starts with the business: who it serves, how people find it and what it needs to do.</p>
       <p data-reveal="both" style="--d:120ms">We design, photograph and build it, then keep improving it once it is live.</p>
@@ -67,13 +79,13 @@ const bars = [10, 18, 26, 14, 22, 30, 12, 20, 8, 16, 24, 10, 6, 6, 6, 6];
       <div data-reveal="both" style="--d:120ms">
         <p class="mono2">/Process</p>
         <h2 id="prc-h">From the first call to growth, in four steps</h2>
-        <a class="cta-ink" href="/contact/">Start today <i aria-hidden="true">↗</i></a>
+        <a class="cta-ink" href="/contact/" data-magnet>Start today <i aria-hidden="true">↗</i></a>
       </div>
     </div>
     <div class="prc__main" data-reveal="both" style="--d:160ms">
       <div class="prc__row" data-prc-row tabindex="0" aria-label="Process steps">
         {steps.map((s) => (
-          <article class="pcard">
+          <article class="pcard" data-tilt data-reveal="both" style={`--d:${steps.indexOf(s) * 110}ms`}>
             <div class="pcard__bg" style={`background-position:${s.p}`}></div>
             <div class="pcard__shade"></div>
             <span class="pcard__n" aria-hidden="true">{s.n}</span>
@@ -94,9 +106,9 @@ const bars = [10, 18, 26, 14, 22, 30, 12, 20, 8, 16, 24, 10, 6, 6, 6, 6];
 <section class="hx blf" aria-labelledby="blf-h">
   <div class="blf__panel">
     <p class="mono2 c" data-reveal="both">/Belief</p>
-    <h2 class="blf__h" id="blf-h" data-reveal="both">We are a small studio for local businesses. <span>We design around the business behind each site, so it is built to last and improved as it grows.</span></h2>
+    <h2 class="blf__h" id="blf-h" data-lit aria-label={`${blfA} ${blfB}`}><span aria-hidden="true">{wordify(`${blfA} ${blfB}`).map((w, i, a) => <><span class="w">{w}</span>{i < a.length - 1 && ' '}</>)}</span></h2>
     <div class="blf__cards">
-      <a class="reel" href="/work/" data-reveal="both" aria-label="See our work">
+      <a class="reel" href="/work/" data-reveal="both" data-tilt aria-label="See our work">
         <span class="reel__bg" aria-hidden="true"></span>
         <span class="reel__tint" aria-hidden="true"></span>
         <span class="reel__go" aria-hidden="true">↗</span>
@@ -120,7 +132,7 @@ const bars = [10, 18, 26, 14, 22, 30, 12, 20, 8, 16, 24, 10, 6, 6, 6, 6];
     {facts.map((f) => (
       <div class="frow" data-reveal="both">
         <p>{f.text}</p>
-        <div class="frow__n"><b>{f.n}</b><span>{f.l}</span></div>
+        <div class="frow__n"><b data-count={f.n}>{f.n}</b><span>{f.l}</span></div>
       </div>
     ))}
   </div>
@@ -130,7 +142,7 @@ const bars = [10, 18, 26, 14, 22, 30, 12, 20, 8, 16, 24, 10, 6, 6, 6, 6];
 <section class="hx cta" id="contact-cta" aria-labelledby="cta-h">
   <h2 id="cta-h" data-reveal="both" data-split>Let’s build your digital presence.</h2>
   <p data-reveal="both" style="--d:100ms">Tell us about your business. We read every message ourselves and reply personally.</p>
-  <a class="btn btn--solid" href="/contact/" data-reveal="both" style="--d:200ms">Request a quote <span aria-hidden="true">↗</span></a>
+  <a class="btn btn--solid" href="/contact/" data-magnet data-reveal="both" style="--d:200ms">Request a quote <span aria-hidden="true">↗</span></a>
 </section>
 
 <style is:global>
@@ -235,9 +247,54 @@ const bars = [10, 18, 26, 14, 22, 30, 12, 20, 8, 16, 24, 10, 6, 6, 6, 6];
   .cta { overflow: hidden; background: radial-gradient(900px 520px at 50% 115%, rgb(165 201 225 / .75), transparent 70%), var(--white); text-align: center; padding: clamp(80px, 10vw, 130px) 24px clamp(90px, 12vw, 160px); }
   .cta h2 { margin: 0 auto; max-width: 900px; font-size: clamp(36px, 6.2vw, 88px); font-weight: 300; line-height: 1.02; letter-spacing: -.03em; text-transform: uppercase; }
   .cta p { margin: 24px auto 30px; max-width: 520px; font-size: 16px; line-height: 1.5; color: #3d4a50; }
+
+  /* Kinetic strip */
+  .mq { overflow: hidden; background: var(--paper); padding: 26px 0; border-block: 1px solid rgba(31,38,39,.08); }
+  .mq__track { display: flex; width: max-content; animation: mq 38s linear infinite; }
+  .mq__set { display: flex; align-items: center; gap: 34px; padding-right: 34px; white-space: nowrap; font-size: clamp(34px, 5vw, 64px); font-weight: 300; letter-spacing: -.02em; text-transform: uppercase; }
+  .mq__set span:nth-of-type(even) { color: transparent; -webkit-text-stroke: 1px rgba(31,38,39,.55); }
+  .mq__set i { font-style: normal; font-size: .5em; color: var(--azure-mid); }
+  .mq:hover .mq__track { animation-play-state: paused; }
+  @keyframes mq { to { transform: translate3d(-50%, 0, 0); } }
+
+  /* Scroll parallax (values set by home-fx.ts) */
+  [data-par] { translate: 0 calc(var(--py, 0) * 1px); }
+  .stm__obj[data-rot] { rotate: calc(var(--pr, 0) * 1deg); }
+  /* Words that light up as the line scrolls through */
+  .js .stm__text .w, .js .blf__h .w { color: rgba(31,38,39,.2); transition: color 350ms var(--ease); }
+  .js .stm__text .w.is-lit, .js .blf__h .w.is-lit { color: var(--ink); }
+  /* Cards tilt toward the pointer */
+  [data-tilt] { --rx: 0deg; --ry: 0deg; }
+  .pcard, .reel { transform-style: preserve-3d; }
+  .pcard.is-tilt, .reel.is-tilt { transform: perspective(900px) rotateX(var(--rx)) rotateY(var(--ry)) translateZ(0); transition: transform 120ms linear; }
+  .pcard:not(.is-tilt), .reel:not(.is-tilt) { transition: transform 600ms var(--ease), opacity var(--t-reveal) var(--ease); transition-delay: var(--d, 0ms); }
+  .pcard.is-tilt, .reel.is-tilt { transition-delay: 0ms; }
+  .pcard__bg { transition: transform 700ms var(--ease); }
+  .pcard:hover .pcard__bg { transform: scale(1.08); }
+  /* Equalizer bars and breathing rings */
+  .appr__bars i { transform-origin: bottom; animation: eq 1.6s ease-in-out infinite alternate; }
+  .appr__bars i:nth-child(3n) { animation-delay: -.5s; } .appr__bars i:nth-child(3n+1) { animation-delay: -1.1s; } .appr__bars i:nth-child(4n) { animation-duration: 1.2s; }
+  @keyframes eq { from { transform: scaleY(.35); } to { transform: scaleY(1.25); } }
+  .rings i { animation: ring 5s ease-in-out infinite alternate; }
+  .rings i:nth-child(2) { animation-delay: -1s; } .rings i:nth-child(3) { animation-delay: -2s; } .rings i:nth-child(4) { animation-delay: -3s; } .rings i:nth-child(5) { animation-delay: -4s; }
+  @keyframes ring { from { transform: translateX(-8px) scaleX(.9); } to { transform: translateX(10px) scaleX(1.08); } }
+  /* Magnetic buttons */
+  [data-magnet] { translate: var(--mx, 0) var(--my, 0); transition: translate 250ms var(--ease), background var(--t-fast) var(--ease); }
+  /* Closing section glow breathes */
+  .cta { position: relative; }
+  .cta::before { content: ''; position: absolute; left: 50%; bottom: -30%; width: 120%; height: 80%; transform: translateX(-50%); background: radial-gradient(closest-side, rgb(165 201 225 / .55), transparent); animation: glow 7s ease-in-out infinite alternate; pointer-events: none; }
+  .cta > * { position: relative; }
+  @keyframes glow { from { opacity: .45; transform: translateX(-50%) scale(.9); } to { opacity: 1; transform: translateX(-50%) scale(1.1); } }
+  .prc__track i { background: linear-gradient(90deg, var(--ink) var(--p, 0%), rgba(31,38,39,.25) var(--p, 0%)); }
+  @media (prefers-reduced-motion: reduce) {
+    .mq__track, .appr__bars i, .rings i, .cta::before { animation: none; }
+    [data-par], .stm__obj[data-rot] { translate: none; rotate: none; }
+    .js .stm__text .w, .js .blf__h .w { color: var(--ink); }
+  }
 </style>
 
 <script>
+  import '../scripts/home-fx';
   document.querySelectorAll<HTMLElement>('[data-prc-row]').forEach((row) => {
     const root = row.closest('.prc__main');
     const step = () => (row.querySelector<HTMLElement>('.pcard')?.offsetWidth ?? 290) + 18;
