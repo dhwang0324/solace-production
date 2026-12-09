@@ -170,10 +170,15 @@ const { poster, video, reveal, flow = false, agency = false, words, cta, cta2 } 
     .ha__card--one { width: 200px; height: 130px; bottom: 54px; }
   }
   @media (max-width: 639px) {
-    .hs--light .hs__frame:has(.ha) { height: 86vh; min-height: 600px; }
-    .ha__figure { height: 50%; bottom: -2%; transform: translateX(-50%); }
-    .ha__title { font-size: clamp(44px, 14vw, 64px); top: 104px; }
-    .ha__about { top: 228px; width: min(280px, 72vw); }
+    .hs--light .hs__frame:has(.ha) { height: 100svh; min-height: 640px; max-height: 860px; }
+    .ha__figure { height: 60%; bottom: -6%; transform: translateX(-50%); }
+    .ha__title { left: 0; right: 0; top: 96px; text-align: center; font-size: 20vw; line-height: .88; }
+    .ha__about { position: static; }
+    .ha__label { display: none; }
+    .ha__text { position: absolute; left: var(--side); top: 300px; width: 130px; margin: 0; font-size: 12px; line-height: 1.4; }
+    .ha__cta { position: absolute; left: var(--side); bottom: 26px; margin: 0; z-index: 6; }
+    .ha__services { display: flex; flex-wrap: wrap; justify-content: center; gap: 8px; left: var(--side); right: var(--side); top: auto; bottom: 90px; text-align: center; font-size: 12px; line-height: 1; z-index: 6; }
+    .ha__services li { padding: 7px 12px; border-radius: 99px; background: rgba(255,255,255,.9); border: 1px solid #fff; box-shadow: 0 4px 14px rgba(31,38,39,.15); }
     .ha__card--one { display: none; }
   }
   @media (prefers-reduced-motion: reduce) {
