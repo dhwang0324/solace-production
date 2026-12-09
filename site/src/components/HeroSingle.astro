@@ -9,12 +9,14 @@ interface Props {
   // Two photos of one scene: day (always visible) and night (revealed by a splash that follows the pointer)
   // A live flowing-glass shader background (light hero; see scripts/flow.ts)
   flow?: boolean;
+  // Agency layout: big headline, about line, figure, service list and image cards (used with flow)
+  agency?: boolean;
   reveal?: { day: ImageMetadata; night: ImageMetadata; dayAlt: string; nightAlt: string };
   words: string[];
   cta: { label: string; href: string };
   cta2?: { label: string; href: string };
 }
-const { poster, video, reveal, flow = false, words, cta, cta2 } = Astro.props;
+const { poster, video, reveal, flow = false, agency = false, words, cta, cta2 } = Astro.props;
 ---
 <section class:list={['hs', flow ? 'hs--light' : 'on-dark']} aria-label="Introduction" data-hero data-hero-single {...(reveal ? { 'data-reveal-hero': '' } : {})} {...(flow ? { 'data-flow-hero': '' } : {})}>
   <div class="hs__frame">
@@ -42,6 +44,29 @@ const { poster, video, reveal, flow = false, words, cta, cta2 } = Astro.props;
     </div>
     {!flow && <div class="hs__shade" aria-hidden="true"></div>}
 
+    {agency ? (
+      <>
+        <img class="ha__figure" src="/hero/agency-figure.webp" alt="" width="2688" height="1520" fetchpriority="high" decoding="async" />
+        <div class="ha">
+          <h1 class="ha__title">Creative<br />Agency</h1>
+          <div class="ha__about">
+            <p class="ha__label">(About)</p>
+            <p class="ha__text">Building stunning websites that every client can be proud of, from first sketch to launch.</p>
+            <a class="btn btn--solid ha__cta" href={cta.href}>{cta.label} <span aria-hidden="true">↗</span></a>
+          </div>
+          <ul class="ha__services" aria-label="Services">
+            <li>Websites</li><li>Content</li><li>Social Media</li><li>Marketing / Branding</li>
+          </ul>
+          <div class="ha__card ha__card--duo" aria-hidden="true">
+            <img src="/hero/agency-1.jpg" alt="" width="322" height="400" loading="eager" decoding="async" />
+            <img src="/hero/agency-2.jpg" alt="" width="501" height="500" loading="eager" decoding="async" />
+          </div>
+          <div class="ha__card ha__card--one" aria-hidden="true">
+            <img src="/hero/agency-3.jpg" alt="" width="720" height="900" loading="eager" decoding="async" />
+          </div>
+        </div>
+      </>
+    ) : (
     <div class="hs__copy">
       <h1 class="hs__title">Digital Presence</h1>
       <p class="hs__line">
@@ -56,6 +81,7 @@ const { poster, video, reveal, flow = false, words, cta, cta2 } = Astro.props;
         {cta2 && <a class="btn-glass" href={cta2.href}>{cta2.label}</a>}
       </div>
     </div>
+    )}
 
     <button type="button" class="hs__pause label" data-hs-pause aria-pressed="false">Pause</button>
   </div>
@@ -118,6 +144,37 @@ const { poster, video, reveal, flow = false, words, cta, cta2 } = Astro.props;
     .hs__copy { bottom: 92px; }
     .hs__line { font-size: 15px; flex-wrap: wrap; }
     .hs__pause { bottom: 18px; }
+  }
+
+  /* Agency layout: headline and about text on the left, services on the right, figure in the middle, image cards at the bottom */
+  .hs--light .hs__frame:has(.ha) { height: min(900px, max(100vh, 640px)); }
+  .ha__figure { position: absolute; z-index: 3; left: 50%; bottom: -4%; transform: translateX(-50%); height: 86%; width: auto; max-width: none; pointer-events: none;
+    -webkit-mask-image: linear-gradient(to bottom, #000 0, #000 58%, rgba(0,0,0,.5) 74%, transparent 90%); mask-image: linear-gradient(to bottom, #000 0, #000 58%, rgba(0,0,0,.5) 74%, transparent 90%); }
+  .ha { position: absolute; inset: 0; z-index: 4; pointer-events: none; }
+  .ha > * { pointer-events: auto; }
+  .ha__title { position: absolute; left: var(--side); top: clamp(120px, 17vh, 160px); font-size: clamp(52px, 6.7vw, 96px); line-height: .9; font-weight: 300; letter-spacing: -.04em; text-transform: uppercase; color: var(--ink); }
+  .ha__about { position: absolute; left: var(--side); top: clamp(300px, 41vh, 372px); width: min(260px, 40vw); font-size: 14px; line-height: 1.45; }
+  .ha__label { font-weight: 600; }
+  .ha__text { margin-top: 8px; }
+  .ha__cta { margin-top: 20px; min-height: 48px; padding-inline: 24px; }
+  .ha__services { position: absolute; right: var(--side); top: clamp(130px, 19vh, 170px); list-style: none; text-align: right; font-size: 15px; line-height: 1.9; }
+  .ha__card { position: absolute; bottom: 60px; border-radius: 22px; overflow: hidden; border: 1px solid rgba(255,255,255,.9);
+    background: linear-gradient(180deg, rgba(255,255,255,.72), rgba(255,255,255,.28)); box-shadow: inset 0 1px 1px #fff, 0 10px 28px rgba(31,38,39,.12); }
+  .ha__card img { display: block; object-fit: cover; }
+  .ha__card--duo { left: var(--side); width: 360px; height: 210px; padding: 14px; display: flex; gap: 12px; }
+  .ha__card--duo img { flex: 1; min-width: 0; height: 100%; border-radius: 14px; }
+  .ha__card--one { right: var(--side); width: 300px; height: 190px; }
+  .ha__card--one img { width: 100%; height: 100%; }
+  @media (max-width: 1023px) {
+    .ha__services, .ha__card--duo { display: none; }
+    .ha__card--one { width: 200px; height: 130px; bottom: 54px; }
+  }
+  @media (max-width: 639px) {
+    .hs--light .hs__frame:has(.ha) { height: 86vh; min-height: 600px; }
+    .ha__figure { height: 50%; bottom: -2%; transform: translateX(-50%); }
+    .ha__title { font-size: clamp(44px, 14vw, 64px); top: 104px; }
+    .ha__about { top: 228px; width: min(280px, 72vw); }
+    .ha__card--one { display: none; }
   }
   @media (prefers-reduced-motion: reduce) {
     .hs__video { display: none; }
