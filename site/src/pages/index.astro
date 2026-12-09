@@ -1,11 +1,7 @@
 ---
 import Base from '../layouts/Base.astro';
 import HeroSingle from '../components/HeroSingle.astro';
-import ProjectFeature from '../components/ProjectFeature.astro';
-import Services from '../components/Services.astro';
-import Process from '../components/ProcessClassic.astro';
-import { projects } from '../data/projects';
-import { filters } from '../data/site';
+import HomeSections from '../components/HomeSections.astro';
 ---
 <Base overHero lightHero>
   <HeroSingle
@@ -16,56 +12,5 @@ import { filters } from '../data/site';
     cta2={{ label: 'Request a quote', href: '/contact/' }}
   />
 
-  <section class="statement-row pad" id="about" aria-labelledby="about-h">
-    <div class="inner about">
-      <p class="label" id="about-h" data-reveal="both" data-wipe>[ About the studio ]</p>
-      <p class="statement" data-reveal="both" data-split>
-        A website is where the relationship starts, not where it ends.{' '}
-        <span class="fade">So we stay — designing, shooting, building and improving as your business grows.</span>
-      </p>
-    </div>
-  </section>
-
-  <section class="band pad section work" id="work" aria-labelledby="work-h">
-    <div class="inner">
-      <div class="work-top">
-        <div>
-          <h2 class="section-caps" id="work-h" data-reveal="both" data-split>Latest: Selected work</h2>
-          <a class="more link-u" href="/work/" data-reveal="both" style="--d:200ms">MORE</a>
-        </div>
-        <nav class="chips" aria-label="Browse work by service" data-stagger>
-          <a class="chip is-on" href="/work/" data-reveal="both">All</a>
-          {filters.map((f) => <a class="chip" href={`/work/?filter=${encodeURIComponent(f)}`} data-reveal="both">{f}</a>)}
-        </nav>
-      </div>
-      <div class="projects">
-        {projects.slice(0, 3).map((p, i) => <ProjectFeature project={p} delay={i * 160} />)}
-      </div>
-    </div>
-  </section>
-
-  <section class="pad section" aria-label="Services">
-    <div class="inner"><Services /></div>
-  </section>
-
-  <section class="pad process-wrap" aria-label="Process">
-    <div class="inner"><Process /></div>
-  </section>
+  <HomeSections />
 </Base>
-
-<style>
-  .statement-row { overflow-x: clip; padding-top: clamp(64px, 9vw, 130px); padding-bottom: clamp(72px, 10vw, 150px); background: radial-gradient(900px 520px at 90% 40%, rgba(165,201,225,.30), transparent 65%), var(--paper); }
-  .about { max-width: 1100px; margin: 0 auto 0 0; }
-  .about .statement { margin-top: 22px; font-size: clamp(30px, 3.4vw, 50px); line-height: 1.1; }
-  .work { background: linear-gradient(180deg, var(--paper) 0%, #E8EDF0 100%); }
-  .work-top { display: flex; justify-content: space-between; align-items: flex-end; gap: 24px; flex-wrap: wrap; }
-  .more { display: inline-block; margin-top: 8px; font-size: 13px; }
-  .chips { display: flex; gap: 6px; flex-wrap: wrap; }
-  .projects { display: grid; grid-template-columns: repeat(auto-fit, minmax(320px, 1fr)); gap: 16px; margin-top: 40px; }
-  .process-wrap { padding-bottom: var(--section); }
-  @media (max-width: 767px) {
-    .statement-row { text-align: center; }
-    .about { margin-inline: auto; }
-    .projects { grid-template-columns: 1fr; gap: 32px; }
-  }
-</style>
