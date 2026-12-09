@@ -20,13 +20,14 @@ const VS = 'attribute vec2 a; void main(){ gl_Position = vec4(a,0.,1.); }';
 const FS = `
 precision highp float;
 uniform sampler2D tex; uniform sampler2D mask; uniform vec2 res; uniform vec2 cover; uniform float t; uniform vec2 mouse; uniform float speed;
-uniform float ASP; uniform float top;
+uniform float ASP; uniform float top; uniform float fit;
 vec2 mirror(vec2 u){ return 1.0 - abs(1.0 - mod(u, 2.0)); }
 void main(){
   vec2 s = gl_FragCoord.xy / res;                       // screen 0..1
   vec2 uv = (s - 0.5) * cover + 0.5;                    // picture coordinates, cover-fitted like CSS background-size: cover
   vec2 m  = (mouse - 0.5) * cover + 0.5;
-  if (top > 0.5) { uv.y = 1.0 - (1.0 - s.y) * cover.y; m.y = 1.0 - (1.0 - mouse.y) * cover.y; } // top-aligned: extra height is cropped from the bottom, never the top
+  bool outside = false;
+  if (top > 0.5) { uv.y = 1.0 - (1.0 - s.y) * cover.y; m.y = 1.0 - (1.0 - mouse.y) * cover.y; if (fit > 0.5 && (uv.y < 0.0 || uv.y > 1.0 || uv.x < 0.0 || uv.x > 1.0)) outside = true; } // top-aligned: extra height is cropped from the bottom, never the top
   vec2 p  = uv * vec2(ASP, 1.0);                        // isotropic space for round ripples
   vec2 mp = m  * vec2(ASP, 1.0);
 
@@ -54,6 +55,7 @@ void main(){
   vec3 col = vec3(cr, cg, cb);
   // glints where the surface tilts toward the light
   col += vec3(1.0) * clamp((off.x*0.6 - off.y*0.4)*9.0, 0.0, 1.0) * 0.045;
+  if (outside) col = vec3(0.851, 0.859, 0.875);
   gl_FragColor = vec4(col, 1.0);
 }`;
 
@@ -72,7 +74,7 @@ if (hero && canvas && !reduce) {
       gl.bufferData(gl.ARRAY_BUFFER, new Float32Array([-1, -1, 1, -1, -1, 1, 1, 1]), gl.STATIC_DRAW);
       const loc = gl.getAttribLocation(prog, 'a'); gl.enableVertexAttribArray(loc); gl.vertexAttribPointer(loc, 2, gl.FLOAT, false, 0, 0);
       const U = (n: string) => gl.getUniformLocation(prog, n);
-      const uMask = U('mask'), uRes = U('res'), uCover = U('cover'), uT = U('t'), uMouse = U('mouse'), uSpeed = U('speed'), uTex = U('tex'), uAsp = U('ASP'), uTop = U('top');
+      const uMask = U('mask'), uRes = U('res'), uCover = U('cover'), uT = U('t'), uMouse = U('mouse'), uSpeed = U('speed'), uTex = U('tex'), uAsp = U('ASP'), uTop = U('top'), uFit = U('fit');
 
       let scale = 1; // full size: the picture is kept as sharp as the screen allows
       let cover: [number, number] = [1, 1];
@@ -82,12 +84,12 @@ if (hero && canvas && !reduce) {
         canvas.width = Math.max(2, Math.round(r.width * dpr)); canvas.height = Math.max(2, Math.round(r.height * dpr));
         gl.viewport(0, 0, canvas.width, canvas.height);
         const sa = r.width / r.height;
-        cover = sa > IMG_ASPECT ? [1, IMG_ASPECT / sa] : [sa / IMG_ASPECT, 1];
+        cover = ds.img && !small ? (sa > IMG_ASPECT ? [sa / IMG_ASPECT, 1] : [1, IMG_ASPECT / sa]) : (sa > IMG_ASPECT ? [1, IMG_ASPECT / sa] : [sa / IMG_ASPECT, 1]); // desktop banner: the whole scene fits (contain); others fill (cover)
       };
       let mx = 0.62, my = 0.45, tx = mx, ty = my, speed = 0;
       const draw = (time: number) => {
         gl.uniform2f(uRes, canvas.width, canvas.height); gl.uniform2f(uCover, cover[0], cover[1]);
-        gl.uniform1f(uAsp, IMG_ASPECT); gl.uniform1f(uTop, ds.img ? 1 : 0); gl.uniform1f(uT, time); gl.uniform2f(uMouse, mx, my); gl.uniform1f(uSpeed, speed);
+        gl.uniform1f(uAsp, IMG_ASPECT); gl.uniform1f(uTop, ds.img ? 1 : 0); gl.uniform1f(uFit, ds.img && !small ? 1 : 0); gl.uniform1f(uT, time); gl.uniform2f(uMouse, mx, my); gl.uniform1f(uSpeed, speed);
         gl.drawArrays(gl.TRIANGLE_STRIP, 0, 4);
       };
 
