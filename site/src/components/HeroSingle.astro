@@ -146,7 +146,7 @@ const { poster, video, reveal, flow = false, agency = false, words, cta, cta2 } 
   }
 
   /* Agency layout: headline and about text on the left, services on the right, figure in the middle, image cards at the bottom */
-  .hs--light .hs__frame:has(.ha) { height: min(900px, max(100vh, 640px)); }
+  .hs--light .hs__frame:has(.ha) { height: min(max(100vh, 640px), max(900px, 46vw)); }
   /* Agency banner: the picture (woman in flowing glass) is composed to the banner shape; first paint shows the still, the canvas then flows it */
   .hs--light:has(.ha) .hs__media { background: #D9DBDF url('/hero/banner-d.webp') center top / cover no-repeat; }
   .hs--light:has(.ha) .hs__media::before { display: none; }
