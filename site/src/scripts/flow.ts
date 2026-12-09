@@ -84,12 +84,12 @@ if (hero && canvas && !reduce) {
         canvas.width = Math.max(2, Math.round(r.width * dpr)); canvas.height = Math.max(2, Math.round(r.height * dpr));
         gl.viewport(0, 0, canvas.width, canvas.height);
         const sa = r.width / r.height;
-        cover = ds.img && !small ? (sa > IMG_ASPECT ? [sa / IMG_ASPECT, 1] : [1, IMG_ASPECT / sa]) : (sa > IMG_ASPECT ? [1, IMG_ASPECT / sa] : [sa / IMG_ASPECT, 1]); // desktop banner: the whole scene fits (contain); others fill (cover)
+        cover = sa > IMG_ASPECT ? [1, IMG_ASPECT / sa] : [sa / IMG_ASPECT, 1];
       };
       let mx = 0.62, my = 0.45, tx = mx, ty = my, speed = 0;
       const draw = (time: number) => {
         gl.uniform2f(uRes, canvas.width, canvas.height); gl.uniform2f(uCover, cover[0], cover[1]);
-        gl.uniform1f(uAsp, IMG_ASPECT); gl.uniform1f(uTop, ds.img ? 1 : 0); gl.uniform1f(uFit, ds.img && !small ? 1 : 0); gl.uniform1f(uT, time); gl.uniform2f(uMouse, mx, my); gl.uniform1f(uSpeed, speed);
+        gl.uniform1f(uAsp, IMG_ASPECT); gl.uniform1f(uTop, ds.img ? 1 : 0); gl.uniform1f(uFit, 0); gl.uniform1f(uT, time); gl.uniform2f(uMouse, mx, my); gl.uniform1f(uSpeed, speed);
         gl.drawArrays(gl.TRIANGLE_STRIP, 0, 4);
       };
 

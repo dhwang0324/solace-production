@@ -22,7 +22,7 @@ const { poster, video, reveal, flow = false, agency = false, words, cta, cta2 } 
   <div class="hs__frame">
     <div class="hs__media">
       {flow ? (
-        <canvas class="hs__flow" data-flow aria-hidden="true" {...(agency ? { 'data-img': '/hero/banner-d.webp', 'data-img-m': '/hero/banner-m.webp', 'data-mask': '/hero/banner-d-mask.png', 'data-mask-m': '/hero/banner-m-mask.png', 'data-aspect': '1.6', 'data-aspect-m': String(1170 / 2532) } : {})}></canvas>
+        <canvas class="hs__flow" data-flow aria-hidden="true" {...(agency ? { 'data-img': '/hero/banner-d.webp', 'data-img-m': '/hero/banner-m.webp', 'data-mask': '/hero/banner-d-mask.png', 'data-mask-m': '/hero/banner-m-mask.png', 'data-aspect': String(1916 / 881), 'data-aspect-m': String(941 / 1672) } : {})}></canvas>
       ) : reveal ? (
         <>
           <Picture src={reveal.day} alt={reveal.dayAlt} formats={['avif', 'webp']} fallbackFormat="jpg" widths={[960, 1440, 1920, 2560, reveal.day.width].filter((w) => w <= reveal.day.width)} quality={92} sizes="100vw" loading="eager" fetchpriority="high" class="hs__img" />
@@ -148,7 +148,7 @@ const { poster, video, reveal, flow = false, agency = false, words, cta, cta2 } 
   /* Agency layout: headline and about text on the left, services on the right, figure in the middle, image cards at the bottom */
   .hs--light .hs__frame:has(.ha) { height: min(900px, max(100vh, 640px)); }
   /* Agency banner: the picture (woman in flowing glass) is composed to the banner shape; first paint shows the still, the canvas then flows it */
-  .hs--light:has(.ha) .hs__media { background: #D9DBDF url('/hero/banner-d.webp') center top / contain no-repeat; }
+  .hs--light:has(.ha) .hs__media { background: #D9DBDF url('/hero/banner-d.webp') center top / cover no-repeat; }
   .hs--light:has(.ha) .hs__media::before { display: none; }
   .ha { position: absolute; inset: 0; z-index: 4; pointer-events: none; }
   .ha > * { pointer-events: auto; }
