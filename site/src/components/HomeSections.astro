@@ -33,11 +33,12 @@ const bars = [10, 18, 26, 14, 22, 30, 12, 20, 8, 16, 24, 10, 6, 6, 6, 6];
     <p class="mono" data-reveal="both"><span class="acc">✱</span> &nbsp;[ What we do ]</p>
     <h2 class="sr-only" id="wwd-h">What we do</h2>
     <div class="wwd__cols" data-stagger>
-      {services.map((s) => (
+      {services.map((s, i) => (
         <div class="wwd__col" data-reveal="both">
-          <a class="gopill" href="/services/">Go <span aria-hidden="true">↗</span></a>
+          <span class="wwd__n mono">0{i + 1}</span>
           <h3>{s.t}</h3>
           <p>{s.d}</p>
+          <a class="gopill" href="/services/">Go <span aria-hidden="true">↗</span></a>
         </div>
       ))}
     </div>
@@ -162,6 +163,21 @@ const bars = [10, 18, 26, 14, 22, 30, 12, 20, 8, 16, 24, 10, 6, 6, 6, 6];
   .rings i { position: absolute; top: 0; bottom: 0; border-radius: 50%; border: 1px solid rgba(31,38,39,.45); }
   .rings i:nth-child(1) { left: 0; width: 46px; } .rings i:nth-child(2) { left: 14px; width: 43px; } .rings i:nth-child(3) { left: 28px; width: 40px; }
   .rings i:nth-child(4) { left: 42px; width: 37px; } .rings i:nth-child(5) { left: 56px; width: 34px; }
+  .wwd__n { display: none; }
+  @media (min-width: 1101px) {
+    .wwd { padding: 90px 40px 100px; }
+    .wwd__in { max-width: 1060px; display: flex; flex-direction: column; }
+    .wwd__foot { order: 1; margin: 34px 0 70px; gap: 40px; align-items: flex-start; }
+    .wwd__foot p { max-width: 720px; font-size: clamp(26px, 2.5vw, 36px); font-weight: 300; line-height: 1.2; letter-spacing: -.02em; color: var(--ink); }
+    .wwd__foot .rings { order: 2; margin-left: auto; margin-top: 6px; transform: scale(1.5); transform-origin: right top; }
+    .wwd__cols { order: 2; flex-wrap: nowrap; gap: 0; border-top: 1px solid rgba(31,38,39,.2); }
+    .wwd__col { max-width: none; display: flex; flex-direction: column; padding: 22px 28px 0 0; border-right: 1px solid rgba(31,38,39,.12); margin-right: 28px; min-height: 300px; }
+    .wwd__col:last-child { border: 0; margin-right: 0; padding-right: 0; }
+    .wwd__n { display: block; color: var(--blue); }
+    .wwd__col h3 { margin: 26px 0 14px; }
+    .wwd__col p { font-size: 15px; }
+    .wwd__col .gopill { margin-top: auto; position: relative; top: -14px; align-self: flex-start; }
+  }
   @media (max-width: 1100px) { .wwd__v { display: none; } .wwd { padding-inline: var(--side, 24px); } }
 
   /* 2. Statement with sculpture */
