@@ -5,6 +5,7 @@ import '@fontsource/hanken-grotesk/600.css';
 import '@fontsource/ibm-plex-mono/400.css';
 import '../styles/global.css';
 import '../styles/looks.css';
+import '../styles/dark.css';
 import Header from '../components/Header.astro';
 import Footer from '../components/Footer.astro';
 import { site } from '../data/site';
@@ -49,6 +50,10 @@ const jsonLd = {
     <meta name="twitter:card" content="summary_large_image" />
     <script type="application/ld+json" set:html={JSON.stringify(jsonLd)} />
     <script is:inline>document.documentElement.classList.add('js');</script>
+    <script is:inline>
+      // Light/dark theme: the visitor's saved choice, otherwise their device setting. Set before first paint so there is no flash.
+      (function () { var t = 'light'; try { t = localStorage.getItem('solace-theme') || (window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light'); } catch (e) {} document.documentElement.dataset.theme = t === 'dark' ? 'dark' : 'light'; })();
+    </script>
     <script is:inline>
       // Intro plays once per visit: on the first page a visitor lands on, never on later page switches or refreshes
       // (a visit = one browser tab session). Not for reduced motion. ?intro forces it (testing), ?nointro skips it.

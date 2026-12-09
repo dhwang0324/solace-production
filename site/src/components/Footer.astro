@@ -5,7 +5,7 @@ const year = new Date().getFullYear();
 const hideAsk = Astro.url.pathname === '/' || ['/contact', '/services'].some((p) => Astro.url.pathname.startsWith(p));
 const links = [...nav, { label: 'Contact', href: '/contact/' }];
 ---
-<footer class="f f-a pad">
+<footer class="f f-a pad on-dark">
     <div class="inner">
       {!hideAsk && (
         <div class="a-ask">

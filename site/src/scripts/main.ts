@@ -1,4 +1,19 @@
 import './intro';
+/* Light / dark theme switch (the saved choice is read by the head script in Base.astro) */
+const themeBtns = [...document.querySelectorAll<HTMLButtonElement>('[data-theme-toggle]')];
+const syncTheme = () => {
+  const dark = document.documentElement.dataset.theme === 'dark';
+  themeBtns.forEach((b) => b.setAttribute('aria-checked', String(dark)));
+  document.querySelector('meta[name="theme-color"]')?.setAttribute('content', dark ? '#0C1214' : '#FFFFFF');
+};
+syncTheme();
+themeBtns.forEach((b) => b.addEventListener('click', () => {
+  const next = document.documentElement.dataset.theme === 'dark' ? 'light' : 'dark';
+  document.documentElement.dataset.theme = next;
+  try { localStorage.setItem('solace-theme', next); } catch (e) { /* private mode: the choice just isn't remembered */ }
+  syncTheme();
+  window.dispatchEvent(new Event('solace-theme'));
+}));
 const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
 /* Header: solid once the page scrolls past the top of an over-hero layout */

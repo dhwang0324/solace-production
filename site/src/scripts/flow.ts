@@ -9,12 +9,19 @@ const pickImage = () => {
   const px = window.innerWidth * Math.min(window.devicePixelRatio || 1, 2);
   return px > 2200 ? '/hero/glass-4096.webp' : px > 1300 ? '/hero/glass-2560.webp' : '/hero/glass-1600.webp';
 };
-// A banner can bring its own picture, mask and shape (data-img / data-mask / data-aspect, with an -m twin for phones <640px wide)
+// A banner can bring its own picture, mask and shape (data-img / data-mask / data-aspect, with an -m twin for phones <640px wide
+// and -dark twins for the dark theme: data-img-dark, data-mask-dark, data-aspect-dark, data-img-dark-m ...)
 const ds = canvas?.dataset ?? {};
 const small = window.innerWidth < 640;
-const IMG = (small ? ds.imgM : ds.img) || pickImage();
-const MASK = (small ? ds.maskM : ds.mask) || '/hero/glass-mask.png'; // white where the picture moves, black where it stays still
-const IMG_ASPECT = parseFloat((small ? ds.aspectM : ds.aspect) || '') || 4096 / 2313;
+const isDark = () => document.documentElement.dataset.theme === 'dark';
+const config = () => {
+  const d = isDark() && !!ds.imgDark;
+  const img = (d ? (small ? ds.imgDarkM : ds.imgDark) : (small ? ds.imgM : ds.img)) || pickImage();
+  const mask = (d ? (small ? ds.maskDarkM : ds.maskDark) : (small ? ds.maskM : ds.mask)) || '/hero/glass-mask.png'; // white where the picture moves, black where it stays still
+  const aspect = parseFloat((d ? (small ? ds.aspectDarkM : ds.aspectDark) : (small ? ds.aspectM : ds.aspect)) || '') || 4096 / 2313;
+  return { img, mask, aspect };
+};
+let IMG_ASPECT = config().aspect;
 
 const VS = 'attribute vec2 a; void main(){ gl_Position = vec4(a,0.,1.); }';
 const FS = `
@@ -95,10 +102,13 @@ if (hero && canvas && !reduce) {
 
       const load = (src: string) => new Promise<HTMLImageElement>((ok, no) => { const i = new Image(); i.onload = () => ok(i); i.onerror = no; i.src = src; });
       const isGL2 = typeof WebGL2RenderingContext !== 'undefined' && gl instanceof WebGL2RenderingContext;
-      Promise.all([load(IMG), load(MASK)]).then(([image, maskImg]) => {
+      let textures: WebGLTexture[] = [];
+      const applyPictures = (c: { img: string; mask: string; aspect: number }) => Promise.all([load(c.img), load(c.mask)]).then(([image, maskImg]) => {
+        textures.forEach((t) => gl.deleteTexture(t)); textures = [];
+        IMG_ASPECT = c.aspect;
         gl.pixelStorei(gl.UNPACK_FLIP_Y_WEBGL, true); // WebGL reads pictures from the bottom row up
         const upload = (unit: number, img: HTMLImageElement, mips: boolean) => {
-          const tex = gl.createTexture(); gl.activeTexture(gl.TEXTURE0 + unit); gl.bindTexture(gl.TEXTURE_2D, tex);
+          const tex = gl.createTexture()!; textures.push(tex); gl.activeTexture(gl.TEXTURE0 + unit); gl.bindTexture(gl.TEXTURE_2D, tex);
           gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGB, gl.RGB, gl.UNSIGNED_BYTE, img);
           const useMips = mips && isGL2; // WebGL2 can mip-map any size: smoother when the screen is smaller than the picture
           if (useMips) gl.generateMipmap(gl.TEXTURE_2D);
@@ -108,7 +118,11 @@ if (hero && canvas && !reduce) {
         };
         upload(0, image, true); upload(1, maskImg, false);
         gl.uniform1i(uTex, 0); gl.uniform1i(uMask, 1);
-        size(); window.addEventListener('resize', size);
+        size();
+      });
+      applyPictures(config()).then(() => {
+        window.addEventListener('resize', size);
+        window.addEventListener('solace-theme', () => { applyPictures(config()); });
 
         let visible = true, paused = false, last = performance.now(), t0 = last, raf = 0, slow = 0, frames = 0;
         const frame = (now: number) => {

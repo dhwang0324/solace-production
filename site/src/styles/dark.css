@@ -1,0 +1,59 @@
+/* Selectors use :not(#_) to out-rank the component styles that are scoped inside .astro files. */
+/* Dark theme (html[data-theme="dark"]). The page runs on the same tokens as the light theme, with swapped values.
+   Parts that are already dark in the light theme (.on-dark) keep the original light-theme tokens so they do not flip. */
+html[data-theme="dark"] {
+  color-scheme: dark;
+  --white: #0C1214; --paper: #10181B; --ink: #EAF0F3; --navy: #162026;
+  --slate: #9DB0BC; --blue: #8EA3B0; --gray: #6E7F89;
+}
+html[data-theme="dark"] .on-dark {
+  --white: #FFFFFF; --paper: #F5F5F2; --ink: #1F2627; --navy: #233036; --slate: #546B7C; --blue: #788A95; --gray: #A2A4A5;
+}
+html[data-theme="dark"]:not(#_) body { background: var(--white); color: var(--ink); }
+
+/* Header: solid dark pill over the home banner, dark bar elsewhere */
+html[data-theme="dark"]:not(#_) .site-header.is-scrolled { background: rgba(12,18,20,.94); border-bottom-color: rgba(255,255,255,.08); }
+html[data-theme="dark"]:not(#_) .site-header.is-over.is-light:not(.is-scrolled) .bar { background: rgba(12,18,20,.92); border-color: rgba(255,255,255,.1); box-shadow: 0 12px 44px rgba(0,0,0,.45); }
+html[data-theme="dark"]:not(#_) .glass { color: #0C1214; background: #EAF0F3; border-color: #EAF0F3; box-shadow: none; }
+html[data-theme="dark"]:not(#_) .glass:hover { background: #fff; }
+html[data-theme="dark"]:not(#_) .theme-sw { border-color: rgba(255,255,255,.25); background: rgba(255,255,255,.12); }
+html[data-theme="dark"]:not(#_) .panel { border-bottom-color: rgba(255,255,255,.1); }
+html[data-theme="dark"]:not(#_) .menu__links a { border-top-color: rgba(255,255,255,.1); }
+html[data-theme="dark"]:not(#_) .menu-cta { color: #0C1214; background: #EAF0F3; border-color: #EAF0F3; box-shadow: none; }
+html[data-theme="dark"]:not(#_) .scrim { background: rgba(0,0,0,.6); }
+
+/* Buttons */
+html[data-theme="dark"]:not(#_) .btn--solid { background: #EAF0F3; color: #0C1214; border-color: #EAF0F3; }
+html[data-theme="dark"]:not(#_) .btn--solid:hover { background: #fff; border-color: #fff; }
+html[data-theme="dark"]:not(#_) .btn--ghost:hover { background: #EAF0F3; color: #0C1214; }
+
+/* Home banner: the dark picture replaces the light one, text stays white */
+html[data-theme="dark"]:not(#_) .hs--light .hs__frame { background: #05080A; }
+html[data-theme="dark"]:not(#_) .hs--light:has(.ha) .hs__media { background: #05080A url('/hero/banner2-dark-d.webp') center top / cover no-repeat; }
+html[data-theme="dark"]:not(#_) .hs--light .hs__frame::after { background: linear-gradient(180deg, transparent 45%, #0C1214 100%); }
+html[data-theme="dark"]:not(#_) .ha__title, html[data-theme="dark"]:not(#_) .ha__about, html[data-theme="dark"]:not(#_) .ha__services { color: #fff; text-shadow: 0 2px 24px rgba(0,0,0,.6); }
+html[data-theme="dark"]:not(#_) .ha__card { background: rgba(255,255,255,.08); border-color: rgba(255,255,255,.18); box-shadow: inset 0 1px 1px rgba(255,255,255,.2), 0 10px 28px rgba(0,0,0,.4); }
+html[data-theme="dark"]:not(#_) .ha__cta { background: #fff; color: #0C1214; border-color: #fff; text-shadow: none; }
+@media (max-width: 639px) {
+  html[data-theme="dark"]:not(#_) .hs--light:has(.ha) .hs__media { background-image: url('/hero/banner2-dark-m.webp'); background-size: cover; }
+  html[data-theme="dark"]:not(#_) .ha__cta { background: none; color: #fff; border: 0; text-decoration-color: rgba(255,255,255,.7); }
+}
+
+/* Home sections */
+html[data-theme="dark"]:not(#_) .stm { background: linear-gradient(180deg, #0C1214 0%, #102536 45%, #1B4468 100%); }
+html[data-theme="dark"]:not(#_) .stm::after { background: linear-gradient(180deg, transparent, var(--paper)); }
+html[data-theme="dark"]:not(#_) .stm__track li { color: #C5D3DC; }
+html[data-theme="dark"]:not(#_) .stm__dot { background: #0C1214; }
+html[data-theme="dark"]:not(#_) .svc__c { background: #162026; box-shadow: 0 16px 44px rgba(0,0,0,.5); }
+html[data-theme="dark"]:not(#_) .svc__c::after { background: linear-gradient(180deg, rgba(12,18,20,0) 40%, rgba(12,18,20,.78) 66%, rgba(12,18,20,.96) 100%); }
+html[data-theme="dark"]:not(#_) .svc__chip { background: rgba(12,18,20,.6); color: #EAF0F3; border-color: rgba(255,255,255,.25); }
+html[data-theme="dark"]:not(#_) .svc__d { color: #B6C4CD; }
+html[data-theme="dark"]:not(#_) .svc__img { filter: brightness(.8); }
+html[data-theme="dark"]:not(#_) .pcard__shade { background: linear-gradient(180deg, rgba(12,18,20,.1), rgba(12,18,20,.7)); }
+html[data-theme="dark"]:not(#_) .blf__panel { background: #162026; }
+html[data-theme="dark"]:not(#_) .appr { background: #1B2A33; color: #EAF0F3; }
+html[data-theme="dark"]:not(#_) .appr * { color: inherit; }
+html[data-theme="dark"]:not(#_) .frow p, html[data-theme="dark"]:not(#_) .prc__lead, html[data-theme="dark"]:not(#_) .cta p { color: #B6C4CD; }
+html[data-theme="dark"]:not(#_) .cta h2 { color: #EAF0F3; }
+html[data-theme="dark"]:not(#_) .js .stm__text .w, html[data-theme="dark"]:not(#_) .js .blf__h .w { color: rgba(234,240,243,.22); }
+html[data-theme="dark"]:not(#_) .js .stm__text .w.is-lit, html[data-theme="dark"]:not(#_) .js .blf__h .w.is-lit { color: #EAF0F3; }
