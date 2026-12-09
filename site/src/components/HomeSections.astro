@@ -25,6 +25,18 @@ const blfA = 'We are a small studio for local businesses.';
 const blfB = 'We design around the business behind each site, so it is built to last and improved as it grows.';
 const bars = [10, 18, 26, 14, 22, 30, 12, 20, 8, 16, 24, 10, 6, 6, 6, 6];
 ---
+<!-- 2. Statement with glass sculpture -->
+<section class="hx stm" aria-label="Our approach">
+  <div class="stm__in">
+    <div class="stm__obj" data-par="-.12" data-rot="14" aria-hidden="true"></div>
+    <p class="stm__text" data-lit aria-label={stmText}><span aria-hidden="true">{wordify(stmText).map((w, i, a) => <><span class="w">{w}</span>{i < a.length - 1 && ' '}</>)}</span></p>
+    <div class="stm__notes">
+      <p data-reveal="both">Every site starts with the business: who it serves, how people find it and what it needs to do.</p>
+      <p data-reveal="both" style="--d:120ms">We design, photograph and build it, then keep improving it once it is live.</p>
+    </div>
+  </div>
+</section>
+
 <!-- 1. What we do -->
 <section class="hx wwd" id="about" aria-labelledby="wwd-h">
   <span class="wwd__v wwd__v--l" data-par="-.10" aria-hidden="true">Solace</span>
@@ -45,18 +57,6 @@ const bars = [10, 18, 26, 14, 22, 30, 12, 20, 8, 16, 24, 10, 6, 6, 6, 6];
     <div class="wwd__foot" data-reveal="both">
       <span class="rings" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></span>
       <p>Design, technology, creative and growth: one small studio from the first sketch to the live site and beyond.</p>
-    </div>
-  </div>
-</section>
-
-<!-- 2. Statement with glass sculpture -->
-<section class="hx stm" aria-label="Our approach">
-  <div class="stm__in">
-    <div class="stm__obj" data-par="-.12" data-rot="14" aria-hidden="true"></div>
-    <p class="stm__text" data-lit aria-label={stmText}><span aria-hidden="true">{wordify(stmText).map((w, i, a) => <><span class="w">{w}</span>{i < a.length - 1 && ' '}</>)}</span></p>
-    <div class="stm__notes">
-      <p data-reveal="both">Every site starts with the business: who it serves, how people find it and what it needs to do.</p>
-      <p data-reveal="both" style="--d:120ms">We design, photograph and build it, then keep improving it once it is live.</p>
     </div>
   </div>
 </section>
