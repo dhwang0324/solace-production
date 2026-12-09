@@ -97,12 +97,11 @@ if (!reduce) {
     const hero = document.querySelector<HTMLElement>('[data-flow-hero]');
     const fig = hero?.querySelector<HTMLElement>('.ha__figure');
     const cards = [...(hero?.querySelectorAll<HTMLElement>('.ha__card') ?? [])];
-    if (hero && fig) {
+    if (hero && (fig || cards.length)) {
       let tx = 0, ty = 0, cx = 0, cy = 0, raf = 0;
       const frame = () => {
         cx += (tx - cx) * 0.08; cy += (ty - cy) * 0.08;
-        fig.style.left = `calc(50% + ${(cx * 18).toFixed(2)}px)`;
-        fig.style.bottom = `calc(-4% + ${(cy * -8).toFixed(2)}px)`;
+        if (fig) { fig.style.left = `calc(50% + ${(cx * 18).toFixed(2)}px)`; fig.style.bottom = `calc(-4% + ${(cy * -8).toFixed(2)}px)`; }
         cards.forEach((c, i) => { c.style.translate = `${(-cx * (14 + i * 6)).toFixed(2)}px ${(-cy * (8 + i * 4)).toFixed(2)}px`; });
         raf = Math.abs(tx - cx) + Math.abs(ty - cy) > 0.002 ? requestAnimationFrame(frame) : 0;
       };

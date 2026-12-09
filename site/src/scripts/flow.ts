@@ -9,15 +9,18 @@ const pickImage = () => {
   const px = window.innerWidth * Math.min(window.devicePixelRatio || 1, 2);
   return px > 2200 ? '/hero/glass-4096.webp' : px > 1300 ? '/hero/glass-2560.webp' : '/hero/glass-1600.webp';
 };
-const IMG = pickImage();
-const MASK = '/hero/glass-mask.png'; // white where the glass is, black for the background: only the glass moves
-const IMG_ASPECT = 4096 / 2313;
+// A banner can bring its own picture, mask and shape (data-img / data-mask / data-aspect, with an -m twin for phones <640px wide)
+const ds = canvas?.dataset ?? {};
+const small = window.innerWidth < 640;
+const IMG = (small ? ds.imgM : ds.img) || pickImage();
+const MASK = (small ? ds.maskM : ds.mask) || '/hero/glass-mask.png'; // white where the picture moves, black where it stays still
+const IMG_ASPECT = parseFloat((small ? ds.aspectM : ds.aspect) || '') || 4096 / 2313;
 
 const VS = 'attribute vec2 a; void main(){ gl_Position = vec4(a,0.,1.); }';
 const FS = `
 precision highp float;
 uniform sampler2D tex; uniform sampler2D mask; uniform vec2 res; uniform vec2 cover; uniform float t; uniform vec2 mouse; uniform float speed;
-const float ASP = 1.7709;
+uniform float ASP;
 vec2 mirror(vec2 u){ return 1.0 - abs(1.0 - mod(u, 2.0)); }
 void main(){
   vec2 s = gl_FragCoord.xy / res;                       // screen 0..1
@@ -68,7 +71,7 @@ if (hero && canvas && !reduce) {
       gl.bufferData(gl.ARRAY_BUFFER, new Float32Array([-1, -1, 1, -1, -1, 1, 1, 1]), gl.STATIC_DRAW);
       const loc = gl.getAttribLocation(prog, 'a'); gl.enableVertexAttribArray(loc); gl.vertexAttribPointer(loc, 2, gl.FLOAT, false, 0, 0);
       const U = (n: string) => gl.getUniformLocation(prog, n);
-      const uMask = U('mask'), uRes = U('res'), uCover = U('cover'), uT = U('t'), uMouse = U('mouse'), uSpeed = U('speed'), uTex = U('tex');
+      const uMask = U('mask'), uRes = U('res'), uCover = U('cover'), uT = U('t'), uMouse = U('mouse'), uSpeed = U('speed'), uTex = U('tex'), uAsp = U('ASP');
 
       let scale = 1; // full size: the picture is kept as sharp as the screen allows
       let cover: [number, number] = [1, 1];
@@ -83,7 +86,7 @@ if (hero && canvas && !reduce) {
       let mx = 0.62, my = 0.45, tx = mx, ty = my, speed = 0;
       const draw = (time: number) => {
         gl.uniform2f(uRes, canvas.width, canvas.height); gl.uniform2f(uCover, cover[0], cover[1]);
-        gl.uniform1f(uT, time); gl.uniform2f(uMouse, mx, my); gl.uniform1f(uSpeed, speed);
+        gl.uniform1f(uAsp, IMG_ASPECT); gl.uniform1f(uT, time); gl.uniform2f(uMouse, mx, my); gl.uniform1f(uSpeed, speed);
         gl.drawArrays(gl.TRIANGLE_STRIP, 0, 4);
       };
 
