@@ -47,7 +47,8 @@ const { poster, video, reveal, flow = false, agency = false, words, cta, cta2 } 
     {agency ? (
       <>
         <div class="ha">
-          <h1 class="ha__title">Creative<br />Agency</h1>
+          <p class="ha__tag" aria-hidden="true">(Creative Agency)</p>
+          <h1 class="ha__title"><span class="ha__d">Creative<br />Agency</span><span class="ha__m">Digital<br />presence</span></h1>
           <div class="ha__about">
             <p class="ha__label">(About)</p>
             <p class="ha__text">Building stunning websites that every client can be proud of, from first sketch to launch.</p>
@@ -154,6 +155,7 @@ const { poster, video, reveal, flow = false, agency = false, words, cta, cta2 } 
   .ha > * { pointer-events: auto; }
   .ha__title { position: absolute; left: var(--side); top: clamp(120px, 17vh, 160px); font-size: clamp(52px, 6.7vw, 96px); line-height: .9; font-weight: 300; letter-spacing: -.04em; text-transform: uppercase; color: var(--ink); }
   .ha__about { position: absolute; left: var(--side); top: clamp(300px, 41vh, 372px); width: min(260px, 40vw); font-size: 14px; line-height: 1.45; }
+  .ha__m, .ha__tag { display: none; }
   .ha__label { font-weight: 600; }
   .ha__text { margin-top: 8px; }
   .ha__cta { margin-top: 20px; min-height: 48px; padding-inline: 24px; }
@@ -173,13 +175,16 @@ const { poster, video, reveal, flow = false, agency = false, words, cta, cta2 } 
   @media (max-width: 639px) {
     .hs--light .hs__frame:has(.ha) { height: 100svh; min-height: 780px; max-height: 900px; }
     .hs--light:has(.ha) .hs__media { background-image: url('/hero/banner2-m.webp'); background-size: cover; }
-    .ha__title { left: 0; right: 0; top: 96px; text-align: center; font-size: 20vw; line-height: .88; }
+    .ha__d { display: none; }
+    .hs--light:has(.ha) .hs__pause { right: auto; left: var(--side); bottom: 0; min-height: 30px; font-size: 10px; }
+    .ha__m { display: inline; }
+    .ha__tag { display: block; position: absolute; left: var(--side); top: 88px; font-size: 11px; letter-spacing: .14em; text-transform: uppercase; }
+    .ha__title { left: var(--side); right: auto; top: auto; bottom: 30px; text-align: left; font-size: 14.5vw; line-height: .9; }
     .ha__about { position: static; }
     .ha__label { display: none; }
     .ha__text { display: none; }
-    .ha__cta { position: absolute; left: var(--side); bottom: 26px; margin: 0; z-index: 6; }
-    .ha__services { display: flex; flex-wrap: wrap; justify-content: center; gap: 8px; left: var(--side); right: var(--side); top: auto; bottom: 90px; text-align: center; font-size: 12px; line-height: 1; z-index: 6; }
-    .ha__services li { padding: 7px 12px; border-radius: 99px; background: rgba(255,255,255,.9); border: 1px solid #fff; box-shadow: 0 4px 14px rgba(31,38,39,.15); }
+    .ha__cta { position: absolute; right: var(--side); bottom: 30px; margin: 0; z-index: 6; width: 84px; height: 84px; min-height: 0; padding: 0; border-radius: 50%; display: flex; align-items: center; justify-content: center; text-align: center; font-size: 12px; line-height: 1.2; flex-wrap: wrap; align-content: center; gap: 0; }
+    .ha__services { display: block; left: auto; right: var(--side); top: 86px; bottom: auto; text-align: right; font-size: 13px; line-height: 1.8; z-index: 6; }
     .ha__card--one { display: none; }
   }
   @media (prefers-reduced-motion: reduce) {
