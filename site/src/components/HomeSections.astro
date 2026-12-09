@@ -19,6 +19,12 @@ const facts = [
   { text: 'Restaurant, nail salon and boxing gym sites, designed and built by the studio.', n: '3', l: 'Sites launched' },
   { text: 'Websites, content, social media and branding under one roof.', n: '4', l: 'Services' },
 ];
+import { Picture } from 'astro:assets';
+import imgWeb from '../assets/services/websites.webp';
+import imgCon from '../assets/services/content.webp';
+import imgSoc from '../assets/services/social.webp';
+import imgBrand from '../assets/services/branding.webp';
+const svcImgs = [imgWeb, imgCon, imgSoc, imgBrand];
 import dv from '../assets/tools/davinciresolve.svg?raw';
 import bl from '../assets/tools/blender.svg?raw';
 import cl from '../assets/tools/claude.svg?raw';
@@ -65,12 +71,7 @@ const bars = [10, 18, 26, 14, 22, 30, 12, 20, 8, 16, 24, 10, 6, 6, 6, 6];
       {services.map((s, i) => (
         <a class={`svc__c svc__c--${i + 1}`} href="/services/" data-reveal="both">
           <span class="svc__chip">{s.t}</span>
-          <span class="svc__art" aria-hidden="true">
-            {i === 0 && <i class="art-dome"></i>}
-            {i === 1 && <><i class="art-pill art-pill--a"></i><i class="art-pill art-pill--b"></i></>}
-            {i === 2 && <><i class="art-band"></i><i class="art-stripe"></i></>}
-            {i === 3 && <i class="art-s">S</i>}
-          </span>
+          <Picture class="svc__img" src={svcImgs[i]} alt="" formats={['avif', 'webp']} fallbackFormat="jpg" widths={[480, 720]} sizes="(max-width: 560px) 100vw, (max-width: 1023px) 50vw, 25vw" loading="lazy" />
           <span class="svc__b">
             <span class="svc__tag mono"><span class="svc__dot"></span>Solace</span>
             <strong>{i === 3 ? 'Branding' : s.t}</strong>
@@ -174,7 +175,7 @@ const bars = [10, 18, 26, 14, 22, 30, 12, 20, 8, 16, 24, 10, 6, 6, 6, 6];
   .stm__track ul { display: flex; list-style: none; margin: 0; padding: 0; }
   .stm__track li { display: flex; align-items: center; gap: 12px; padding: 0 clamp(28px, 4vw, 64px); color: var(--gray); white-space: nowrap; }
   .stm__ic { display: flex; width: 26px; height: 26px; }
-  .stm__ic :global(svg) { width: 100%; height: 100%; }
+  .stm__ic svg { width: 100%; height: 100%; }
   .stm__track b { font-weight: 500; font-size: 17px; }
   @keyframes stm-mq { to { transform: translateX(-50%); } }
   @media (max-width: 767px) { .stm__track b { font-size: 15px; } }
@@ -192,31 +193,19 @@ const bars = [10, 18, 26, 14, 22, 30, 12, 20, 8, 16, 24, 10, 6, 6, 6, 6];
   .svc { display: grid; grid-template-columns: repeat(4, 1fr); gap: 22px; margin-top: 44px; align-items: start; }
   .svc__c { position: relative; display: flex; flex-direction: column; justify-content: space-between; height: 400px; border-radius: 26px; padding: 18px; overflow: hidden; color: var(--ink); background: var(--white); box-shadow: 0 16px 44px rgba(31,38,39,.08); transition: transform 500ms var(--ease), box-shadow 500ms var(--ease); }
   .svc__c:hover { transform: translateY(-6px); box-shadow: 0 24px 56px rgba(31,38,39,.14); }
-  .svc__c--1 { margin-top: 0; background: #1F2627; color: #fff; }
+  .svc__c--1 { margin-top: 0; }
   .svc__c--2 { margin-top: 28px; }
-  .svc__c--3 { margin-top: -6px; background: linear-gradient(180deg, #F4F7FA, #DCE5EC); }
-  .svc__c--4 { margin-top: 40px; background: rgba(255,255,255,.55); border: 1px solid rgba(31,38,39,.06); box-shadow: none; }
+  .svc__c--3 { margin-top: -6px; }
+  .svc__c--4 { margin-top: 40px; }
+  .svc__img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; transition: transform 700ms var(--ease); }
+  .svc__c:hover .svc__img { transform: scale(1.04); }
+  .svc__c::after { content: ''; position: absolute; inset: 0; z-index: 1; pointer-events: none; background: linear-gradient(180deg, rgba(255,255,255,0) 40%, rgba(255,255,255,.72) 66%, rgba(255,255,255,.94) 100%); }
   .svc__chip { position: relative; z-index: 2; align-self: flex-start; padding: 6px 13px; border-radius: 999px; font-size: 11px; font-weight: 500; background: rgba(255,255,255,.85); border: 1px solid rgba(31,38,39,.12); color: var(--ink); }
-  .svc__c--1 .svc__chip { background: rgba(255,255,255,.14); border-color: rgba(255,255,255,.35); color: #fff; }
-  .svc__art { position: absolute; inset: 0; }
   .svc__b { position: relative; z-index: 2; display: block; }
   .svc__tag { display: flex; align-items: center; gap: 8px; font-size: 10px; letter-spacing: .08em; text-transform: uppercase; color: var(--slate); }
-  .svc__c--1 .svc__tag { color: rgba(255,255,255,.65); }
   .svc__dot { width: 7px; height: 7px; border-radius: 50%; background: var(--azure); box-shadow: 0 0 0 3px rgba(40,110,205,.18); }
   .svc__b strong { display: block; margin: 8px 0 8px; font-size: 22px; font-weight: 500; letter-spacing: -.02em; line-height: 1.1; }
   .svc__d { display: block; font-size: 12px; line-height: 1.45; color: #3d4a50; }
-  .svc__c--1 .svc__d { color: rgba(255,255,255,.75); }
-  /* Card artwork */
-  .art-dome { position: absolute; left: 12%; right: 12%; top: 22%; height: 36%; border-radius: 50% 50% 46% 46% / 62% 62% 38% 38%; background: radial-gradient(ellipse at 40% 30%, #f4f6f8, #b8c0c6 55%, #8b959c); box-shadow: 0 0 90px 30px rgba(70,140,215,.45), 0 26px 40px rgba(0,0,0,.35); animation: dome 7s ease-in-out infinite alternate; }
-  .svc__c--1 .svc__art::before { content: ''; position: absolute; inset: 0; background: radial-gradient(ellipse at 50% 38%, rgba(70,140,215,.5), transparent 62%); }
-  .art-pill { position: absolute; border-radius: 999px; }
-  .art-pill--a { left: 16%; top: 16%; width: 36%; aspect-ratio: 2 / 3; background: linear-gradient(180deg, #8FBAF0, #5E9BE6); opacity: .9; animation: floaty 6s ease-in-out infinite alternate; }
-  .art-pill--b { left: 46%; top: 26%; width: 36%; aspect-ratio: 2 / 3; background: linear-gradient(180deg, #CFE2F8, #9BC1F0); opacity: .92; animation: floaty 7s ease-in-out -2s infinite alternate; }
-  .art-band { position: absolute; left: -20%; right: -20%; top: 22%; height: 22%; background: linear-gradient(180deg, #fff, #d4dbe0); transform: rotate(-24deg); }
-  .art-stripe { position: absolute; left: -20%; right: -20%; top: 36%; height: 6%; background: #5E9BE6; transform: rotate(-24deg); }
-  .art-s { position: absolute; right: 8%; top: 12%; font-style: normal; font-size: 190px; font-weight: 300; line-height: 1; color: rgba(110,175,238,.45); }
-  @keyframes dome { from { transform: translateY(-4px) scale(1); } to { transform: translateY(6px) scale(1.03); } }
-  @keyframes floaty { from { transform: translateY(-6px); } to { transform: translateY(8px); } }
   @media (max-width: 1023px) { .svc { grid-template-columns: repeat(2, 1fr); } .svc__c { margin-top: 0 !important; } .wwd { padding-inline: var(--side, 24px); } }
   @media (max-width: 560px) { .svc { grid-template-columns: 1fr; gap: 16px; } .svc__c { height: 340px; } }
 
@@ -316,7 +305,7 @@ const bars = [10, 18, 26, 14, 22, 30, 12, 20, 8, 16, 24, 10, 6, 6, 6, 6];
   @keyframes glow { from { opacity: .45; transform: translateX(-50%) scale(.9); } to { opacity: 1; transform: translateX(-50%) scale(1.1); } }
   .prc__track i { background: linear-gradient(90deg, var(--ink) var(--p, 0%), rgba(31,38,39,.25) var(--p, 0%)); }
   @media (prefers-reduced-motion: reduce) {
-    .appr__bars i, .rings i, .cta::before, .art-dome, .art-pill { animation: none; }
+    .appr__bars i, .rings i, .cta::before, 
     [data-par] { translate: none; rotate: none; }
     .stm__track { animation: none; }
     .js .stm__text .w, .js .blf__h .w { color: var(--ink); }
