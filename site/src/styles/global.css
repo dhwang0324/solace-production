@@ -165,3 +165,29 @@ button, input, select, textarea { font: inherit; color: inherit; }
 .cloud__list { position: absolute; inset: 0; list-style: none; }
 .cloud__list li { position: absolute; left: 50%; top: 50%; white-space: nowrap; font-size: var(--cloud-fs, 28px); font-weight: 500; letter-spacing: -.02em; line-height: 1; color: var(--ink); will-change: transform, opacity; }
 @media (prefers-reduced-motion: reduce) { .cloud { cursor: default; } }
+
+/* ---- Entrance (first page of a visit; see scripts/intro.ts) ----
+   The chrome forms left to right (a paper-coloured veil with a soft left edge slides across the banner; transform only, so it stays smooth
+   over the live canvas), then the header, headline, figure and cards fade in. */
+html:is(.intro, .intro-in):not(.intro-formed) .hs__media::after {
+  content: ''; position: absolute; top: 0; bottom: 0; left: 0; width: 300%; z-index: 3; pointer-events: none; will-change: transform;
+  background: linear-gradient(90deg, rgba(245,245,242,0) 0, #F5F5F2 33.333%); transform: translate3d(-33.3333%, 0, 0);
+}
+html.intro-in:not(.intro-formed) .hs__media::after { animation: veil-lr 3400ms cubic-bezier(.4, 0, .25, 1) 100ms both; }
+html.intro-formed .hs__media::after { display: none; }
+@keyframes veil-lr { from { transform: translate3d(-33.3333%, 0, 0); } to { transform: translate3d(33.3333%, 0, 0); } }
+html.intro:not(.intro-in) .site-header { opacity: 0; }
+html.intro-in .site-header { animation: in-fade 1200ms var(--ease) 1800ms both; }
+html.intro:not(.intro-in) :is(.ha__title, .ha__about, .ha__services, .ha__card, .ha__figure, .hs__pause) { opacity: 0; }
+html.intro-in .ha__title { animation: in-up 1300ms var(--ease) 1900ms both; }
+html.intro-in .ha__about { animation: in-up 1300ms var(--ease) 2100ms both; }
+html.intro-in .ha__figure { animation: in-fig 1800ms var(--ease) 1500ms both; }
+html.intro-in .ha__services { animation: in-up 1200ms var(--ease) 2400ms both; }
+html.intro-in .ha__card { animation: in-up 1300ms var(--ease) 2600ms both; }
+html.intro-in .hs__pause { animation: in-fade 1000ms var(--ease) 3000ms both; }
+html.intro:not(.intro-in) main > :first-child:not([data-hero]) { opacity: 0; transform: translateY(12px); }
+html.intro-in main > :first-child:not([data-hero]) { animation: in-up 1200ms var(--ease) 400ms both; }
+@keyframes in-up { from { opacity: 0; transform: translateY(14px); } to { opacity: 1; transform: none; } }
+@keyframes in-fade { from { opacity: 0; } to { opacity: 1; } }
+@keyframes in-fig { from { opacity: 0; translate: 0 18px; } to { opacity: 1; translate: 0 0; } }
+@media (prefers-reduced-motion: reduce) { html .hs__media::after { display: none !important; } }
