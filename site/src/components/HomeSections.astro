@@ -233,7 +233,7 @@ const bars = [10, 18, 26, 14, 22, 30, 12, 20, 8, 16, 24, 10, 6, 6, 6, 6];
   .frow__n { text-align: right; }
   .frow__n b { display: block; font-size: clamp(46px, 5vw, 72px); font-weight: 300; line-height: 1; letter-spacing: -.03em; }
   .frow__n span { display: block; font-size: 12px; color: var(--slate); margin-top: 4px; }
-  @media (max-width: 767px) { .fct { padding-inline: 16px; } .frow { padding: 22px 26px; } }
+  @media (max-width: 767px) { .fct { padding-inline: 16px; } .frow { padding: 22px 26px; flex-direction: column; align-items: flex-start; } .frow__n { text-align: left; } }
 
   /* 6. Closing call to action */
   .cta { overflow: hidden; background: radial-gradient(900px 520px at 50% 115%, rgb(165 201 225 / .75), transparent 70%), var(--white); text-align: center; padding: clamp(80px, 10vw, 130px) 24px clamp(90px, 12vw, 160px); }

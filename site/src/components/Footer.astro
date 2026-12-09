@@ -2,7 +2,7 @@
 import { site, nav } from '../data/site';
 const year = new Date().getFullYear();
 // Pages with their own call to action at the bottom skip the footer's ask
-const hideAsk = ['/contact', '/services'].some((p) => Astro.url.pathname.startsWith(p));
+const hideAsk = Astro.url.pathname === '/' || ['/contact', '/services'].some((p) => Astro.url.pathname.startsWith(p));
 const links = [...nav, { label: 'Contact', href: '/contact/' }];
 ---
 <footer class="f f-a pad">
