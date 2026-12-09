@@ -22,7 +22,7 @@ const { poster, video, reveal, flow = false, agency = false, words, cta, cta2 } 
   <div class="hs__frame">
     <div class="hs__media">
       {flow ? (
-        <canvas class="hs__flow" data-flow aria-hidden="true" {...(agency ? { 'data-img': '/hero/banner2-d.webp', 'data-img-m': '/hero/banner2-m.webp', 'data-mask': '/hero/banner2-d-mask.png', 'data-mask-m': '/hero/banner2-m-mask.png', 'data-aspect': String(1916 / 881), 'data-aspect-m': String(941 / 1672), 'data-img-dark': '/hero/banner2-dark-d.webp', 'data-img-dark-m': '/hero/banner2-dark-m.webp', 'data-mask-dark': '/hero/banner2-dark-d-mask.png', 'data-mask-dark-m': '/hero/banner2-dark-m-mask.png', 'data-aspect-dark': String(1916 / 881), 'data-aspect-dark-m': String(941 / 1672) } : {})}></canvas>
+        <canvas class="hs__flow" data-flow aria-hidden="true" {...(agency ? { 'data-img': '/hero/banner2-d.webp', 'data-img-m': '/hero/banner2-m.webp', 'data-mask': '/hero/banner2-d-mask.png', 'data-mask-m': '/hero/banner2-m-mask.png', 'data-aspect': String(1916 / 881), 'data-aspect-m': String(941 / 1672), 'data-img-dark': '/hero/banner3-dark-d.webp', 'data-img-dark-m': '/hero/banner3-dark-m.webp', 'data-mask-dark': '/hero/banner3-dark-d-mask.png', 'data-mask-dark-m': '/hero/banner3-dark-m-mask.png', 'data-aspect-dark': String(1916 / 881), 'data-aspect-dark-m': String(941 / 1672) } : {})}></canvas>
       ) : reveal ? (
         <>
           <Picture src={reveal.day} alt={reveal.dayAlt} formats={['avif', 'webp']} fallbackFormat="jpg" widths={[960, 1440, 1920, 2560, reveal.day.width].filter((w) => w <= reveal.day.width)} quality={92} sizes="100vw" loading="eager" fetchpriority="high" class="hs__img" />
