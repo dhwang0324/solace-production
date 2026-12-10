@@ -206,7 +206,7 @@ const bars = [10, 18, 26, 14, 22, 30, 12, 20, 8, 16, 24, 10, 6, 6, 6, 6];
   .wd__row::before { content: ''; position: absolute; left: 0; bottom: -1px; height: 1px; width: 0; background: var(--ink); }
   .wd__row.on { opacity: 1; }
   .wd__list:not(.loop) .wd__row.on::before { width: 100%; transition: width 500ms var(--ease); }
-  .wd__list.loop .wd__row.on::before { animation: wd-fill 3000ms linear forwards; }
+  .wd__list.loop .wd__row.on::before { animation: wd-fill 16500ms linear forwards; }
   @keyframes wd-fill { from { width: 0; } to { width: 100%; } }
   .wd__l { font-size: 18px; }
   .wd__n { font-size: clamp(20px, 2vw, 26px); font-weight: 400; letter-spacing: -.02em; }
@@ -344,7 +344,7 @@ const bars = [10, 18, 26, 14, 22, 30, 12, 20, 8, 16, 24, 10, 6, 6, 6, 6];
     wdRows.forEach((r, j) => r.classList.toggle('on', j === i));
     wdImgs.forEach((m, j) => m.classList.toggle('on', j === i));
     if (wdCap) wdCap.textContent = wdNames[i];
-    wdImgs.forEach((m, j) => { if (m instanceof HTMLVideoElement) { if (j === i && !wdReduce) m.play().catch(() => {}); else m.pause(); } });
+    wdImgs.forEach((m, j) => { if (m instanceof HTMLVideoElement) { if (j === i && !wdReduce) { m.currentTime = 0; m.play().catch(() => {}); } else m.pause(); } });
   };
   // loops by itself while nobody is on the list; hovering or focusing a row takes over, leaving hands it back
   const wdList = document.querySelector('[data-wd-list]');
@@ -354,7 +354,7 @@ const bars = [10, 18, 26, 14, 22, 30, 12, 20, 8, 16, 24, 10, 6, 6, 6, 6];
     if (wdReduce || wdTimer || !wdVisible || wdHeld) return;
     wdList?.classList.add('loop');
     const cur = wdRows[wdI]; cur.classList.remove('on'); void cur.offsetWidth; cur.classList.add('on'); // restart the bar from empty
-    wdTimer = window.setInterval(() => wdSet((wdI + 1) % wdRows.length), 3000); };
+    wdTimer = window.setInterval(() => wdSet((wdI + 1) % wdRows.length), 16500); };
   wdRows.forEach((r, i) => {
     r.addEventListener('mouseenter', () => { wdHeld = true; wdStop(); wdSet(i); });
     r.addEventListener('focus', () => { wdHeld = true; wdStop(); wdSet(i); });
