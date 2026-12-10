@@ -27,7 +27,7 @@ const VS = 'attribute vec2 a; void main(){ gl_Position = vec4(a,0.,1.); }';
 const FS = `
 precision highp float;
 uniform sampler2D tex; uniform sampler2D mask; uniform vec2 res; uniform vec2 cover; uniform float t; uniform vec2 mouse; uniform float speed;
-uniform float ASP; uniform float top; uniform float fit;
+uniform float ASP; uniform float top; uniform float fit; uniform sampler2D tex2; uniform float mixv;
 vec2 mirror(vec2 u){ return 1.0 - abs(1.0 - mod(u, 2.0)); }
 void main(){
   vec2 s = gl_FragCoord.xy / res;                       // screen 0..1
@@ -56,10 +56,13 @@ void main(){
   // slight colour splitting at the edges of the glass, like real refraction
   vec2 o = off / vec2(ASP, 1.0);
   float disp = 1.0 + 6.0*length(off);
-  float cr = texture2D(tex, mirror(uv + o*1.00)).r;
-  float cg = texture2D(tex, mirror(uv + o*(1.0 + 0.10*disp))).g;
-  float cb = texture2D(tex, mirror(uv + o*(1.0 + 0.20*disp))).b;
-  vec3 col = vec3(cr, cg, cb);
+  vec2 ur = mirror(uv + o*1.00), ug = mirror(uv + o*(1.0 + 0.10*disp)), ub = mirror(uv + o*(1.0 + 0.20*disp));
+  vec3 col = vec3(texture2D(tex, ur).r, texture2D(tex, ug).g, texture2D(tex, ub).b);
+  if (mixv < 0.999) { // theme change: dissolve from the previous picture, same warp, so nothing jumps
+    vec3 old = vec3(texture2D(tex2, ur).r, texture2D(tex2, ug).g, texture2D(tex2, ub).b);
+    float k = mixv * mixv * (3.0 - 2.0 * mixv);
+    col = mix(old, col, k);
+  }
   // glints where the surface tilts toward the light
   col += vec3(1.0) * clamp((off.x*0.6 - off.y*0.4)*9.0, 0.0, 1.0) * 0.045;
   if (outside) col = vec3(0.851, 0.859, 0.875);
@@ -81,7 +84,7 @@ if (hero && canvas && !reduce) {
       gl.bufferData(gl.ARRAY_BUFFER, new Float32Array([-1, -1, 1, -1, -1, 1, 1, 1]), gl.STATIC_DRAW);
       const loc = gl.getAttribLocation(prog, 'a'); gl.enableVertexAttribArray(loc); gl.vertexAttribPointer(loc, 2, gl.FLOAT, false, 0, 0);
       const U = (n: string) => gl.getUniformLocation(prog, n);
-      const uMask = U('mask'), uRes = U('res'), uCover = U('cover'), uT = U('t'), uMouse = U('mouse'), uSpeed = U('speed'), uTex = U('tex'), uAsp = U('ASP'), uTop = U('top'), uFit = U('fit');
+      const uMask = U('mask'), uRes = U('res'), uCover = U('cover'), uT = U('t'), uMouse = U('mouse'), uSpeed = U('speed'), uTex = U('tex'), uAsp = U('ASP'), uTop = U('top'), uFit = U('fit'), uTex2 = U('tex2'), uMix = U('mixv');
 
       let scale = 1; // full size: the picture is kept as sharp as the screen allows
       let cover: [number, number] = [1, 1];
@@ -93,31 +96,38 @@ if (hero && canvas && !reduce) {
         const sa = r.width / r.height;
         cover = sa > IMG_ASPECT ? [1, IMG_ASPECT / sa] : [sa / IMG_ASPECT, 1];
       };
+      let mixStart = -1;
       let mx = 0.62, my = 0.45, tx = mx, ty = my, speed = 0;
       const draw = (time: number) => {
         gl.uniform2f(uRes, canvas.width, canvas.height); gl.uniform2f(uCover, cover[0], cover[1]);
-        gl.uniform1f(uAsp, IMG_ASPECT); gl.uniform1f(uTop, ds.img ? 1 : 0); gl.uniform1f(uFit, 0); gl.uniform1f(uT, time); gl.uniform2f(uMouse, mx, my); gl.uniform1f(uSpeed, speed);
+        gl.uniform1f(uAsp, IMG_ASPECT); gl.uniform1f(uTop, ds.img ? 1 : 0); gl.uniform1f(uFit, 0); gl.uniform1f(uMix, mixStart < 0 ? 1 : Math.min(1, (performance.now() - mixStart) / 800)); gl.uniform1f(uT, time); gl.uniform2f(uMouse, mx, my); gl.uniform1f(uSpeed, speed);
         gl.drawArrays(gl.TRIANGLE_STRIP, 0, 4);
       };
 
       const load = (src: string) => new Promise<HTMLImageElement>((ok, no) => { const i = new Image(); i.onload = () => ok(i); i.onerror = no; i.src = src; });
       const isGL2 = typeof WebGL2RenderingContext !== 'undefined' && gl instanceof WebGL2RenderingContext;
-      let textures: WebGLTexture[] = [];
+      let curTex: WebGLTexture | null = null, prevTex: WebGLTexture | null = null, maskTex: WebGLTexture | null = null;
       const applyPictures = (c: { img: string; mask: string; aspect: number }) => Promise.all([load(c.img), load(c.mask)]).then(([image, maskImg]) => {
-        textures.forEach((t) => gl.deleteTexture(t)); textures = [];
         IMG_ASPECT = c.aspect;
         gl.pixelStorei(gl.UNPACK_FLIP_Y_WEBGL, true); // WebGL reads pictures from the bottom row up
         const upload = (unit: number, img: HTMLImageElement, mips: boolean) => {
-          const tex = gl.createTexture()!; textures.push(tex); gl.activeTexture(gl.TEXTURE0 + unit); gl.bindTexture(gl.TEXTURE_2D, tex);
+          const tex = gl.createTexture()!; gl.activeTexture(gl.TEXTURE0 + unit); gl.bindTexture(gl.TEXTURE_2D, tex);
           gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGB, gl.RGB, gl.UNSIGNED_BYTE, img);
           const useMips = mips && isGL2; // WebGL2 can mip-map any size: smoother when the screen is smaller than the picture
           if (useMips) gl.generateMipmap(gl.TEXTURE_2D);
           gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MIN_FILTER, useMips ? gl.LINEAR_MIPMAP_LINEAR : gl.LINEAR);
           gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MAG_FILTER, gl.LINEAR);
           gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_WRAP_S, gl.CLAMP_TO_EDGE); gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_WRAP_T, gl.CLAMP_TO_EDGE);
+          return tex;
         };
-        upload(0, image, true); upload(1, maskImg, false);
-        gl.uniform1i(uTex, 0); gl.uniform1i(uMask, 1);
+        if (prevTex) gl.deleteTexture(prevTex);
+        if (maskTex) gl.deleteTexture(maskTex);
+        const hadPicture = !!curTex;
+        prevTex = curTex;                       // keep the old picture on unit 2 to dissolve from
+        curTex = upload(0, image, true); maskTex = upload(1, maskImg, false);
+        if (prevTex) { gl.activeTexture(gl.TEXTURE2); gl.bindTexture(gl.TEXTURE_2D, prevTex); }
+        gl.uniform1i(uTex, 0); gl.uniform1i(uMask, 1); gl.uniform1i(uTex2, 2);
+        mixStart = hadPicture ? performance.now() : -1;
         size();
       });
       applyPictures(config()).then(() => {
