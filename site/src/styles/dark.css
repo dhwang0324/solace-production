@@ -13,7 +13,9 @@ html[data-theme="dark"]:not(#_) body { background: var(--white); color: var(--in
 
 /* Header: solid dark pill over the home banner, dark bar elsewhere */
 html[data-theme="dark"]:not(#_) .site-header.is-scrolled { background: rgba(12,18,20,.94); border-bottom-color: rgba(255,255,255,.08); }
-html[data-theme="dark"]:not(#_) .site-header.is-over.is-light:not(.is-scrolled) .bar { background: rgba(12,18,20,.92); border-color: rgba(255,255,255,.1); box-shadow: 0 12px 44px rgba(0,0,0,.45); }
+@media (min-width: 761px) {
+  html[data-theme="dark"]:not(#_) .site-header.is-over.is-light:not(.is-scrolled) .bar { background: rgba(12,18,20,.92); border-color: rgba(255,255,255,.1); box-shadow: 0 12px 44px rgba(0,0,0,.45); }
+}
 html[data-theme="dark"]:not(#_) .glass { color: #0C1214; background: #EAF0F3; border-color: #EAF0F3; box-shadow: none; }
 html[data-theme="dark"]:not(#_) .glass:hover { background: #fff; }
 html[data-theme="dark"]:not(#_) .theme-sw { border-color: rgba(255,255,255,.25); background: rgba(255,255,255,.12); }
