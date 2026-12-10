@@ -25,6 +25,7 @@ import imgCon from '../assets/services/content.webp';
 import imgSoc from '../assets/services/social.webp';
 import imgBrand from '../assets/services/branding.webp';
 const svcImgs = [imgWeb, imgCon, imgSoc, imgBrand];
+const svcVids = ['websites-phone', 'content-viewfinder', '', ''];
 const svcShort = ['Design, development, support', 'Photography, video, shoots', 'Posts, reels, carousels', 'Identity, guidelines, launch'];
 import dv from '../assets/tools/davinciresolve.svg?raw';
 import bl from '../assets/tools/blender.svg?raw';
@@ -81,8 +82,8 @@ const bars = [10, 18, 26, 14, 22, 30, 12, 20, 8, 16, 24, 10, 6, 6, 6, 6];
       </div>
     </div>
     <div class="wd__vis" aria-hidden="true" data-reveal="both" style="--d:140ms">
-      {services.map((s, i) => i === 0 ? (
-        <video class="wd__img wd__vid on" src="/video/websites-phone.mp4" poster="/video/websites-phone.jpg" muted loop playsinline preload="none" data-wd-vid></video>
+      {services.map((s, i) => svcVids[i] ? (
+        <video class={`wd__img wd__vid${i === 0 ? ' on' : ''}`} src={`/video/${svcVids[i]}.mp4`} poster={`/video/${svcVids[i]}.jpg`} muted loop playsinline preload="none" data-wd-vid></video>
       ) : (
         <Picture class="wd__img" src={svcImgs[i]} alt="" formats={['avif', 'webp']} fallbackFormat="jpg" widths={[480, 720, 960]} sizes="(max-width: 899px) 100vw, 46vw" loading="lazy" />
       ))}
