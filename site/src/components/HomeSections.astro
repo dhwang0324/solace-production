@@ -83,7 +83,7 @@ const bars = [10, 18, 26, 14, 22, 30, 12, 20, 8, 16, 24, 10, 6, 6, 6, 6];
     </div>
     <div class="wd__vis" aria-hidden="true" data-reveal="both" style="--d:140ms">
       {services.map((s, i) => svcVids[i] ? (
-        <video class={`wd__img wd__vid${i === 0 ? ' on' : ''}`} src={`/video/${svcVids[i]}.mp4`} poster={`/video/${svcVids[i]}.jpg`} muted loop playsinline preload="none" data-wd-vid></video>
+        <video class={`wd__img wd__vid${i === 0 ? ' on' : ''}`} src={`/video/${svcVids[i]}.webm`} data-mp4={`/video/${svcVids[i]}.mp4`} poster={`/video/${svcVids[i]}.webp`} muted loop playsinline preload="none" data-wd-vid></video>
       ) : (
         <Picture class="wd__img" src={svcImgs[i]} alt="" formats={['avif', 'webp']} fallbackFormat="jpg" widths={[480, 720, 960]} sizes="(max-width: 899px) 100vw, 46vw" loading="lazy" />
       ))}
@@ -216,6 +216,16 @@ const bars = [10, 18, 26, 14, 22, 30, 12, 20, 8, 16, 24, 10, 6, 6, 6, 6];
   .wd__vis { position: relative; width: 100%; max-width: 560px; justify-self: center; aspect-ratio: 4 / 5.6; border-radius: 28px; overflow: hidden; background: var(--paper); box-shadow: 0 30px 70px rgba(31,38,39,.14); }
   .wd__img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; opacity: 0; transform: scale(1.06); transition: opacity 700ms var(--ease), transform 1200ms var(--ease); }
   .wd__img.on { opacity: 1; transform: none; }
+  /* video rows: only the window shows, no card behind it (Safari gets the baked-background mp4 and keeps the card) */
+  .wd__vis { transition: background-color 500ms var(--ease), box-shadow 500ms var(--ease); }
+  .wd__vis.vid:not(.solid) { background: transparent; box-shadow: none; overflow: visible; }
+  .wd__vis.vid:not(.solid)::after { display: none; }
+  @media (max-width: 899px) {
+    /* the shorter phone picture box: show the whole window, centred, instead of cropping it */
+    .wd__vis:not(.solid) .wd__img.wd__vid { inset: auto; left: 50%; top: 50%; width: 82%; height: auto; aspect-ratio: 1080 / 1512; transform: translate(-50%, -50%) scale(1.06); }
+    .wd__vis:not(.solid) .wd__img.wd__vid.on { transform: translate(-50%, -50%); }
+    .wd__vis.vid:not(.solid) .wd__cap { display: none; }
+  }
   .wd__vis::after { content: ''; position: absolute; inset: 0; pointer-events: none; background: linear-gradient(180deg, rgba(255,255,255,0) 62%, rgba(255,255,255,.7)); }
   .wd__cap { position: absolute; left: 20px; bottom: 18px; z-index: 2; display: flex; align-items: center; gap: 8px; font-size: 11px; letter-spacing: .08em; text-transform: uppercase; color: var(--ink); margin: 0 !important; }
   .wd__dot { width: 7px; height: 7px; border-radius: 50%; background: var(--azure); box-shadow: 0 0 0 3px rgba(40,110,205,.18); }
@@ -337,6 +347,13 @@ const bars = [10, 18, 26, 14, 22, 30, 12, 20, 8, 16, 24, 10, 6, 6, 6, 6];
   const wdRows = [...document.querySelectorAll<HTMLElement>('[data-wd]')];
   const wdImgs = [...document.querySelectorAll<HTMLElement>('.wd__img')];
   const wdCap = document.querySelector('[data-wd-cap]');
+  const wdVis = document.querySelector('.wd__vis');
+  wdVis?.classList.add('vid');
+  // transparent webm needs Chrome/Firefox; Safari gets the mp4 with the beige background baked in
+  if (/^((?!chrome|chromium|android).)*safari/i.test(navigator.userAgent)) {
+    wdVis?.classList.add('solid');
+    wdImgs.forEach((m) => { if (m instanceof HTMLVideoElement && m.dataset.mp4) { m.src = m.dataset.mp4; m.poster = m.dataset.mp4.replace('.mp4', '.jpg'); } });
+  }
   const wdNames = wdRows.map((r) => r.querySelector('.wd__n')?.textContent ?? '');
   const wdReduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
   let wdI = 0, wdTimer = 0;
@@ -344,6 +361,7 @@ const bars = [10, 18, 26, 14, 22, 30, 12, 20, 8, 16, 24, 10, 6, 6, 6, 6];
     wdI = i;
     wdRows.forEach((r, j) => r.classList.toggle('on', j === i));
     wdImgs.forEach((m, j) => m.classList.toggle('on', j === i));
+    wdVis?.classList.toggle('vid', wdImgs[i] instanceof HTMLVideoElement);
     if (wdCap) wdCap.textContent = wdNames[i];
     wdImgs.forEach((m, j) => { if (m instanceof HTMLVideoElement) { if (j === i && !wdReduce) { m.currentTime = 0; m.play().catch(() => {}); } else m.pause(); } });
   };
