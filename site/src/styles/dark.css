@@ -47,11 +47,6 @@ html[data-theme="dark"]:not(#_) .stm { background: linear-gradient(180deg, #0C12
 html[data-theme="dark"]:not(#_) .stm::after { background: linear-gradient(180deg, transparent, var(--paper)); }
 html[data-theme="dark"]:not(#_) .stm__track li { color: #C5D3DC; }
 html[data-theme="dark"]:not(#_) .stm__dot { background: #0C1214; }
-html[data-theme="dark"]:not(#_) .svc__c { background: #162026; box-shadow: 0 16px 44px rgba(0,0,0,.5); }
-html[data-theme="dark"]:not(#_) .svc__c::after { background: linear-gradient(180deg, rgba(12,18,20,0) 40%, rgba(12,18,20,.78) 66%, rgba(12,18,20,.96) 100%); }
-html[data-theme="dark"]:not(#_) .svc__chip { background: rgba(12,18,20,.6); color: #EAF0F3; border-color: rgba(255,255,255,.25); }
-html[data-theme="dark"]:not(#_) .svc__d { color: #B6C4CD; }
-html[data-theme="dark"]:not(#_) .svc__img { filter: brightness(.8); }
 html[data-theme="dark"]:not(#_) .pcard__shade { background: linear-gradient(180deg, rgba(12,18,20,.1), rgba(12,18,20,.7)); }
 html[data-theme="dark"]:not(#_) .blf__panel { background: #162026; }
 html[data-theme="dark"]:not(#_) .appr { background: #1B2A33; color: #EAF0F3; }
@@ -60,3 +55,11 @@ html[data-theme="dark"]:not(#_) .frow p, html[data-theme="dark"]:not(#_) .prc__l
 html[data-theme="dark"]:not(#_) .cta h2 { color: #EAF0F3; }
 html[data-theme="dark"]:not(#_) .js .stm__text .w, html[data-theme="dark"]:not(#_) .js .blf__h .w { color: rgba(234,240,243,.22); }
 html[data-theme="dark"]:not(#_) .js .stm__text .w.is-lit, html[data-theme="dark"]:not(#_) .js .blf__h .w.is-lit { color: #EAF0F3; }
+
+/* What we do: hover list + picture */
+html[data-theme="dark"]:not(#_) .wd__row, html[data-theme="dark"]:not(#_) .wd__row::before { border-color: rgba(255,255,255,.16); }
+html[data-theme="dark"]:not(#_) .wd__row::before { background: #fff; }
+html[data-theme="dark"]:not(#_) .wd__list { border-top-color: rgba(255,255,255,.16); }
+html[data-theme="dark"]:not(#_) .wd__vis { box-shadow: 0 30px 70px rgba(0,0,0,.5); }
+html[data-theme="dark"]:not(#_) .wd__vis::after { background: linear-gradient(180deg, rgba(12,18,20,0) 62%, rgba(12,18,20,.78)); }
+html[data-theme="dark"]:not(#_) .wd__img { filter: brightness(.85); }

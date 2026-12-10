@@ -25,6 +25,7 @@ import imgCon from '../assets/services/content.webp';
 import imgSoc from '../assets/services/social.webp';
 import imgBrand from '../assets/services/branding.webp';
 const svcImgs = [imgWeb, imgCon, imgSoc, imgBrand];
+const svcShort = ['Design, development, support', 'Photography, video, shoots', 'Posts, reels, carousels', 'Identity, guidelines, launch'];
 import dv from '../assets/tools/davinciresolve.svg?raw';
 import bl from '../assets/tools/blender.svg?raw';
 import cl from '../assets/tools/claude.svg?raw';
@@ -64,21 +65,26 @@ const bars = [10, 18, 26, 14, 22, 30, 12, 20, 8, 16, 24, 10, 6, 6, 6, 6];
 
 <!-- 1. What we do: four service cards -->
 <section class="hx wwd" id="about" aria-labelledby="wwd-h">
-  <div class="wwd__in">
-    <p class="mono" data-reveal="both"><span class="acc">✱</span> &nbsp;[ What we do ]</p>
-    <h2 class="sr-only" id="wwd-h">What we do</h2>
-    <div class="svc" data-stagger>
+  <div class="wd">
+    <div class="wd__main">
+      <p class="wd__tag" data-reveal="both">Services (04)</p>
+      <h2 class="wd__h" id="wwd-h" data-reveal="both">Websites, content, social media and branding, under one roof.</h2>
+      <p class="wd__p" data-reveal="both">A new studio built around local businesses. We take a site from first sketch to going live, and handle the photography, social media and branding around it.</p>
+      <div class="wd__list" data-wd-list data-reveal="both">
+        {services.map((s, i) => (
+          <a class={`wd__row${i === 0 ? ' on' : ''}`} href="/services/" data-wd={i}>
+            <span class="wd__l">({['A', 'B', 'C', 'D'][i]})</span>
+            <strong class="wd__n">{s.t}</strong>
+            <span class="wd__r">{svcShort[i]}</span>
+          </a>
+        ))}
+      </div>
+    </div>
+    <div class="wd__vis" aria-hidden="true" data-reveal="both" style="--d:140ms">
       {services.map((s, i) => (
-        <a class={`svc__c svc__c--${i + 1}`} href="/services/" data-reveal="both">
-          <span class="svc__chip">{s.t}</span>
-          <Picture class="svc__img" src={svcImgs[i]} alt="" formats={['avif', 'webp']} fallbackFormat="jpg" widths={[480, 720]} sizes="(max-width: 560px) 100vw, (max-width: 1023px) 50vw, 25vw" loading="lazy" />
-          <span class="svc__b">
-            <span class="svc__tag mono"><span class="svc__dot"></span>Solace</span>
-            <strong>{i === 3 ? 'Branding' : s.t}</strong>
-            <span class="svc__d">{s.d}</span>
-          </span>
-        </a>
+        <Picture class={`wd__img${i === 0 ? ' on' : ''}`} src={svcImgs[i]} alt="" formats={['avif', 'webp']} fallbackFormat="jpg" widths={[480, 720, 960]} sizes="(max-width: 899px) 100vw, 46vw" loading="lazy" />
       ))}
+      <span class="wd__cap mono"><span class="wd__dot"></span><span data-wd-cap>{services[0].t}</span></span>
     </div>
   </div>
 </section>
@@ -189,25 +195,34 @@ const bars = [10, 18, 26, 14, 22, 30, 12, 20, 8, 16, 24, 10, 6, 6, 6, 6];
 
   /* 1. What we do */
   .wwd { overflow: hidden; background: radial-gradient(900px 520px at 85% 20%, rgba(165,201,225,.28), transparent 65%), var(--paper); padding: clamp(72px, 8vw, 110px) 40px clamp(80px, 9vw, 120px); }
-  .wwd__in { max-width: 1120px; margin: 0 auto; }
-  .svc { display: grid; grid-template-columns: repeat(4, 1fr); gap: 22px; margin-top: 44px; align-items: start; }
-  .svc__c { position: relative; display: flex; flex-direction: column; justify-content: space-between; height: 400px; border-radius: 26px; padding: 18px; overflow: hidden; color: var(--ink); background: var(--white); box-shadow: 0 16px 44px rgba(31,38,39,.08); transition: transform 500ms var(--ease), box-shadow 500ms var(--ease); }
-  .svc__c:hover { transform: translateY(-6px); box-shadow: 0 24px 56px rgba(31,38,39,.14); }
-  .svc__c--1 { margin-top: 0; }
-  .svc__c--2 { margin-top: 28px; }
-  .svc__c--3 { margin-top: -6px; }
-  .svc__c--4 { margin-top: 40px; }
-  .svc__img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; transition: transform 700ms var(--ease); }
-  .svc__c:hover .svc__img { transform: scale(1.04); }
-  .svc__c::after { content: ''; position: absolute; inset: 0; z-index: 1; pointer-events: none; background: linear-gradient(180deg, rgba(255,255,255,0) 40%, rgba(255,255,255,.72) 66%, rgba(255,255,255,.94) 100%); }
-  .svc__chip { position: relative; z-index: 2; align-self: flex-start; padding: 6px 13px; border-radius: 999px; font-size: 11px; font-weight: 500; background: rgba(255,255,255,.85); border: 1px solid rgba(31,38,39,.12); color: var(--ink); }
-  .svc__b { position: relative; z-index: 2; display: block; }
-  .svc__tag { display: flex; align-items: center; gap: 8px; font-size: 10px; letter-spacing: .08em; text-transform: uppercase; color: var(--slate); }
-  .svc__dot { width: 7px; height: 7px; border-radius: 50%; background: var(--azure); box-shadow: 0 0 0 3px rgba(40,110,205,.18); }
-  .svc__b strong { display: block; margin: 8px 0 8px; font-size: 22px; font-weight: 500; letter-spacing: -.02em; line-height: 1.1; }
-  .svc__d { display: block; font-size: 12px; line-height: 1.45; color: #3d4a50; }
-  @media (max-width: 1023px) { .svc { grid-template-columns: repeat(2, 1fr); } .svc__c { margin-top: 0 !important; } .wwd { padding-inline: var(--side, 24px); } }
-  @media (max-width: 560px) { .svc { grid-template-columns: 1fr; gap: 16px; } .svc__c { height: 340px; } }
+  .wd { max-width: 1240px; margin: 0 auto; display: grid; grid-template-columns: minmax(0, 1.08fr) minmax(0, .92fr); gap: clamp(32px, 5vw, 80px); align-items: start; }
+  .wd__tag { font-size: 14px; margin: 0 0 34px; color: var(--ink); }
+  .wd__h { margin: 0; font-weight: 400; font-size: clamp(34px, 4.6vw, 62px); line-height: 1.02; letter-spacing: -.035em; max-width: 14ch; text-wrap: balance; }
+  .wd__p { margin: 30px 0 0; max-width: 42ch; font-size: clamp(15px, 1.35vw, 18px); line-height: 1.5; color: var(--slate); }
+  .wd__list { margin-top: clamp(40px, 6vw, 72px); border-top: 1px solid rgba(31,38,39,.16); }
+  .wd__row { position: relative; display: grid; grid-template-columns: 56px minmax(0, 1fr) auto; align-items: center; gap: 12px; padding: 22px 0; border-bottom: 1px solid rgba(31,38,39,.16); color: var(--ink); text-decoration: none; opacity: .32; transition: opacity 400ms var(--ease); }
+  .wd__row::before { content: ''; position: absolute; left: 0; bottom: -1px; height: 1px; width: 0; background: var(--ink); }
+  .wd__row.on { opacity: 1; }
+  .wd__row.on::before { width: 100%; transition: width 700ms var(--ease); }
+  .wd__l { font-size: 18px; }
+  .wd__n { font-size: clamp(20px, 2vw, 26px); font-weight: 400; letter-spacing: -.02em; }
+  .wd__r { font-size: 15px; text-align: right; }
+  .wd__row:focus-visible { outline: 2px solid var(--azure); outline-offset: 4px; }
+  .wd__vis { position: sticky; top: 110px; aspect-ratio: 4 / 4.6; border-radius: 28px; overflow: hidden; background: var(--paper); box-shadow: 0 30px 70px rgba(31,38,39,.14); }
+  .wd__img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; opacity: 0; transform: scale(1.06); transition: opacity 700ms var(--ease), transform 1200ms var(--ease); }
+  .wd__img.on { opacity: 1; transform: none; }
+  .wd__vis::after { content: ''; position: absolute; inset: 0; pointer-events: none; background: linear-gradient(180deg, rgba(255,255,255,0) 62%, rgba(255,255,255,.7)); }
+  .wd__cap { position: absolute; left: 20px; bottom: 18px; z-index: 2; display: flex; align-items: center; gap: 8px; font-size: 11px; letter-spacing: .08em; text-transform: uppercase; color: var(--ink); margin: 0 !important; }
+  .wd__dot { width: 7px; height: 7px; border-radius: 50%; background: var(--azure); box-shadow: 0 0 0 3px rgba(40,110,205,.18); }
+  @media (max-width: 899px) {
+    .wwd { padding-inline: var(--side, 24px); }
+    .wd { grid-template-columns: 1fr; }
+    .wd__main { display: contents; }
+    .wd__tag { order: 1; margin-bottom: 0; } .wd__h { order: 2; } .wd__p { order: 3; margin-top: 0; } .wd__vis { order: 4; position: relative; top: 0; aspect-ratio: 4 / 3; } .wd__list { order: 5; margin-top: 0; }
+    .wd { gap: 22px; }
+    .wd__h { max-width: none; }
+  }
+  @media (max-width: 560px) { .wd__row { grid-template-columns: 44px minmax(0, 1fr); padding: 18px 0; } .wd__r { display: none; } .wd__tag { margin-bottom: 22px; } }
 
   /* 2. Statement with sculpture */
 
@@ -314,6 +329,31 @@ const bars = [10, 18, 26, 14, 22, 30, 12, 20, 8, 16, 24, 10, 6, 6, 6, 6];
 
 <script>
   import '../scripts/home-fx';
+  const wdRows = [...document.querySelectorAll<HTMLElement>('[data-wd]')];
+  const wdImgs = [...document.querySelectorAll<HTMLElement>('.wd__img')];
+  const wdCap = document.querySelector('[data-wd-cap]');
+  const wdNames = wdRows.map((r) => r.querySelector('.wd__n')?.textContent ?? '');
+  let wdI = 0, wdTimer = 0;
+  const wdSet = (i: number) => {
+    wdI = i;
+    wdRows.forEach((r, j) => r.classList.toggle('on', j === i));
+    wdImgs.forEach((m, j) => m.classList.toggle('on', j === i));
+    if (wdCap) wdCap.textContent = wdNames[i];
+  };
+  // loops by itself while nobody is on the list; hovering or focusing a row takes over, leaving hands it back
+  const wdList = document.querySelector('[data-wd-list]');
+  const wdReduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  let wdVisible = false, wdHeld = false;
+  const wdStop = () => { window.clearInterval(wdTimer); wdTimer = 0; };
+  const wdStart = () => { if (wdReduce || wdTimer || !wdVisible || wdHeld) return; wdTimer = window.setInterval(() => wdSet((wdI + 1) % wdRows.length), 3200); };
+  wdRows.forEach((r, i) => {
+    r.addEventListener('mouseenter', () => { wdHeld = true; wdStop(); wdSet(i); });
+    r.addEventListener('focus', () => { wdHeld = true; wdStop(); wdSet(i); });
+  });
+  wdList?.addEventListener('mouseleave', () => { wdHeld = false; wdStart(); });
+  wdList?.addEventListener('focusout', () => { wdHeld = false; wdStart(); });
+  wdList?.addEventListener('touchstart', () => { wdStop(); window.setTimeout(wdStart, 6000); }, { passive: true });
+  if (wdList) new IntersectionObserver((e) => { wdVisible = e[0].isIntersecting; if (wdVisible) wdStart(); else wdStop(); }, { threshold: 0.35 }).observe(wdList);
   document.querySelectorAll<HTMLElement>('[data-prc-row]').forEach((row) => {
     const root = row.closest('.prc__main');
     const step = () => (row.querySelector<HTMLElement>('.pcard')?.offsetWidth ?? 290) + 18;
