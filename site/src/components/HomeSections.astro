@@ -83,7 +83,7 @@ const bars = [10, 18, 26, 14, 22, 30, 12, 20, 8, 16, 24, 10, 6, 6, 6, 6];
     </div>
     <div class="wd__vis" aria-hidden="true" data-reveal="both" style="--d:140ms">
       {services.map((s, i) => svcVids[i] ? (
-        <video class={`wd__img wd__vid${i === 0 ? ' on' : ''}`} src={`/video/${svcVids[i]}.webm`} data-mp4={`/video/${svcVids[i]}.mp4`} poster={`/video/${svcVids[i]}.webp`} muted loop playsinline preload="none" data-wd-vid></video>
+        <video class={`wd__img wd__vid${i === 0 ? ' on' : ''}`} src={`/video/${svcVids[i]}.webm`} data-mp4={`/video/${svcVids[i]}.mp4`} poster={`/video/${svcVids[i]}.webp`} data-dark={`/video/${svcVids[i]}-dark.webm`} data-dark-poster={`/video/${svcVids[i]}-dark.webp`} data-light={`/video/${svcVids[i]}.webm`} data-light-poster={`/video/${svcVids[i]}.webp`} muted loop playsinline preload="none" data-wd-vid></video>
       ) : (
         <Picture class="wd__img" src={svcImgs[i]} alt="" formats={['avif', 'webp']} fallbackFormat="jpg" widths={[480, 720, 960]} sizes="(max-width: 899px) 100vw, 46vw" loading="lazy" />
       ))}
@@ -350,6 +350,23 @@ const bars = [10, 18, 26, 14, 22, 30, 12, 20, 8, 16, 24, 10, 6, 6, 6, 6];
     wdImgs.forEach((m) => { if (m instanceof HTMLVideoElement && m.dataset.mp4) { m.src = m.dataset.mp4; m.poster = m.dataset.mp4.replace('.mp4', '.jpg'); } });
   }
   const wdReduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  // dark theme: the window chrome is dark too (webm only; Safari keeps the mp4)
+  const wdIsSafari = wdVis?.classList.contains('solid');
+  const wdTheme = () => {
+    if (wdIsSafari) return;
+    const dark = document.documentElement.dataset.theme === 'dark';
+    wdImgs.forEach((m) => {
+      if (!(m instanceof HTMLVideoElement) || !m.dataset.dark) return;
+      const src = dark ? m.dataset.dark : m.dataset.light;
+      if (!src || m.getAttribute('src') === src) return;
+      const playing = !m.paused, t = m.currentTime;
+      m.poster = (dark ? m.dataset.darkPoster : m.dataset.lightPoster) || '';
+      m.src = src;
+      if (playing) { m.currentTime = t; m.play().catch(() => {}); }
+    });
+  };
+  wdTheme();
+  window.addEventListener('solace-theme', wdTheme);
   let wdI = 0, wdTimer = 0;
   const wdSet = (i: number) => {
     wdI = i;
