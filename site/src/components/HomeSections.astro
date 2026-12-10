@@ -81,8 +81,10 @@ const bars = [10, 18, 26, 14, 22, 30, 12, 20, 8, 16, 24, 10, 6, 6, 6, 6];
       </div>
     </div>
     <div class="wd__vis" aria-hidden="true" data-reveal="both" style="--d:140ms">
-      {services.map((s, i) => (
-        <Picture class={`wd__img${i === 0 ? ' on' : ''}`} src={svcImgs[i]} alt="" formats={['avif', 'webp']} fallbackFormat="jpg" widths={[480, 720, 960]} sizes="(max-width: 899px) 100vw, 46vw" loading="lazy" />
+      {services.map((s, i) => i === 0 ? (
+        <video class="wd__img wd__vid on" src="/video/websites-phone.mp4" poster="/video/websites-phone.jpg" muted loop playsinline preload="none" data-wd-vid></video>
+      ) : (
+        <Picture class="wd__img" src={svcImgs[i]} alt="" formats={['avif', 'webp']} fallbackFormat="jpg" widths={[480, 720, 960]} sizes="(max-width: 899px) 100vw, 46vw" loading="lazy" />
       ))}
       <span class="wd__cap mono"><span class="wd__dot"></span><span data-wd-cap>{services[0].t}</span></span>
     </div>
@@ -335,16 +337,17 @@ const bars = [10, 18, 26, 14, 22, 30, 12, 20, 8, 16, 24, 10, 6, 6, 6, 6];
   const wdImgs = [...document.querySelectorAll<HTMLElement>('.wd__img')];
   const wdCap = document.querySelector('[data-wd-cap]');
   const wdNames = wdRows.map((r) => r.querySelector('.wd__n')?.textContent ?? '');
+  const wdReduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
   let wdI = 0, wdTimer = 0;
   const wdSet = (i: number) => {
     wdI = i;
     wdRows.forEach((r, j) => r.classList.toggle('on', j === i));
     wdImgs.forEach((m, j) => m.classList.toggle('on', j === i));
     if (wdCap) wdCap.textContent = wdNames[i];
+    wdImgs.forEach((m, j) => { if (m instanceof HTMLVideoElement) { if (j === i && !wdReduce) m.play().catch(() => {}); else m.pause(); } });
   };
   // loops by itself while nobody is on the list; hovering or focusing a row takes over, leaving hands it back
   const wdList = document.querySelector('[data-wd-list]');
-  const wdReduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
   let wdVisible = false, wdHeld = false;
   const wdStop = () => { window.clearInterval(wdTimer); wdTimer = 0; wdList?.classList.remove('loop'); };
   const wdStart = () => {
@@ -359,7 +362,7 @@ const bars = [10, 18, 26, 14, 22, 30, 12, 20, 8, 16, 24, 10, 6, 6, 6, 6];
   wdList?.addEventListener('mouseleave', () => { wdHeld = false; wdStart(); });
   wdList?.addEventListener('focusout', () => { wdHeld = false; wdStart(); });
   wdList?.addEventListener('touchstart', () => { wdStop(); window.setTimeout(wdStart, 6000); }, { passive: true });
-  if (wdList) new IntersectionObserver((e) => { wdVisible = e[0].isIntersecting; if (wdVisible) wdStart(); else wdStop(); }, { threshold: 0.35 }).observe(wdList);
+  if (wdList) new IntersectionObserver((e) => { wdVisible = e[0].isIntersecting; wdImgs.forEach((m, j) => { if (m instanceof HTMLVideoElement) { if (wdVisible && j === wdI && !wdReduce) m.play().catch(() => {}); else m.pause(); } }); if (wdVisible) wdStart(); else wdStop(); }, { threshold: 0.35 }).observe(wdList);
   document.querySelectorAll<HTMLElement>('[data-prc-row]').forEach((row) => {
     const root = row.closest('.prc__main');
     const step = () => (row.querySelector<HTMLElement>('.pcard')?.offsetWidth ?? 290) + 18;
