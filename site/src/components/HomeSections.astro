@@ -87,7 +87,6 @@ const bars = [10, 18, 26, 14, 22, 30, 12, 20, 8, 16, 24, 10, 6, 6, 6, 6];
       ) : (
         <Picture class="wd__img" src={svcImgs[i]} alt="" formats={['avif', 'webp']} fallbackFormat="jpg" widths={[480, 720, 960]} sizes="(max-width: 899px) 100vw, 46vw" loading="lazy" />
       ))}
-      <span class="wd__cap mono"><span class="wd__dot"></span><span data-wd-cap>{services[0].t}</span></span>
     </div>
   </div>
 </section>
@@ -224,11 +223,8 @@ const bars = [10, 18, 26, 14, 22, 30, 12, 20, 8, 16, 24, 10, 6, 6, 6, 6];
     /* the shorter phone picture box: show the whole window, centred, instead of cropping it */
     .wd__vis:not(.solid) .wd__img.wd__vid { inset: auto; left: 50%; top: 50%; width: 82%; height: auto; aspect-ratio: 1080 / 1512; transform: translate(-50%, -50%) scale(1.06); }
     .wd__vis:not(.solid) .wd__img.wd__vid.on { transform: translate(-50%, -50%); }
-    .wd__vis.vid:not(.solid) .wd__cap { display: none; }
   }
   .wd__vis::after { content: ''; position: absolute; inset: 0; pointer-events: none; background: linear-gradient(180deg, rgba(255,255,255,0) 62%, rgba(255,255,255,.7)); }
-  .wd__cap { position: absolute; left: 20px; bottom: 18px; z-index: 2; display: flex; align-items: center; gap: 8px; font-size: 11px; letter-spacing: .08em; text-transform: uppercase; color: var(--ink); margin: 0 !important; }
-  .wd__dot { width: 7px; height: 7px; border-radius: 50%; background: var(--azure); box-shadow: 0 0 0 3px rgba(40,110,205,.18); }
   @media (max-width: 899px) {
     .wwd { padding-inline: var(--side, 24px); }
     .wd { grid-template-columns: 1fr; }
@@ -346,7 +342,6 @@ const bars = [10, 18, 26, 14, 22, 30, 12, 20, 8, 16, 24, 10, 6, 6, 6, 6];
   import '../scripts/home-fx';
   const wdRows = [...document.querySelectorAll<HTMLElement>('[data-wd]')];
   const wdImgs = [...document.querySelectorAll<HTMLElement>('.wd__img')];
-  const wdCap = document.querySelector('[data-wd-cap]');
   const wdVis = document.querySelector('.wd__vis');
   wdVis?.classList.add('vid');
   // transparent webm needs Chrome/Firefox; Safari gets the mp4 with the beige background baked in
@@ -354,7 +349,6 @@ const bars = [10, 18, 26, 14, 22, 30, 12, 20, 8, 16, 24, 10, 6, 6, 6, 6];
     wdVis?.classList.add('solid');
     wdImgs.forEach((m) => { if (m instanceof HTMLVideoElement && m.dataset.mp4) { m.src = m.dataset.mp4; m.poster = m.dataset.mp4.replace('.mp4', '.jpg'); } });
   }
-  const wdNames = wdRows.map((r) => r.querySelector('.wd__n')?.textContent ?? '');
   const wdReduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
   let wdI = 0, wdTimer = 0;
   const wdSet = (i: number) => {
@@ -362,7 +356,6 @@ const bars = [10, 18, 26, 14, 22, 30, 12, 20, 8, 16, 24, 10, 6, 6, 6, 6];
     wdRows.forEach((r, j) => r.classList.toggle('on', j === i));
     wdImgs.forEach((m, j) => m.classList.toggle('on', j === i));
     wdVis?.classList.toggle('vid', wdImgs[i] instanceof HTMLVideoElement);
-    if (wdCap) wdCap.textContent = wdNames[i];
     wdImgs.forEach((m, j) => { if (m instanceof HTMLVideoElement) { if (j === i && !wdReduce) { m.currentTime = 0; m.play().catch(() => {}); } else m.pause(); } });
   };
   // loops by itself while nobody is on the list; hovering or focusing a row takes over, leaving hands it back
