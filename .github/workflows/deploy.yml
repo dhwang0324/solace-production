@@ -14,6 +14,10 @@ on:
         description: 'Only list server folders, do not upload'
         type: boolean
         default: false
+      dry_run:
+        description: 'SSH deploy only: show what rsync would change, upload nothing'
+        type: boolean
+        default: false
 
 concurrency:
   group: deploy-production
@@ -22,6 +26,10 @@ concurrency:
 jobs:
   deploy:
     runs-on: ubuntu-latest
+    timeout-minutes: 20
+    env:
+      # When the SSH_KEY secret exists the site is sent with rsync over SSH; otherwise it uses FTP as before
+      HAS_SSH: ${{ secrets.SSH_KEY != '' }}
     steps:
       - name: Check out code
         uses: actions/checkout@v4
@@ -39,8 +47,30 @@ jobs:
           npm ci
           npm run build
 
+      - name: Upload site to Hostinger over SSH (rsync)
+        if: ${{ env.HAS_SSH == 'true' && !inputs.check_only }}
+        env:
+          SSH_KEY: ${{ secrets.SSH_KEY }}
+          SSH_HOST: ${{ secrets.SSH_HOST }}
+          SSH_USER: ${{ secrets.SSH_USER }}
+          SSH_PORT: ${{ secrets.SSH_PORT }}
+          REMOTE_DIR: ${{ vars.SSH_REMOTE_DIR }}
+          DRY: ${{ inputs.dry_run }}
+        run: |
+          set -euo pipefail
+          install -m 700 -d ~/.ssh
+          printf '%s\n' "$SSH_KEY" > ~/.ssh/deploy_key && chmod 600 ~/.ssh/deploy_key
+          ssh-keyscan -p "${SSH_PORT:-65002}" -t ed25519 "$SSH_HOST" > ~/.ssh/known_hosts
+          echo "== Server host key (compare with hPanel > SSH Access) =="
+          ssh-keygen -lf ~/.ssh/known_hosts
+          SSH="ssh -i ~/.ssh/deploy_key -p ${SSH_PORT:-65002} -o ConnectTimeout=20 -o BatchMode=yes"
+          flags="-az --delete --itemize-changes --exclude=.ftp-deploy-sync-state.json --exclude=.builds --exclude=.well-known --exclude=cgi-bin"
+          [ "$DRY" = "true" ] && flags="$flags --dry-run"
+          rsync $flags -e "$SSH" site/dist/ "$SSH_USER@$SSH_HOST:${REMOTE_DIR:?set the SSH_REMOTE_DIR variable}/"
+
       - name: Find the web root on the server
         id: target
+        if: ${{ env.HAS_SSH != 'true' }}
         env:
           FTP_HOST: ${{ secrets.FTP_HOST }}
           FTP_USERNAME: ${{ secrets.FTP_USERNAME }}
@@ -48,13 +78,15 @@ jobs:
           OVERRIDE: ${{ vars.FTP_SERVER_DIR }}
         run: |
           set -euo pipefail
-          list() { curl -sS --list-only --user "$FTP_USERNAME:$FTP_PASSWORD" "ftp://$FTP_HOST/$1" | tr -d '\r'; }
+          # Give up on a dead connection after 20 s (was about 2 minutes) and try again up to 4 times
+          CURL="curl -sS --connect-timeout 20 --max-time 60 --retry 4 --retry-delay 10 --retry-all-errors"
+          list() { $CURL --list-only --user "$FTP_USERNAME:$FTP_PASSWORD" "ftp://$FTP_HOST/$1" | tr -d '\r'; }
           echo "== Files the FTP login sees at its starting folder =="
           root=$(list "")
           echo "$root"
           # The login opens directly in the web root. Use its absolute path: the upload
           # action deletes old folders by absolute path, which breaks with "./".
-          start=$(curl -sS -v --user "$FTP_USERNAME:$FTP_PASSWORD" "ftp://$FTP_HOST/" -Q PWD -o /dev/null 2>&1 | sed -n 's/^< 257 "\(.*\)".*/\1/p' | head -1)
+          start=$($CURL -v --user "$FTP_USERNAME:$FTP_PASSWORD" "ftp://$FTP_HOST/" -Q PWD -o /dev/null 2>&1 | sed -n 's/^< 257 "\(.*\)".*/\1/p' | head -1)
           echo "== Login folder (absolute): ${start:-unknown} =="
           if [ -n "$start" ]; then auto="${start%/}/"; else auto="./"; fi
           dir="${OVERRIDE:-$auto}"
@@ -63,7 +95,7 @@ jobs:
           echo "dir=$dir" >> "$GITHUB_OUTPUT"
 
       - name: Upload site to Hostinger over FTP
-        if: ${{ !inputs.check_only }}
+        if: ${{ env.HAS_SSH != 'true' && !inputs.check_only }}
         uses: SamKirkland/FTP-Deploy-Action@v4.3.5
         with:
           server: ${{ secrets.FTP_HOST }}

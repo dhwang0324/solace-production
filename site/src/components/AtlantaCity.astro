@@ -1,0 +1,62 @@
+---
+// "Local to Atlanta" section: a floating 3D city that builds up as you scroll (script: src/scripts/atlanta-city.ts).
+// Layout F from the design round: "Local to" left, "Atlanta." right, city in the middle.
+---
+<div class="atl-track">
+  <section class="atl" data-v="a" data-l="f" aria-labelledby="atl-h">
+    <div class="atl__stage"><canvas role="img" aria-label="A floating 3D model of Atlanta, built from geometric blocks. Drag to turn it."></canvas></div>
+    <div class="atl__copy">
+      <p class="atl__tag">(Atlanta, GA)</p>
+      <h2 id="atl-h"><span class="w1">Local to</span> <span class="w2">Atlanta.</span></h2>
+      <p class="atl__p">Websites for businesses right here in the city.</p>
+      <a class="btn btn--solid atl__btn" href="/contact/">Start a project <span aria-hidden="true">↗</span></a>
+    </div>
+    <span class="atl__hint" aria-hidden="true">Scroll to build · drag to turn</span>
+  </section>
+</div>
+
+<style is:global>
+  .atl {
+    --atl-a: #FFFFFF; --atl-b: #E3EDF4;
+    --c-ground:#E8EDF0; --c-road:#D5DCE1; --c-lane:#FFFFFF; --c-walk:#F5F5F2; --c-wl:#FFFFFF; --c-wd:#C3CDD4; --c-top:#FFFFFF; --c-win:rgba(35,48,54,.16); --c-lit:#A5C9E1; --c-litp:0;
+    --c-park:#DCE8F0; --c-treel:#A5C9E1; --c-treed:#788A95; --c-trunk:#546B7C; --c-acc:#468CD7; --c-accd:#286ECD; --c-teal:#A5C9E1; --c-teald:#788A95; --c-slate:#546B7C; --c-slated:#233036;
+    --c-glass:#6EAFEE; --c-glassd:#468CD7; --c-slab:#D9E1E6; --c-slabd:#A2A4A5; --c-ring:#286ECD; --c-roof:#C3CDD4; --c-roofd:#A2A4A5; --c-rim:#286ECD; --c-edge:; --c-lamp:;
+    --cloud:255,255,255; --cloud-shade:190,207,222; --cloud-a:.95; --plane:35,48,54; --contrail:255,255,255; --shadow:31,38,39;
+  }
+  html[data-theme="dark"] .atl {
+    --atl-a: #0C1214; --atl-b: #16384F;
+    --c-ground:#10181B; --c-road:#0A0F11; --c-lane:#3A4A54; --c-walk:#162026; --c-wl:#3A4C58; --c-wd:#162026; --c-top:#4A6070; --c-win:rgba(165,201,225,.3); --c-lit:#A5C9E1; --c-litp:.2;
+    --c-park:#13222A; --c-treel:#4F7A93; --c-treed:#2E4C5E; --c-trunk:#2B3A44; --c-teal:#4F7A93; --c-teald:#2E4C5E; --c-slate:#2B3A44; --c-slated:#162026;
+    --c-glass:#468CD7; --c-glassd:#286ECD; --c-slab:#1B2A33; --c-slabd:#0C1214; --c-ring:#6EAFEE; --c-roof:#3A4C58; --c-roofd:#162026; --c-rim:#468CD7;
+    --cloud:40,62,80; --cloud-shade:16,26,34; --cloud-a:.55; --plane:234,240,243; --contrail:165,201,225; --shadow:0,0,0;
+  }
+  .atl-track { height: 230vh; position: relative; }
+  .atl { position: sticky; top: 0; height: 100vh; height: 100svh; min-height: 640px; overflow: hidden; color: var(--ink);
+    background: linear-gradient(180deg, var(--atl-a) 0%, var(--atl-b) 100%); }
+  .atl__stage { position: absolute; inset: 0; z-index: 1; touch-action: pan-y; cursor: grab; }
+  .atl__stage:active { cursor: grabbing; }
+  .atl__stage canvas { position: absolute; inset: 0; width: 100%; height: 100%; display: block; }
+  .atl__copy { position: absolute; inset: 0; pointer-events: none; }
+  .atl__tag { position: absolute; top: 104px; left: 0; right: 0; z-index: 3; margin: 0; text-align: center; font-family: var(--mono); font-size: 11px; letter-spacing: .14em; text-transform: uppercase; color: var(--slate); }
+  .atl__copy h2 { margin: 0; font-weight: 300; line-height: 1; letter-spacing: -.03em; text-transform: uppercase; }
+  .atl__copy h2 span { position: absolute; top: 36%; font-size: clamp(34px, 5.4vw, 88px); white-space: nowrap; }
+  .atl__copy .w1 { left: var(--side); } .atl__copy .w2 { right: var(--side); text-align: right; }
+  .atl__p { position: absolute; left: var(--side); bottom: 48px; z-index: 3; margin: 0; max-width: 26ch; color: var(--slate); font-size: 16px; line-height: 1.6; pointer-events: auto; }
+  .atl__btn { position: absolute; right: var(--side); bottom: 48px; z-index: 3; pointer-events: auto; }
+  .atl__hint { position: absolute; left: 0; right: 0; bottom: 24px; z-index: 3; text-align: center; font-family: var(--mono); font-size: 11px; letter-spacing: .04em; text-transform: uppercase; color: var(--slate); pointer-events: none; }
+  @media (max-width: 860px) {
+    .atl { height: auto; min-height: 0; padding-top: 72px; }
+    .atl__stage { position: relative; inset: auto; height: min(440px, 50vh); }
+    .atl__copy { position: relative; inset: auto; pointer-events: auto; padding: 16px var(--side) 56px; display: flex; flex-direction: column; align-items: flex-start; gap: 18px; }
+    .atl__tag, .atl__p, .atl__btn, .atl__copy h2 span { position: static; }
+    .atl__tag { text-align: left; }
+    .atl__copy h2 { font-size: clamp(34px, 11vw, 56px); }
+    .atl__copy h2 span { font-size: inherit; }
+    .atl__hint { top: 84px; bottom: auto; left: auto; right: var(--side); }
+  }
+  @media (prefers-reduced-motion: reduce) { .atl-track { height: auto; } .atl { position: relative; } .atl__hint { display: none; } }
+</style>
+
+<script>
+  import '../scripts/atlanta-city';
+</script>
