@@ -2,11 +2,7 @@
 Options -Indexes
 DirectoryIndex index.html
 
-# Always HTTPS
 RewriteEngine On
-RewriteCond %{HTTPS} off
-RewriteCond %{HTTP:X-Forwarded-Proto} !https
-RewriteRule ^(.*)$ https://%{HTTP_HOST}/$1 [L,R=301]
 
 # Missing pages return a real 404 with the site's own 404 page
 ErrorDocument 404 /404.html
