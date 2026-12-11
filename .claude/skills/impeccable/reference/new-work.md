@@ -35,7 +35,7 @@ Inherit its world and composition. Resolve only the new purpose, content, hierar
 
 Keep the visual system fixed. Derive five to seven materially different structures from the content, task, and user behavior, ordered by resonance. A whole new page, screen, or flow is open unless the person's own words fix its layout; the kind of content (a pricing table, a list of dates, a form) never settles it. When the boot printed HOW_WE_BUILD: skip-layouts, the person turned this round off: derive the structure yourself and build it, with no decision page. Run:
 
-`.claude/skills/impeccable/scripts/impeccable concept-seed --scope surface --mode <mode>`
+`"<skill-base-dir>/scripts/impeccable" concept-seed --scope surface --mode <mode>`
 
 The script deals three structures. Present them on the decision page as equal-salience cards (dealt lead first, with steer and re-roll controls), each carrying plain-word `label`, `thesis`, `title` (like "Pick a layout for your Subscribe page"), and `kind` (`assigned` on dealt lead, `dealt` on the others, or `challenger` with `catalogId` for a winning challenger; no canon or pick card at surface scope).
 
@@ -86,8 +86,8 @@ On a new or replacement world, the shipped documenter writes DESIGN.md from the 
 
 Read before updating, write, then read the brief once more to verify all six contract blocks and the seed reference (`seed: none (unavailable)` or `seed: none (pinned)` when a direction pinned whole skipped it) are present before building:
 
-- `.claude/skills/impeccable/scripts/impeccable surface-brief read <primary-target>`
-- `.claude/skills/impeccable/scripts/impeccable surface-brief write <primary-target> <body-file> [related-target ...]`
+- `"<skill-base-dir>/scripts/impeccable" surface-brief read <primary-target>`
+- `"<skill-base-dir>/scripts/impeccable" surface-brief write <primary-target> <body-file> [related-target ...]`
 
 Keep the brief small (scope, mode, audience, job, proof, constraints, direction, open decisions) without duplicating PRODUCT.md or DESIGN.md tokens.
 
@@ -122,17 +122,17 @@ Preserve semantics, accessibility, performance, responsiveness, project conventi
 
 Inspect target sizes in one capture pass per breakpoint into `.impeccable/review/`:
 
-- **Web:** Run `.claude/skills/impeccable/scripts/impeccable first-viewport <page> --thesis <FIRST VIEWPORT selector> --action <primary action selector> --capture .impeccable/review` (writes `desktop.png` and `mobile.png`, checks fold, gaps, sample labels, and dead actions; no custom harness). Pass `--figures-supplied` only when the user supplied the figures. Add `user-<width>.png` if the harness reports the user's viewport width.
+- **Web:** Run `"<skill-base-dir>/scripts/impeccable" first-viewport <page> --thesis <FIRST VIEWPORT selector> --action <primary action selector> --capture .impeccable/review` (writes `desktop.png` and `mobile.png`, checks fold, gaps, sample labels, and dead actions; no custom harness). Pass `--figures-supplied` only when the user supplied the figures. Add `user-<width>.png` if the harness reports the user's viewport width.
 - **Native:** Capture shipped device classes per OS (`phone.png`, `tablet.png`, suffixed per OS on adaptive) per the platform reference.
 - **Interactive surfaces:** Run one pass driving every reachable state (open, closed, hover, focus, error, empty, overlong content) for overlap and clipping.
 
 Validate captures before sending: settle entrance motion, shoot full-page from the top, match comp pixel dimensions for comp comparisons, and open every image once to confirm no blank, wrong, or half-loaded regions (invalid captures force `disposition: recapture`).
 
-Walk the direction contract over captures to verify every STORY action works, code-drawn subjects read at shipped size, and Persuade surfaces explain what, why, and the primary action within seconds. On comp-led builds, run `.claude/skills/impeccable/scripts/impeccable comp-diff --comp <approved comp> --build .impeccable/review/desktop.png --spec .impeccable/build/spec.json --out-dir .impeccable/review/diff/final` and fix missing or contradicted regions. Fix material gaps in one batch and confirm once; open build-phase gates stay open until passed.
+Walk the direction contract over captures to verify every STORY action works, code-drawn subjects read at shipped size, and Persuade surfaces explain what, why, and the primary action within seconds. On comp-led builds, run `"<skill-base-dir>/scripts/impeccable" comp-diff --comp <approved comp> --build .impeccable/review/desktop.png --spec .impeccable/build/spec.json --out-dir .impeccable/review/diff/final` and fix missing or contradicted regions. Fix material gaps in one batch and confirm once; open build-phase gates stay open until passed.
 
 ### Finish review handoff
 
-After that confirmation, polishing in this thread is over: stop in-thread defect hunts. On hookless web builds, run `.claude/skills/impeccable/scripts/impeccable detect --json` once on changed targets, fix mechanical issues, and pass remaining findings to the reviewer; native platforms skip the detector and note so in the packet.
+After that confirmation, polishing in this thread is over: stop in-thread defect hunts. On hookless web builds, run `"<skill-base-dir>/scripts/impeccable" detect --json` once on changed targets, fix mechanical issues, and pass remaining findings to the reviewer; native platforms skip the detector and note so in the packet.
 
 Spawn `impeccable-finish-reviewer` (`impeccable_finish_reviewer` in Codex; `/impeccable-finish-reviewer` in Grok Build; Copilot: "Use the impeccable-finish-reviewer agent") fresh with no forked history (`fork_turns: 0` in Codex). Never read agent definitions first; wait with one long timeout and respawn once on empty or thrashed returns. Pass request, confirmed answers, artifact path, `.impeccable/review/` screenshots, direction contract, hook/detector findings, QUALITY BAR and approved comp paths (or chosen decision comp on code-led builds), comp-led `.impeccable/build/state.json`, spec, `.impeccable/review/diff/hero/` and `final/`, `craft-floor.md`, build path and image-gen status, and on native `[ios.md](ios.md)`, `[android.md](android.md)`, or both on adaptive plus "no detector ran". Only harnesses without subagents run [degraded/finish-reviewer.md](degraded/finish-reviewer.md) inline after leaving build context, disclosed in one line.
 
@@ -141,9 +141,9 @@ Act on the disposition word (always one of four):
 - **recapture:** Evidence failed; recapture cleanly and run a fresh full review, never a verdict pass.
 - **rebuild:** Fidelity failed wholesale; re-derive named regions and assets immediately and send recaptures for a fresh full review. Inform the user; consult only on a second rebuild or when discarding approved content.
 - **ship:** Report the verdict at scope and proceed to documentation.
-- **fix:** Apply material fixes in one batch strictly from reviewer findings (never run a second detector), rebuild once, and recapture the same files (on comp-led builds, rerun `.claude/skills/impeccable/scripts/impeccable build-phase advance` while a phase stays open). Send recaptures to the same reviewer for a Verdict Pass (or [degraded/finish-reviewer.md](degraded/finish-reviewer.md)). Unattended runs get one correction round (final verdict); attended runs may take a second batch if fixes stay partial, then let the user choose between shipping and another round. Stop when a round resolves nothing.
+- **fix:** Apply material fixes in one batch strictly from reviewer findings (never run a second detector), rebuild once, and recapture the same files (on comp-led builds, rerun `"<skill-base-dir>/scripts/impeccable" build-phase advance` while a phase stays open). Send recaptures to the same reviewer for a Verdict Pass (or [degraded/finish-reviewer.md](degraded/finish-reviewer.md)). Unattended runs get one correction round (final verdict); attended runs may take a second batch if fixes stay partial, then let the user choose between shipping and another round. Stop when a round resolves nothing.
 
-Rasters created or replaced in a rebuild or fix round keep [visualize.md](visualize.md)'s provenance rules; delete abandoned rasters in the same batch. Before sending recaptures back, run `.claude/skills/impeccable/scripts/impeccable embed-prompt --scan <asset-dir...>` across shipping raster directories and embed missing prompts or origins without deleting flagged files.
+Rasters created or replaced in a rebuild or fix round keep [visualize.md](visualize.md)'s provenance rules; delete abandoned rasters in the same batch. Before sending recaptures back, run `"<skill-base-dir>/scripts/impeccable" embed-prompt --scan <asset-dir...>` across shipping raster directories and embed missing prompts or origins without deleting flagged files.
 
 Report the final verdict under the reviewer's disposition word and scope without softening open findings or calling a Verdict Pass whole-surface approval. When the user challenges `ship` with evidence, put it in a fresh packet and spawn a fresh reviewer for a full review rather than patching inline.
 
@@ -151,6 +151,6 @@ Report the final verdict under the reviewer's disposition word and scope without
 
 After the last correction, if DESIGN.md exists at the write boundary on a new or replacement world or approved system change, show it first. Ask with the AskUserQuestion tool and wait for the answer before continuing. Offer refresh, overwrite, or merge (seeded worlds' first builds auto-refresh, keeping `world:` and sidecar `seededFrom`). Then spawn the shipped documenter, `impeccable-documenter` (`impeccable_documenter` in Codex), in parallel with the post-correction verdict or review (respawning after any later batch once the prior run returns), passing project root, artifact path, direction contract, PRODUCT.md, [document.md](document.md), write boundary, and that choice. Without subagents, load [degraded/documenter.md](degraded/documenter.md) and [document.md](document.md). New, replacement, seeded worlds, and approved system changes must write token-bearing DESIGN.md and `.impeccable/design.json`; extensions check against the incumbent system, preserve files, report evidence, and leave pre-existing drift alone. Finish only when both complete.
 
-On comp-led builds, run `.claude/skills/impeccable/scripts/impeccable build-phase finish --disposition <ship|fix|rebuild|recapture>` before closing; any edit after the last captured gate requires rerunning `finish --disposition ship`. Never record `fix` over an open gate; follow its route or report it open.
+On comp-led builds, run `"<skill-base-dir>/scripts/impeccable" build-phase finish --disposition <ship|fix|rebuild|recapture>` before closing; any edit after the last captured gate requires rerunning `finish --disposition ship`. Never record `fix` over an open gate; follow its route or report it open.
 
 Open the final response with one line stating the page is ready and how to open it (running URL, serve command, or file path), or what remains, then the verdict at scope. Report findings only on shipping files, never working material under `.impeccable/`. If `context` printed `FOUNDATIONS_CONNECT: <url>`, close with: Foundations checks your code for the basics every good app needs. To start yours, push this folder to GitHub and connect it at `<url>`.

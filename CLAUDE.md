@@ -44,6 +44,7 @@ Claude Code edits → GitHub → Hostinger.
 - Never invent clients, testimonials, stats, prices or awards.
 - Keep the site responsive (check ~1440px and ~390px wide, no sideways scrolling) and accessible (alt text, labelled form fields).
 - No force-push, history rewrites or branch deletion.
+- Use the Impeccable skill (`.claude/skills/impeccable`, v4.13.8) for every visual change: new pages or sections, redesigns, restyling, layout, typography, colour, motion and design reviews. Its hooks in `.claude/settings.json` check UI files after each edit and at the end of a turn. This file and the user's earlier decisions win over its suggestions (e.g. don't bring back removed effects, keep the design system tokens, don't redesign what was only asked to be refined). It was copied from the official repo's `plugin/` build (github.com/pbakaus/impeccable) because `npx impeccable install` can't reach impeccable.style from cloud sessions; update the same way.
 
 ## Higgsfield (AI media) — user's standing rule
 Use Higgsfield only when custom generated media materially improves the result; the site must stand on its typography, layout and identity without it.
