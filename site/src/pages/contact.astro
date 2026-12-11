@@ -6,9 +6,13 @@ import { formOptions } from '../data/services';
 const FORM_ENDPOINT = 'https://formspree.io/f/mdegplov';
 const next = [
   'We read every message ourselves.',
-  'We reply personally with a few questions or a time to talk.',
+  'We reply personally within one business day, with a few questions or a time to talk.',
   'We shape a plan around your business.',
 ];
+// The most common choices show first; the rest sit under "More services" so the form is not a wall of 9 chips.
+const primaryIds = ['website', 'photography', 'social', 'marketing', 'unsure'];
+const primary = primaryIds.map((id) => formOptions.find((o) => o.id === id)!).filter(Boolean);
+const more = formOptions.filter((o) => !primaryIds.includes(o.id));
 ---
 <Base pageType="ContactPage" title="Start a Project" description="Tell us about your business and what you need. We’ll get back to you personally.">
   <section class="contact pad">
@@ -20,6 +24,10 @@ const next = [
           <div class="info__row">
             <p class="label">Email</p>
             <a class="info__mail link-u" href={`mailto:${site.email}`}>{site.email}</a>
+          </div>
+          <div class="info__row">
+            <p class="label">Based in</p>
+            <p class="info__loc">Atlanta, GA. Working with local businesses across the city.</p>
           </div>
           <div class="info__row">
             <p class="label">What happens next</p>
@@ -44,10 +52,18 @@ const next = [
         <fieldset class="field">
           <legend>What do you need? <span class="opt">(optional)</span></legend>
           <div class="checks">
-            {formOptions.map((o) => (
+            {primary.map((o) => (
               <label class="check"><input type="checkbox" name="needs[]" value={o.label} data-service={o.id} /><span>{o.label}</span></label>
             ))}
           </div>
+          <details class="more" data-more>
+            <summary>More services</summary>
+            <div class="checks">
+              {more.map((o) => (
+                <label class="check"><input type="checkbox" name="needs[]" value={o.label} data-service={o.id} /><span>{o.label}</span></label>
+              ))}
+            </div>
+          </details>
         </fieldset>
         <div class="field" id="f-other-wrap" data-other hidden>
           <label for="f-other">Tell us what you need</label>
@@ -55,7 +71,7 @@ const next = [
         </div>
         <div class="field">
           <label for="f-budget">Budget <span class="opt">(optional)</span></label>
-          <input id="f-budget" name="budget" type="text" maxlength="100" autocomplete="off" placeholder="Your budget, if you have one in mind" />
+          <input id="f-budget" name="budget" type="text" maxlength="100" autocomplete="off" placeholder="Optional. Helps us suggest the right scope." />
         </div>
         <div class="field">
           <label for="f-msg">Message</label>
@@ -90,19 +106,19 @@ const next = [
   .field[hidden] { display: none; }
   #f-other { min-height: 90px; }
   input[type="text"], input[type="email"], textarea {
-    width: 100%; border: 1px solid #D7D9D9; border-radius: 10px; padding: 13px 14px; font-size: 16px; background: var(--white);
+    width: 100%; border: 1px solid color-mix(in srgb, var(--ink) 18%, transparent); border-radius: 10px; padding: 13px 14px; font-size: 16px; background: var(--white);
     transition: border-color var(--t-fast) var(--ease), box-shadow var(--t-fast) var(--ease);
   }
   textarea { resize: vertical; min-height: 150px; line-height: 1.5; }
-  ::placeholder { color: #8C9497; }
-  input:hover, textarea:hover { border-color: #B9BDBD; }
+  ::placeholder { color: var(--slate); opacity: 1; }
+  input:hover, textarea:hover { border-color: color-mix(in srgb, var(--ink) 40%, transparent); }
   input:focus, textarea:focus { outline: none; border-color: var(--ink); box-shadow: 0 0 0 3px rgba(165,201,225,.45); }
   [aria-invalid="true"] { border-color: #9B3B32 !important; }
   .err { font-size: 13px; color: #9B3B32; }
   .checks { display: flex; gap: 8px; flex-wrap: wrap; }
   .check { text-transform: none; letter-spacing: 0; font-family: var(--sans); font-size: 13px; color: var(--ink); }
   .check input { position: absolute; opacity: 0; width: 1px; height: 1px; }
-  .check span { display: inline-flex; align-items: center; min-height: 38px; padding: 6px 16px; border: 1px solid #D7D9D9; border-radius: 999px; background: var(--white); cursor: pointer; transition: background var(--t-fast) var(--ease), border-color var(--t-fast) var(--ease), color var(--t-fast) var(--ease); }
+  .check span { display: inline-flex; align-items: center; min-height: 38px; padding: 6px 16px; border: 1px solid color-mix(in srgb, var(--ink) 18%, transparent); border-radius: 999px; background: var(--white); cursor: pointer; transition: background var(--t-fast) var(--ease), border-color var(--t-fast) var(--ease), color var(--t-fast) var(--ease); }
   .check span:hover { border-color: var(--ink); }
   .check input:checked + span { background: var(--ink); border-color: var(--ink); color: var(--white); }
   .check input:focus-visible + span { outline: 2px solid var(--slate); outline-offset: 3px; }
@@ -117,7 +133,14 @@ const next = [
   .info__row { display: grid; gap: 10px; }
   .info__mail { font-size: 18px; }
   .steps { list-style: none; display: grid; gap: 10px; }
-  .steps li { display: grid; grid-template-columns: 34px 1fr; font-size: 15px; color: #3C4547; padding-top: 10px; border-top: 1px solid #E6E7E5; }
+  .steps li { display: grid; grid-template-columns: 34px 1fr; font-size: 15px; color: color-mix(in srgb, var(--ink) 82%, var(--white)); padding-top: 10px; border-top: 1px solid color-mix(in srgb, var(--ink) 14%, transparent); }
+  .info__loc { margin: 0; font-size: 15px; color: color-mix(in srgb, var(--ink) 82%, var(--white)); }
+  .more { margin-top: 10px; }
+  .more summary { cursor: pointer; display: inline-flex; align-items: center; min-height: 38px; font-family: var(--mono); font-size: 11px; letter-spacing: .04em; text-transform: uppercase; color: var(--slate); list-style: none; }
+  .more summary::-webkit-details-marker { display: none; }
+  .more summary::after { content: '+'; margin-left: 8px; }
+  .more[open] summary::after { content: '−'; }
+  .more .checks { margin-top: 8px; }
   .no { font-family: var(--mono); font-size: 11px; color: var(--slate); padding-top: 3px; }
 
   /* Intro and next steps on the left, the form in a soft card on the right */

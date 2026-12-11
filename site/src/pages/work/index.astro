@@ -2,7 +2,9 @@
 import Base from '../../layouts/Base.astro';
 import ProjectFeature from '../../components/ProjectFeature.astro';
 import { projects } from '../../data/projects';
-import { filters } from '../../data/site';
+import { filters as allFilters } from '../../data/site';
+// Only offer filters that at least one project has, so no chip leads to an empty list
+const filters = allFilters.filter((f) => projects.some((p) => (p.services ?? []).includes(f)));
 ---
 <Base title="Websites for Restaurants, Salons and Gyms" description="Real websites for a restaurant, a nail salon and a boxing gym. See what we built and start a similar project.">
   <section class="pad head">

@@ -106,7 +106,9 @@
     }
     function ease(x) { x = Math.max(0, Math.min(1, x)); return 1 - Math.pow(1 - x, 3); }
     function setProg() { if (reduce) { prog = 1; return; } var rc = track.getBoundingClientRect(), range = Math.max(1, rc.height - sec.offsetHeight); prog = Math.max(0, Math.min(1, -rc.top / (range * .82))); }
-    addEventListener('scroll', setProg, { passive: true }); addEventListener('resize', setProg);
+    var hintEl = sec.querySelector('[data-hint]');
+    function hintText() { if (hintEl) hintEl.textContent = prog > .97 ? 'Drag to turn' : 'Scroll to build · drag to turn'; }
+    addEventListener('scroll', function () { setProg(); hintText(); }, { passive: true }); addEventListener('resize', setProg);
     function size() {
       dpr = Math.min(2, devicePixelRatio || 1); W = stage.clientWidth; H = stage.clientHeight; cv.width = W * dpr; cv.height = H * dpr;
       var wide = W > H * 1.2, L = sec.dataset.l, desk = sec.clientWidth > 860; sc = Math.min(H * (wide ? .038 : .032), W * (wide ? .024 : .034)); cx0 = wide ? W * .64 : W / 2; cy0 = H * (wide ? .6 : .62);

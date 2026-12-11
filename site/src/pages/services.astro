@@ -12,7 +12,7 @@ const serviceLd = [website, management].map((x: any) => ({
 }));
 const quote = (id?: string) => (id ? `/contact/?service=${id}` : '/contact/');
 ---
-<Base pageType="CollectionPage" extraLd={serviceLd} title="Website Design, Photography and Social Media" description="Websites, photography, video, social media and branding for local businesses, one studio that handles it all. Request a quote.">
+<Base pageType="CollectionPage" extraLd={serviceLd} title="Website Design, Photography and Social Media" description="Websites, photography, video, social media and branding for local businesses, one studio that handles it all. Start a project.">
   <!-- Intro -->
   <section class="pad head">
     <div class="inner">
@@ -82,7 +82,7 @@ const quote = (id?: string) => (id ? `/contact/?service=${id}` : '/contact/');
           <li data-reveal="both" style={`--d:${i * 60}ms`}>
             <a href={quote(p.id)}>
               <span class="rates__name">{p.name}</span>
-              <span class="rates__price">Request a quote <span aria-hidden="true">↗</span></span>
+              <span class="rates__price">Start a project <span aria-hidden="true">↗</span></span>
             </a>
           </li>
         ))}
@@ -97,7 +97,7 @@ const quote = (id?: string) => (id ? `/contact/?service=${id}` : '/contact/');
       <p class="body-l close__copy" data-reveal="both">Whether you need a new website, better photography, video, branding or continued support after launch, Solace can build a digital presence around what makes sense for your business.</p>
       <div class="quote" data-reveal="both" style="--d:120ms">
         <p class="quote__ask">Tell us about your project.</p>
-        <a class="quote__btn" href={quote()}>Request a quote <span aria-hidden="true">↗</span></a>
+        <a class="quote__btn" href={quote()}>Start a project <span aria-hidden="true">↗</span></a>
       </div>
     </div>
   </section>

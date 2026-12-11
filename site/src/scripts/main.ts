@@ -273,6 +273,8 @@ if (form) {
   // Links like /contact/?service=photography tick that option
   const wanted = new URLSearchParams(location.search).get('service');
   if (wanted) form.querySelectorAll<HTMLInputElement>(`input[data-service="${CSS.escape(wanted)}"]`).forEach((i) => { i.checked = true; });
+  const moreBox = form.querySelector<HTMLDetailsElement>('[data-more]');
+  if (moreBox && moreBox.querySelector('input:checked')) moreBox.open = true;
   // "Other" pill: ticking it opens a box where they describe what they need
   const otherPill = form.querySelector<HTMLInputElement>('input[data-service="other"]');
   const otherWrap = form.querySelector<HTMLElement>('[data-other]');

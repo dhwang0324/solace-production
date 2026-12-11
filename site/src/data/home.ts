@@ -5,7 +5,7 @@ export const homeServices = [
     items: ['Custom web design', 'Development', 'Mobile optimization', 'Hosting/deployment setup', 'Ongoing maintenance and support'],
   },
   {
-    no: '02', name: 'Content', service: 'photography', cta: 'Request a quote',
+    no: '02', name: 'Content', service: 'photography', cta: 'Start a project',
     items: ['Photography', 'Videography', 'Short-form content', 'Long-form brand video', 'On-location shoots', 'Website and social media content'],
   },
   {
