@@ -59,9 +59,11 @@ const bars = [10, 18, 26, 14, 22, 30, 12, 20, 8, 16, 24, 10, 6, 6, 6, 6];
     <p class="mono">Tools we use</p>
     <div class="stm__mq">
       <div class="stm__track">
-        <ul aria-label="Tools we use">
-          {tools.map((t) => <li><span class="stm__ic" set:html={t.i}></span><b>{t.n}</b></li>)}
-        </ul>
+        {[0, 1].map((k) => (
+          <ul aria-hidden={k === 1 ? 'true' : undefined} aria-label={k === 0 ? 'Tools we use' : undefined}>
+            {tools.map((t) => <li><span class="stm__ic" set:html={t.i}></span><b>{t.n}</b></li>)}
+          </ul>
+        ))}
       </div>
     </div>
   </div>
@@ -183,11 +185,14 @@ const bars = [10, 18, 26, 14, 22, 30, 12, 20, 8, 16, 24, 10, 6, 6, 6, 6];
   .stm__dot { width: 6px; height: 6px; border-radius: 50%; background: var(--white); display: inline-block; }
   .stm__tools { margin-top: clamp(60px, 8vw, 100px); text-align: center; }
   .stm__tools .mono { margin-bottom: 24px; }
-  .stm__track ul { display: flex; flex-wrap: wrap; justify-content: center; gap: 22px clamp(28px, 4vw, 56px); list-style: none; margin: 0 auto; padding: 0; max-width: 1100px; }
-  .stm__track li { display: flex; align-items: center; gap: 12px; color: var(--slate); white-space: nowrap; }
+  .stm__mq { overflow: hidden; -webkit-mask-image: linear-gradient(90deg, transparent, #000 14%, #000 86%, transparent); mask-image: linear-gradient(90deg, transparent, #000 14%, #000 86%, transparent); }
+  .stm__track { display: flex; width: max-content; animation: stm-mq 30s linear infinite; }
+  .stm__track ul { display: flex; list-style: none; margin: 0; padding: 0; }
+  .stm__track li { display: flex; align-items: center; gap: 12px; padding: 0 clamp(28px, 4vw, 64px); color: var(--gray); white-space: nowrap; }
   .stm__ic { display: flex; width: 26px; height: 26px; }
   .stm__ic svg { width: 100%; height: 100%; }
   .stm__track b { font-weight: 500; font-size: 17px; }
+  @keyframes stm-mq { to { transform: translateX(-50%); } }
   @media (max-width: 767px) { .stm__track b { font-size: 15px; } }
   .hx { position: relative; color: var(--ink); }
   .hx .mono, .hx .mono2 { font-family: var(--mono); font-size: 11px; letter-spacing: .14em; text-transform: uppercase; color: var(--slate); margin: 0 0 18px; }
@@ -332,6 +337,7 @@ const bars = [10, 18, 26, 14, 22, 30, 12, 20, 8, 16, 24, 10, 6, 6, 6, 6];
   @media (prefers-reduced-motion: reduce) {
     .appr__bars i, .rings i, .cta::before, 
     [data-par] { translate: none; rotate: none; }
+    .stm__track { animation: none; }
     .js .stm__text .w, .js .blf__h .w { color: var(--ink); }
   }
 </style>
