@@ -29,6 +29,7 @@ Website for Solace, a creative and digital studio. Static site built with **Astr
 - Entrance animation (2026-12-09, back without a loading screen): on the first page of a visit the chrome background forms left to right (a paper veil slides across, `veil-lr` in `global.css`), then the header, headline, figure, about text, services and cards fade in, and sections below fade in on scroll. Once per visit (sessionStorage `solace-intro`), not on reduced motion; `?intro` forces it, `?nointro` skips it. Code: head script in `Base.astro`, `site/src/scripts/intro.ts`, CSS at the end of `global.css`.
 - Loading screen: removed on 2026-12-08 at the user's request (the spinning chrome S, loading bar and curtain intro). The code is saved in `animations/preloader-intro/` with a README on how to put it back; don't add a loading screen again without asking.
 - Mascot: the Solace robot was removed from the site on 2026-11-30 at the user's request (404 page, contact page, form success). The originals are kept in `animations/mascot/` (with a README); don't put it back without asking.
+- Text animations: when the user asks for a text animation or names an effect (split-flap, typewriter, scramble, mask rise, odometer, scroll reveal, etc.), read `.claude/skills/text-animations/SKILL.md` first for the timing and build tricks. It never overrides the user's removals above or the show-first rule.
 - Commands: `cd site && npm ci`, `npm run dev`, `npm run build` (output `site/dist/`).
 
 ## Deployment
