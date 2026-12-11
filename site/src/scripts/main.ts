@@ -349,3 +349,37 @@ if (form) {
       .finally(() => { if (button) button.disabled = false; });
   });
 }
+
+
+// WebMCP: let in-browser agents read the studio's public facts and move around the site
+(() => {
+  const mc = (navigator as any).modelContext;
+  if (!mc || typeof mc.registerTool !== 'function') return;
+  const text = (t: string) => ({ content: [{ type: 'text', text: t }] });
+  const pages: Record<string, string> = { home: '/', work: '/work/', services: '/services/', studio: '/studio/', contact: '/contact/' };
+  try {
+    mc.registerTool({
+      name: 'get_studio_info',
+      description: 'Facts about Solace Productions, a creative and digital studio: what it does and how to contact it.',
+      inputSchema: { type: 'object', properties: {} },
+      execute: async () => text('Solace Productions is a creative and digital studio (web design and development, photography, video and growth work). We design, build and launch websites for local businesses. Email: dani@solaceproduction.com. Site: https://solaceproduction.com'),
+    });
+    mc.registerTool({
+      name: 'list_pages',
+      description: 'List the pages of the Solace site with their URLs.',
+      inputSchema: { type: 'object', properties: {} },
+      execute: async () => text(Object.entries(pages).map(([n, u]) => `${n}: ${location.origin}${u}`).join('\n')),
+    });
+    mc.registerTool({
+      name: 'open_page',
+      description: 'Navigate the browser to a page of the Solace site.',
+      inputSchema: { type: 'object', properties: { page: { type: 'string', enum: Object.keys(pages), description: 'Which page to open' } }, required: ['page'] },
+      execute: async (args: { page?: string }) => {
+        const u = pages[args?.page || ''];
+        if (!u) return text('Unknown page.');
+        location.href = u;
+        return text(`Opening ${u}`);
+      },
+    });
+  } catch (e) { /* tool already registered or API unavailable */ }
+})();

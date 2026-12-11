@@ -15,17 +15,34 @@ interface Props {
   description?: string;
   overHero?: boolean; // header starts transparent over a full-bleed hero
   lightHero?: boolean; // that hero is light, so the header text stays dark
+  pageType?: string; // schema.org page type (AboutPage, ContactPage, CollectionPage...)
+  extraLd?: object[]; // extra schema.org nodes for this page
 }
-const { title, description = site.description, overHero = false, lightHero = false } = Astro.props;
+const { title, description = site.description, overHero = false, lightHero = false, pageType = 'WebPage', extraLd = [] } = Astro.props;
 const fullTitle = title ? `${title} — ${site.wordmark}` : `${site.wordmark} — Creative & Digital Studio`;
 const canonical = new URL(Astro.url.pathname, site.url).href;
-const jsonLd = {
-  '@context': 'https://schema.org',
+const org: Record<string, unknown> = {
   '@type': 'Organization',
+  '@id': `${site.url}/#organization`,
   name: site.name,
   url: site.url,
   email: site.email,
+  description: site.description,
   foundingDate: String(site.founded),
+  logo: `${site.url}/favicon.svg`,
+};
+// Only fields the owner has confirmed are published (see site.ts)
+if (site.telephone) org.telephone = site.telephone;
+if (site.address) org.address = { '@type': 'PostalAddress', ...site.address };
+if (site.sameAs.length) org.sameAs = site.sameAs;
+const jsonLd = {
+  '@context': 'https://schema.org',
+  '@graph': [
+    org,
+    { '@type': 'WebSite', '@id': `${site.url}/#website`, url: site.url, name: site.name, publisher: { '@id': `${site.url}/#organization` } },
+    { '@type': pageType, '@id': `${canonical}#webpage`, url: canonical, name: fullTitle, description, isPartOf: { '@id': `${site.url}/#website` }, about: { '@id': `${site.url}/#organization` } },
+    ...extraLd,
+  ],
 };
 ---
 <!doctype html>
@@ -49,6 +66,7 @@ const jsonLd = {
     <meta property="og:url" content={canonical} />
     <meta name="twitter:card" content="summary_large_image" />
     <script type="application/ld+json" set:html={JSON.stringify(jsonLd)} />
+    <link rel="alternate" type="text/plain" href="/llms.txt" title="llms.txt" />
     <script is:inline>document.documentElement.classList.add('js');</script>
     <script is:inline>
       // Light/dark theme: the visitor's saved choice, otherwise their device setting. Set before first paint so there is no flash.

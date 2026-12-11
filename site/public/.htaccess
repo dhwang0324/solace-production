@@ -1,0 +1,30 @@
+# Solace Production: server rules (deployed from site/public/.htaccess)
+Options -Indexes
+DirectoryIndex index.html
+
+# Always HTTPS
+RewriteEngine On
+RewriteCond %{HTTPS} off
+RewriteCond %{HTTP:X-Forwarded-Proto} !https
+RewriteRule ^(.*)$ https://%{HTTP_HOST}/$1 [L,R=301]
+
+# Missing pages return a real 404 with the site's own 404 page
+ErrorDocument 404 /404.html
+
+# Plain text / JSON types for the agent files
+AddType text/plain .txt
+AddType text/markdown .md
+AddDefaultCharset UTF-8
+
+# Agents that ask for Markdown get the Markdown version of the page
+RewriteCond %{HTTP:Accept} text/markdown
+RewriteRule ^$ /md/index.md [L]
+RewriteCond %{HTTP:Accept} text/markdown
+RewriteRule ^(work|services|studio|contact)/?$ /md/$1.md [L]
+
+# Homepage advertises its agent resources (RFC 8288 Link header)
+RewriteRule ^$ - [E=HOMELINK:1]
+<IfModule mod_headers.c>
+  Header always set Link "</llms.txt>; rel=\"describedby\"; type=\"text/plain\", </md/index.md>; rel=\"alternate\"; type=\"text/markdown\", </sitemap-index.xml>; rel=\"sitemap\"" env=HOMELINK
+  Header append Vary Accept
+</IfModule>

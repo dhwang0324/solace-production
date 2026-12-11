@@ -1,10 +1,18 @@
 ---
 import Base from '../layouts/Base.astro';
-import { addOns, seo, pricing } from '../data/services';
+import { addOns, seo, pricing, website, management } from '../data/services';
+import { site } from '../data/site';
 import ServicesCore from '../components/ServicesCore.astro';
+const serviceLd = [website, management].map((x: any) => ({
+  '@type': 'Service',
+  name: x.name,
+  description: x.lede,
+  provider: { '@id': `${site.url}/#organization` },
+  url: `${site.url}/services/`,
+}));
 const quote = (id?: string) => (id ? `/contact/?service=${id}` : '/contact/');
 ---
-<Base title="Services" description="Solace builds websites, photography, video, marketing and branding, social media and SEO for businesses, added only when your business needs them. Tell us about your project and request a quote.">
+<Base pageType="CollectionPage" extraLd={serviceLd} title="Services" description="Solace builds websites, photography, video, marketing and branding, social media and SEO for businesses, added only when your business needs them. Tell us about your project and request a quote.">
   <!-- Intro -->
   <section class="pad head">
     <div class="inner">

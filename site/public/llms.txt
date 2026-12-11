@@ -1,0 +1,17 @@
+# Solace Productions
+
+> Solace is a creative and digital studio: web design and development, photography, video and the growth work that keeps a business's digital presence moving. Contact: dani@solaceproduction.com
+
+Solace designs, builds and launches websites for local businesses, from first sketch to going live. Markdown versions of the key pages are linked below (the same pages also return Markdown when requested with `Accept: text/markdown`).
+
+## Pages
+
+- [Home](https://solaceproduction.com/md/index.md): who we are and what we do
+- [Work](https://solaceproduction.com/md/work.md): websites we have built (Kitchen 121, Nail Xpress, Guerrero Boxing Gym)
+- [Services](https://solaceproduction.com/md/services.md): website design and development, website management, creative and growth work
+- [Studio](https://solaceproduction.com/md/studio.md): about the studio and how we work
+- [Contact](https://solaceproduction.com/md/contact.md): start a project
+
+## Optional
+
+- [Sitemap](https://solaceproduction.com/sitemap-index.xml)

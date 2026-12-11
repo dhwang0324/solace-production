@@ -6,6 +6,10 @@ export const site = {
   description:
     'Solace is a creative and digital studio: web design and development, photography, video and the growth work that keeps a business’s digital presence moving.',
   founded: 2026,
+  // Fill these in once confirmed by the owner; they are published in the structured data only when set.
+  telephone: '' as string,
+  address: null as null | { streetAddress?: string; addressLocality: string; addressRegion: string; postalCode?: string; addressCountry: string },
+  sameAs: [] as string[],
 };
 
 export const nav = [
